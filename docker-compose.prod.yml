@@ -1,0 +1,104 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: pasyakin_postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: pasyakin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pasyakin_secret_prod}
+      POSTGRES_DB: pasyakin_system_production
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    networks:
+      - pasyakin_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pasyakin"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: pasyakin_redis
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    ports:
+      - "${REDIS_PORT:-6380}:6379"
+    networks:
+      - pasyakin_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Rails Application
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+    container_name: pasyakin_web
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      RAILS_ENV: production
+      RAILS_MASTER_KEY: ${RAILS_MASTER_KEY}
+      DATABASE_URL: postgresql://pasyakin:${POSTGRES_PASSWORD:-pasyakin_secret_prod}@postgres:5432/pasyakin_system_production
+      REDIS_URL: redis://redis:6379/0
+      SECRET_KEY_BASE: ${SECRET_KEY_BASE}
+      RAILS_MAX_THREADS: ${RAILS_MAX_THREADS:-5}
+      RAILS_MIN_THREADS: ${RAILS_MIN_THREADS:-2}
+      RAILS_SERVE_STATIC_FILES: "true"
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+    networks:
+      - pasyakin_network
+    restart: unless-stopped
+    command: >
+      sh -c "bin/rails db:prepare &&
+             bin/rails server -b 0.0.0.0 -p 3000"
+
+  # Background Jobs (Solid Queue)
+  queue:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+    container_name: pasyakin_queue
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      RAILS_ENV: production
+      RAILS_MASTER_KEY: ${RAILS_MASTER_KEY}
+      DATABASE_URL: postgresql://pasyakin:${POSTGRES_PASSWORD:-pasyakin_secret_prod}@postgres:5432/pasyakin_system_production
+      REDIS_URL: redis://redis:6379/0
+      SECRET_KEY_BASE: ${SECRET_KEY_BASE}
+    networks:
+      - pasyakin_network
+    restart: unless-stopped
+    command: bin/rails solid_queue:start
+
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+
+networks:
+  pasyakin_network:
+    driver: bridge

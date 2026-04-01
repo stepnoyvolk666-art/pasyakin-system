@@ -1,0 +1,2 @@
+module Masters::SessionsHelper
+end

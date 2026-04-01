@@ -1,0 +1,61 @@
+<section class="page-header fade-in">
+  <div class="page-container">
+    <h1 class="page-title">REGISTER NEW OBJECT</h1>
+  </div>
+</section>
+
+<section class="form-section fade-in">
+  <div class="page-container">
+    <div class="form-wrapper">
+      <%= form_with model: @object, url: masters_objects_path, local: true, class: 'object-form' do |f| %>
+        <div class="form-group">
+          <%= f.label :name, 'Object Name', class: 'form-label' %>
+          <%= f.text_field :name, class: 'form-input', required: true, placeholder: 'e.g., Chapel Bench' %>
+        </div>
+
+        <div class="form-group">
+          <%= f.label :registry_index, 'Registry Index', class: 'form-label' %>
+          <%= f.text_field :registry_index, class: 'form-input', required: true, placeholder: 'e.g., VIA.IT.II.210-0871', pattern: '[A-Za-z0-9.\-]+' %>
+          <p class="form-hint">Unique identifier. Minimum 6 characters. Latin letters and digits only.</p>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <%= f.label :origin, 'Origin', class: 'form-label' %>
+            <%= f.text_field :origin, class: 'form-input', required: true, placeholder: 'e.g., Italy' %>
+          </div>
+
+          <div class="form-group">
+            <%= f.label :year, 'Year', class: 'form-label' %>
+            <%= f.number_field :year, class: 'form-input', required: true, min: 1900, max: Date.today.year, placeholder: Date.today.year %>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <%= f.label :material, 'Material', class: 'form-label' %>
+            <%= f.text_field :material, class: 'form-input', required: true, placeholder: 'e.g., Walnut, Oak' %>
+          </div>
+
+          <div class="form-group">
+            <%= f.label :series, 'Series', class: 'form-label' %>
+            <%= f.text_field :series, class: 'form-input', required: true, placeholder: 'e.g., COLLECTA' %>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <%= f.label :photo, 'Photo URL', class: 'form-label' %>
+          <%= f.text_field :photo, class: 'form-input', placeholder: 'https://example.com/photo.jpg' %>
+          <p class="form-hint">Enter a URL for the object photo.</p>
+        </div>
+
+        <%= f.hidden_field :master_id, value: current_master.id %>
+
+        <div class="form-actions">
+          <%= link_to 'Cancel', masters_dashboard_path, class: 'btn btn-secondary' %>
+          <%= f.submit 'Register Object', class: 'btn btn-primary' %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</section>

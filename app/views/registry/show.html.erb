@@ -1,0 +1,63 @@
+<section class="page-header fade-in">
+  <div class="page-container">
+    <h1 class="page-title">OBJECT DETAILS</h1>
+  </div>
+</section>
+
+<section class="object-detail fade-in">
+  <div class="page-container">
+    <div class="object-detail-grid">
+      <div class="object-detail-photo">
+        <% if @object.photo.present? %>
+          <%= image_tag @object.photo, alt: @object.name, class: 'object-detail-image' %>
+        <% else %>
+          <div class="object-detail-placeholder">No Photo Available</div>
+        <% end %>
+      </div>
+      <div class="object-detail-info">
+        <h2 class="object-detail-name"><%= @object.name %></h2>
+        <p class="object-detail-index">Registry Index: <strong><%= @object.registry_index %></strong></p>
+        
+        <div class="object-detail-section">
+          <h3 class="object-detail-heading">OBJECT</h3>
+          <p class="object-detail-value"><%= @object.name %></p>
+        </div>
+        
+        <div class="object-detail-section">
+          <h3 class="object-detail-heading">MASTER</h3>
+          <p class="object-detail-value"><%= @object.master.name %></p>
+          <p class="object-detail-value-small"><%= @object.master.company %></p>
+        </div>
+        
+        <div class="object-detail-section">
+          <h3 class="object-detail-heading">FORM</h3>
+          <p class="object-detail-value"><%= @object.series %></p>
+        </div>
+        
+        <div class="object-detail-section">
+          <h3 class="object-detail-heading">ORIGIN</h3>
+          <p class="object-detail-value"><%= @object.origin %></p>
+        </div>
+        
+        <div class="object-detail-section">
+          <h3 class="object-detail-heading">MATERIAL</h3>
+          <p class="object-detail-value"><%= @object.material %></p>
+        </div>
+        
+        <div class="object-detail-section">
+          <h3 class="object-detail-heading">YEAR</h3>
+          <p class="object-detail-value"><%= @object.year %></p>
+        </div>
+        
+        <div class="object-detail-section">
+          <h3 class="object-detail-heading">REGISTRY DATA</h3>
+          <p class="object-detail-value"><%= @object.created_at.strftime("%d %B %Y") %></p>
+        </div>
+        
+        <div class="object-detail-actions">
+          <%= link_to 'TRACE Verification', trace_verify_path(@object.registry_index), class: 'btn btn-primary' %>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

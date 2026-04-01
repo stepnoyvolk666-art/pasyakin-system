@@ -1,0 +1,51 @@
+<section class="page-header fade-in">
+  <div class="page-container">
+    <h1 class="page-title">MASTER DASHBOARD</h1>
+  </div>
+</section>
+
+<section class="dashboard-section fade-in">
+  <div class="page-container">
+    <div class="dashboard-header">
+      <div class="dashboard-welcome">
+        <h2 class="dashboard-heading">Welcome, <%= @master.name %></h2>
+        <p class="dashboard-subheading"><%= @master.company %></p>
+      </div>
+      <div class="dashboard-actions">
+        <%= link_to 'Register New Object', new_masters_object_path, class: 'btn btn-primary' %>
+        <%= link_to 'Sign Out', masters_logout_path, method: :get, class: 'btn btn-secondary' %>
+      </div>
+    </div>
+
+    <div class="dashboard-content">
+      <h3 class="dashboard-section-title">Your Registered Objects</h3>
+      
+      <% if @objects.any? %>
+        <div class="dashboard-grid">
+          <% @objects.each do |object| %>
+            <div class="dashboard-card">
+              <div class="dashboard-card-photo">
+                <% if object.photo.present? %>
+                  <%= image_tag object.photo, alt: object.name %>
+                <% else %>
+                  <div class="dashboard-card-placeholder">No Photo</div>
+                <% end %>
+              </div>
+              <div class="dashboard-card-info">
+                <h4 class="dashboard-card-name"><%= object.name %></h4>
+                <p class="dashboard-card-index"><%= object.registry_index %></p>
+                <p class="dashboard-card-meta"><%= object.origin %> • <%= object.year %></p>
+                <%= link_to 'View Details', registry_path(object.registry_index), class: 'dashboard-card-link' %>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      <% else %>
+        <div class="dashboard-empty">
+          <p>You haven't registered any objects yet.</p>
+          <%= link_to 'Register Your First Object', new_masters_object_path, class: 'btn btn-primary' %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</section>

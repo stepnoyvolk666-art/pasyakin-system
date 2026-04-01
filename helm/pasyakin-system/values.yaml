@@ -1,0 +1,81 @@
+replicaCount: 2
+
+image:
+  repository: youdo.cr.cloud.ru/pasyakin-system
+  pullPolicy: Always
+  tag: "latest"
+
+imagePullSecrets:
+  - name: youdo-registry-secret
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 3000
+
+ingress:
+  enabled: true
+  className: nginx
+  annotations:
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+  hosts:
+    - host: pasyakin-system.stepnoy-volk.ru
+      paths:
+        - path: /
+          pathType: Prefix
+  tls:
+    - secretName: pasyakin-system-tls
+      hosts:
+        - pasyakin-system.stepnoy-volk.ru
+
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 100m
+    memory: 256Mi
+
+# Namespace for deployment
+namespace: pasyakin-system
+
+# PostgreSQL - use emptyDir for preview (no PV required)
+postgresql:
+  enabled: true
+  auth:
+    postgresPassword: "pasyakin_preview_pwd"
+    username: "pasyakin"
+    password: "pasyakin_preview_pwd"
+    database: "pasyakin_system_production"
+  primary:
+    persistence:
+      enabled: false
+    resources:
+      limits:
+        cpu: 500m
+        memory: 512Mi
+      requests:
+        cpu: 100m
+        memory: 256Mi
+
+# Redis - use emptyDir for preview
+redis:
+  enabled: true
+  auth:
+    enabled: true
+    password: "pasyakin_redis_preview"
+  master:
+    persistence:
+      enabled: false
+    resources:
+      limits:
+        cpu: 250m
+        memory: 256Mi
+      requests:
+        cpu: 50m
+        memory: 128Mi
+
+secrets:
+  databasePassword: "pasyakin_preview_pwd"
+  secretKeyBase: ""

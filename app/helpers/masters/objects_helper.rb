@@ -1,0 +1,2 @@
+module Masters::ObjectsHelper
+end

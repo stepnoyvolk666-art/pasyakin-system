@@ -1,0 +1,79 @@
+<nav class="navbar">
+  <div class="navbar-container">
+    <div class="navbar-brand">
+      <a href="/" class="brand-logo">PASYAKIN SYSTEM</a>
+    </div>
+
+    <!-- Desktop Navigation -->
+    <div class="navbar-menu desktop-menu">
+      <a href="<%= about_path %>" class="nav-link">ABOUT SYSTEM</a>
+      <a href="<%= registry_index_path %>" class="nav-link">REGISTRY</a>
+      <a href="<%= trace_path %>" class="nav-link">TRACE</a>
+      <a href="<%= contact_path %>" class="nav-link">CONTACT</a>
+      <% if current_master %>
+        <a href="<%= masters_dashboard_path %>" class="nav-link nav-login"><%= current_master.name %></a>
+        <a href="<%= masters_logout_path %>" class="nav-link">LOGOUT</a>
+      <% else %>
+        <a href="<%= masters_login_path %>" class="nav-link nav-login">MASTERS</a>
+      <% end %>
+    </div>
+
+    <!-- Mobile Burger Button -->
+    <button class="burger-menu" id="burgerToggle" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <!-- Mobile Navigation Overlay -->
+  <div class="mobile-menu-overlay" id="mobileMenu">
+    <div class="mobile-menu">
+      <button class="mobile-menu-close" id="mobileMenuClose" aria-label="Close menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div class="mobile-menu-items">
+        <a href="<%= about_path %>" class="mobile-nav-link">ABOUT SYSTEM</a>
+        <a href="<%= registry_index_path %>" class="mobile-nav-link">REGISTRY</a>
+        <a href="<%= trace_path %>" class="mobile-nav-link">TRACE</a>
+        <a href="<%= contact_path %>" class="mobile-nav-link">CONTACT</a>
+        <% if current_master %>
+          <a href="<%= masters_dashboard_path %>" class="mobile-nav-link">DASHBOARD</a>
+          <a href="<%= masters_logout_path %>" class="mobile-nav-link">LOGOUT</a>
+        <% else %>
+          <a href="<%= masters_login_path %>" class="mobile-nav-link">MASTERS</a>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const burgerToggle = document.getElementById('burgerToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileMenuClose = document.getElementById('mobileMenuClose');
+
+    if (burgerToggle && mobileMenu && mobileMenuClose) {
+      burgerToggle.addEventListener('click', function() {
+        mobileMenu.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      });
+
+      mobileMenuClose.addEventListener('click', function() {
+        mobileMenu.classList.remove('active');
+        document.body.style.overflow = '';
+      });
+
+      mobileMenu.addEventListener('click', function(e) {
+        if (e.target === mobileMenu) {
+          mobileMenu.classList.remove('active');
+          document.body.style.overflow = '';
+        }
+      });
+    }
+  });
+</script>

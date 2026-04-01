@@ -1,0 +1,38 @@
+<section class="page-header fade-in">
+  <div class="page-container">
+    <h1 class="page-title">REGISTRY</h1>
+    <p class="page-subtitle">Registered Objects Database</p>
+  </div>
+</section>
+
+<section class="registry-section fade-in">
+  <div class="page-container">
+    <% if @objects.any? %>
+      <div class="registry-grid">
+        <% @objects.each do |object| %>
+          <div class="registry-card">
+            <div class="registry-card-photo">
+              <% if object.photo.present? %>
+                <%= image_tag object.photo, alt: object.name %>
+              <% else %>
+                <div class="registry-card-placeholder">No Photo</div>
+              <% end %>
+            </div>
+            <div class="registry-card-info">
+              <h3 class="registry-card-name"><%= object.name %></h3>
+              <p class="registry-card-master">Master: <%= object.master.name %></p>
+              <p class="registry-card-origin">Origin: <%= object.origin %></p>
+              <p class="registry-card-year">Year: <%= object.year %></p>
+              <p class="registry-card-index">Index: <%= object.registry_index %></p>
+              <%= link_to 'View Details', registry_path(object.registry_index), class: 'registry-card-link' %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="registry-empty">
+        <p>No objects registered yet.</p>
+      </div>
+    <% end %>
+  </div>
+</section>

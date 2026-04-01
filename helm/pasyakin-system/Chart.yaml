@@ -1,0 +1,6 @@
+apiVersion: v2
+name: pasyakin-system
+description: PASYAKIN SYSTEM - Strategic Advisory and Registry Infrastructure
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

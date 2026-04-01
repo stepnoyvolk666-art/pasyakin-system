@@ -16,9 +16,10 @@ class TraceController < ApplicationController
   # Скачивание PDF сертификата
   def download_certificate
     @object = RegistryObject.find_by(registry_index: params[:index])
+    @trace = @object&.trace
 
-    if @object
-      generator = CertificateGenerator.new(@object)
+    if @object && @trace
+      generator = CertificateGenerator.new(@object, @trace)
       pdf_data = generator.generate_pdf.render
 
       send_data pdf_data,

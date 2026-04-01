@@ -62,6 +62,7 @@ gem "devise", "~> 5.0"
 
 # PDF generation
 gem "prawn"
+gem "prawn-table"
 gem "prawn-svg"
 
 # QR Code generation

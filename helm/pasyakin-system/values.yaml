@@ -3,7 +3,7 @@ replicaCount: 2
 image:
   repository: youdo.cr.cloud.ru/pasyakin-system
   pullPolicy: Always
-  tag: "latest"
+  tag: "2026.04.01-1"  # Версионирование: YYYY.MM.DD-номер
 
 imagePullSecrets:
   - name: youdo-registry-secret
@@ -39,6 +39,24 @@ resources:
 
 # Namespace for deployment
 namespace: pasyakin-system
+
+# Environment variables
+env:
+  RAILS_ENV: production
+  RAILS_MAX_THREADS: "5"
+  RAILS_MIN_THREADS: "2"
+  ACTIVE_STORAGE_SERVICE: minio
+  MINIO_BUCKET: pasyakin-system
+  MINIO_REGION: us-east-1
+
+# Secrets
+secrets:
+  databasePassword: "pasyakin_preview_pwd"
+  secretKeyBase: ""
+  railsMasterKey: ""
+  minioAccessKeyId: ""
+  minioSecretAccessKey: ""
+  minioEndpoint: ""
 
 # PostgreSQL - use emptyDir for preview (no PV required)
 postgresql:
@@ -76,6 +94,22 @@ redis:
         cpu: 50m
         memory: 128Mi
 
-secrets:
-  databasePassword: "pasyakin_preview_pwd"
-  secretKeyBase: ""
+# MinIO for object storage (photos)
+minio:
+  enabled: true
+  auth:
+    enabled: true
+    rootUser: "pasyakin_minio_admin"
+    rootPassword: "pasyakin_minio_secret_admin"
+    existingSecret: ""
+  defaultBuckets: "pasyakin-system"
+  persistence:
+    enabled: false  # Для preview, для production включить
+    size: 10Gi
+  resources:
+    limits:
+      cpu: 500m
+      memory: 512Mi
+    requests:
+      cpu: 100m
+      memory: 256Mi

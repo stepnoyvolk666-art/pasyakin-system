@@ -69,3 +69,6 @@ gem "rqrcode"
 
 # Active Admin
 gem "activeadmin", github: "activeadmin"
+
+# S3/MinIO storage for Active Storage
+gem "aws-sdk-s3", require: false

@@ -61,4 +61,36 @@ Environment variables helper
     secretKeyRef:
       name: {{ include "pasyakin-system.fullname" . }}-secrets
       key: SECRET_KEY_BASE
+- name: RAILS_MASTER_KEY
+  valueFrom:
+    secretKeyRef:
+      name: {{ include "pasyakin-system.fullname" . }}-secrets
+      key: RAILS_MASTER_KEY
+{{- if .Values.env }}
+{{- range $key, $value := .Values.env }}
+- name: {{ $key }}
+  value: {{ $value | quote }}
+{{- end }}
+{{- end }}
+{{- if .Values.secrets.minioAccessKeyId }}
+- name: MINIO_ACCESS_KEY_ID
+  valueFrom:
+    secretKeyRef:
+      name: {{ include "pasyakin-system.fullname" . }}-secrets
+      key: MINIO_ACCESS_KEY_ID
+{{- end }}
+{{- if .Values.secrets.minioSecretAccessKey }}
+- name: MINIO_SECRET_ACCESS_KEY
+  valueFrom:
+    secretKeyRef:
+      name: {{ include "pasyakin-system.fullname" . }}-secrets
+      key: MINIO_SECRET_ACCESS_KEY
+{{- end }}
+{{- if .Values.secrets.minioEndpoint }}
+- name: MINIO_ENDPOINT
+  valueFrom:
+    secretKeyRef:
+      name: {{ include "pasyakin-system.fullname" . }}-secrets
+      key: MINIO_ENDPOINT
+{{- end }}
 {{- end }}

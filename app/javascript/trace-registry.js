@@ -165,24 +165,34 @@ function initSearch() {
 function initLangToggle() {
   const langToggle = document.getElementById('lang-toggle');
   if (langToggle) {
+    // Load saved language preference
+    const savedLang = localStorage.getItem('preferred_lang') || 'ru';
+    updateLangUI(langToggle, savedLang);
+    
     langToggle.addEventListener('click', function(e) {
       e.preventDefault();
-      const currentLang = document.documentElement.lang || 'ru';
+      const currentLang = langToggle.dataset.lang || 'ru';
       const newLang = currentLang === 'ru' ? 'en' : 'ru';
-      document.documentElement.lang = newLang;
       
       // Update UI
-      const langActive = langToggle.querySelector('.lang-active');
-      const langInactive = langToggle.querySelector('.lang-inactive');
-      if (langActive && langInactive) {
-        langActive.textContent = newLang.toUpperCase();
-        langInactive.textContent = newLang === 'ru' ? 'EN' : 'RU';
-      }
+      updateLangUI(langToggle, newLang);
       
       // Store in localStorage
       localStorage.setItem('preferred_lang', newLang);
       
+      // TODO: Implement actual language switching
+      // For now, just update the UI
       console.log('Language switched to:', newLang);
     });
+  }
+}
+
+function updateLangUI(langToggle, lang) {
+  langToggle.dataset.lang = lang;
+  const langActive = langToggle.querySelector('.lang-active');
+  const langInactive = langToggle.querySelector('.lang-inactive');
+  if (langActive && langInactive) {
+    langActive.textContent = lang.toUpperCase();
+    langInactive.textContent = lang === 'ru' ? 'EN' : 'RU';
   }
 }

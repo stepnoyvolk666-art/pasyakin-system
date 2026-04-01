@@ -2,7 +2,11 @@
   <div class="navbar-container">
     <div class="navbar-brand">
       <a href="/" class="brand-logo">
-        <%= image_tag "logo.svg", alt: "PASYAKIN SYSTEM", class: "logo-image" %>
+        <svg viewBox="0 0 200 200" class="logo-svg" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="100" cy="80" r="70" fill="none" stroke="#666" stroke-width="2" stroke-dasharray="4 4"/>
+          <path d="M 60 80 L 90 110 L 140 50" fill="none" stroke="#666" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="100" y="175" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="10" fill="#666" letter-spacing="2">PASYAKIN / PROBATUM</text>
+        </svg>
         <span class="brand-text">PASYAKIN SYSTEM</span>
       </a>
     </div>
@@ -13,11 +17,19 @@
       <a href="/arte" class="nav-link">ARTE</a>
       <a href="/collecta" class="nav-link">COLLECTA</a>
       <a href="/probatum" class="nav-link">PROBATUM</a>
+      <a href="<%= registry_index_path %>" class="nav-link">REGISTRY</a>
       <a href="<%= contact_path %>" class="nav-link">CONTACT</a>
       <span class="nav-divider">|</span>
       <a href="<%= trace_path %>" class="nav-link">TRACE</a>
       <span class="nav-divider">|</span>
-      <a href="#" class="nav-link lang-link">
+      <% if current_master %>
+        <a href="<%= masters_dashboard_path %>" class="nav-link nav-login"><%= current_master.name %></a>
+        <a href="<%= masters_logout_path %>" class="nav-link">LOGOUT</a>
+      <% else %>
+        <a href="<%= masters_login_path %>" class="nav-link nav-login">MASTERS LOGIN</a>
+      <% end %>
+      <span class="nav-divider">|</span>
+      <a href="#" class="nav-link lang-link" id="lang-toggle">
         <span class="lang-active">RU</span><span class="lang-sep">|</span><span class="lang-inactive">EN</span>
       </a>
     </div>
@@ -44,13 +56,14 @@
         <a href="/arte" class="mobile-nav-link">ARTE</a>
         <a href="/collecta" class="mobile-nav-link">COLLECTA</a>
         <a href="/probatum" class="mobile-nav-link">PROBATUM</a>
+        <a href="<%= registry_index_path %>" class="mobile-nav-link">REGISTRY</a>
         <a href="<%= contact_path %>" class="mobile-nav-link">CONTACT</a>
         <a href="<%= trace_path %>" class="mobile-nav-link">TRACE</a>
         <% if current_master %>
           <a href="<%= masters_dashboard_path %>" class="mobile-nav-link">DASHBOARD</a>
           <a href="<%= masters_logout_path %>" class="mobile-nav-link">LOGOUT</a>
         <% else %>
-          <a href="<%= masters_login_path %>" class="mobile-nav-link">MASTERS</a>
+          <a href="<%= masters_login_path %>" class="mobile-nav-link">MASTERS LOGIN</a>
         <% end %>
       </div>
     </div>
@@ -62,6 +75,7 @@
     const burgerToggle = document.getElementById('burgerToggle');
     const mobileMenu = document.getElementById('mobileMenu');
     const mobileMenuClose = document.getElementById('mobileMenuClose');
+    const langToggle = document.getElementById('lang-toggle');
 
     if (burgerToggle && mobileMenu && mobileMenuClose) {
       burgerToggle.addEventListener('click', function() {
@@ -79,6 +93,30 @@
           mobileMenu.classList.remove('active');
           document.body.style.overflow = '';
         }
+      });
+    }
+
+    // Language toggle
+    if (langToggle) {
+      langToggle.addEventListener('click', function(e) {
+        e.preventDefault();
+        const currentLang = document.documentElement.lang || 'ru';
+        const newLang = currentLang === 'ru' ? 'en' : 'ru';
+        document.documentElement.lang = newLang;
+        
+        // Update UI
+        const langActive = langToggle.querySelector('.lang-active');
+        const langInactive = langToggle.querySelector('.lang-inactive');
+        if (langActive && langInactive) {
+          langActive.textContent = newLang.toUpperCase();
+          langInactive.textContent = newLang === 'ru' ? 'EN' : 'RU';
+        }
+        
+        // Store in localStorage
+        localStorage.setItem('preferred_lang', newLang);
+        
+        // TODO: Implement actual language switching logic
+        console.log('Language switched to:', newLang);
       });
     }
   });

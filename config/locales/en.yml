@@ -1,31 +1,139 @@
-# Files in the config/locales directory are used for internationalization and
-# are automatically loaded by Rails. If you want to use locales other than
-# English, add the necessary files in this directory.
-#
-# To use the locales, use `I18n.t`:
-#
-#     I18n.t "hello"
-#
-# In views, this is aliased to just `t`:
-#
-#     <%= t("hello") %>
-#
-# To use a different locale, set it with `I18n.locale`:
-#
-#     I18n.locale = :es
-#
-# This would use the information in config/locales/es.yml.
-#
-# To learn more about the API, please read the Rails Internationalization guide
-# at https://guides.rubyonrails.org/i18n.html.
-#
-# Be aware that YAML interprets the following case-insensitive strings as
-# booleans: `true`, `false`, `on`, `off`, `yes`, `no`. Therefore, these strings
-# must be quoted to be interpreted as strings. For example:
-#
-#     en:
-#       "yes": yup
-#       enabled: "ON"
-
 en:
-  hello: "Hello world"
+  # Navbar
+  navbar:
+    via: "VIA"
+    arte: "ARTE"
+    collecta: "COLLECTA"
+    probatum: "PROBATUM"
+    contact: "CONTACT"
+    trace: "TRACE"
+    ru: "RU"
+    en: "EN"
+    masters: "MASTERS"
+    dashboard: "DASHBOARD"
+    logout: "LOGOUT"
+    login: "LOGIN"
+  
+  # Footer
+  footer:
+    name: "Sergey Pasyakin"
+    title: "Strategic Advisor · Compliance & Risk"
+    copyright: "© %{year} PASYAKIN SYSTEM. All rights reserved."
+  
+  # Home page
+  home:
+    title: "PASYAKIN SYSTEM"
+    subtitle: "House of Masters"
+    
+    cards:
+      via: "VIA"
+      via_subtitle: "ARCHIVE OF WAYS"
+      arte: "ARTE"
+      arte_subtitle: "ARCHIVE OF FORMS"
+      collecta: "COLLECTA"
+      collecta_subtitle: "ARCHIVE OF FINDS"
+      probatum: "PROBATUM"
+      probatum_subtitle: "STATE OF VERIFICATION"
+    
+    description:
+      text1: "Information and register system for fixing the path, form, value and admission."
+      text2: "Not marketing. Not a showcase. Not a game."
+      structure: "STRUCTURE."
+    
+    probatum:
+      title: "PROBATUM"
+      intro: "PROBATUM is the practice of working with decisions in environments where consequences cannot be reversed."
+      structure_title: "STRUKTURE"
+      strategic_advisory: "Strategic Advisory"
+      strategic_advisory_desc: "environments where errors are irreversible"
+      via_label: "VIA"
+      via_label_desc: "form, culture and limited objects"
+      house_of_masters: "House of Masters"
+      house_of_masters_desc: "singular forms admitted by PROBATUM"
+      not_engaged_title: "We are not engaged in:"
+      not_engaged_text: "training, on-topic consultations, mass solutions, and scalable products."
+    
+    method:
+      title: "METHOD"
+      intro: "PROBATUM is based on three principles:"
+      form_number: "01"
+      form_title: "Form"
+      form_text: "A decision exists even when it cannot yet be explained."
+      admission_number: "02"
+      admission_title: "Admission"
+      admission_text: "Not everything is admissible. Not everything should be implemented."
+      consequence_number: "03"
+      consequence_title: "Consequence"
+      consequence_text: "Every decision is evaluated through what becomes irreversible after it."
+      wide_box: "We work where the cost of error is high and standard approaches do not apply."
+    
+    system:
+      title: "SYSTEM"
+      intro: "STRATEGIC ADVISORY — working with decisions in conditions of:"
+      conflict: "Conflict of<br>interests"
+      uncertainty: "High<br>uncertainty"
+      stakes: "High<br>stakes"
+      note: "Here decisions are not advised. Here decisions are held."
+      via_card_title: "VIA"
+      via_card_text: "Work with form and environment — recording processes through culture, materials and result."
+      via_list_1: "limited"
+      via_list_2: "documented"
+      via_list_3: "not reproducible on request"
+      house_title: "HOUSE OF MASTERS"
+      house_text: "A higher level of the system. Singular forms are recorded here — objects not intended for production."
+      house_note: "Admission is determined through PROBATUM."
+      dark_box_text1: "We may refuse work without explanation."
+      dark_box_text2: "This is part of the system."
+    
+    access:
+      title: "ACCESS"
+      intro: "PROBATUM is suitable only for those who accept:"
+      yes_1: "responsibility"
+      yes_2: "accuracy"
+      yes_3: "the ability to refuse"
+      no_1: "rapid scaling"
+      no_2: "guarantees"
+      no_3: "mass production"
+      note: "PROBATUM is not for everyone."
+    
+    about:
+      title: "ABOUT"
+      name: "SERGEY PASYAKIN"
+      desc: "Work in environments of high responsibility, conflict and uncertainty. Cross-cultural environments."
+      item1: "International projects"
+      item2: "Compliance and risk frameworks"
+      item3: "Construction and investment"
+      item4: "Work across different cultural systems"
+      wide_box: "Core competence — maintaining decisions in complex and conflict situations."
+    
+    contact:
+      title: "CONTACT"
+      intro: "If you have a request that cannot be described as a standard service and requires responsibility, you may describe it briefly."
+      email: "baliprimerealty@gmail.com"
+      note: "A response may also be a refusal."
+  
+  # VIA page
+  via:
+    title: "VIA"
+    desc1: "VIA does not guarantee admission."
+    desc2: "VIA defines the form of access."
+    right1: "PROCESS."
+    right2: "ENVIRONMENT"
+    right3: "DISCIPLINE."
+    what_recorded: "WHAT IS RECORDED"
+    recorded1: "Authenticity"
+    recorded2: "Limited character"
+    recorded3: "Trust"
+    recorded4: "Historical value"
+    case: "CASE"
+    country: "COUNTRY"
+    master: "MASTER"
+    date: "DATE"
+    mode: "MODE"
+    status: "STATUS"
+    serial_note: "Each item has its own serial number."
+    entry_example: "ENTRY EXAMPLE"
+    detail_country: "Country:"
+    detail_master: "Master:"
+    detail_date: "Date:"
+    detail_status: "Status:"

@@ -1,152 +1,160 @@
-<section class="page-header fade-in">
-  <div class="page-container">
-    <h1 class="page-title">TRACE</h1>
-    <p class="page-subtitle">Certificate Verification System</p>
+<!-- TRACE Verification Page -->
+<section class="trace-header-section fade-in">
+  <div class="trace-header-content">
+    <h1 class="trace-main-title">TRACE</h1>
+    <p class="trace-subtitle">Certificate verification system</p>
   </div>
 </section>
 
-<section class="trace-section fade-in">
-  <div class="page-container">
-    <div class="trace-container">
-      <div class="trace-form-wrapper">
-        <h2 class="trace-heading">Verify Certificate</h2>
-        <p class="trace-description">Enter the registry index to verify the authenticity of a certified object.</p>
-        
-        <form class="trace-form" id="traceForm">
-          <div class="form-group">
-            <label for="registry_index" class="form-label">Registry Index</label>
-            <input 
-              type="text" 
-              id="registry_index" 
-              name="index" 
-              class="form-input trace-input" 
-              placeholder="e.g., VIA.IT.II.210-0871"
-              required
-              minlength="6"
-              pattern="[A-Za-z0-9.\-]+"
-              autocomplete="off"
-            >
-          </div>
-          <button type="submit" class="btn btn-primary trace-button">
-            <span class="button-text">Verify</span>
-            <span class="button-loading" style="display: none;">
-              <svg class="spinner" width="20" height="20" viewBox="0 0 24 24" fill="none">
-                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" stroke-dasharray="60" />
-              </svg>
-            </span>
-          </button>
-        </form>
-        
-        <div class="trace-validation-info">
-          <p class="trace-validation-text">Minimum 6 characters. Latin letters and digits only.</p>
+<!-- TRACE Input Section -->
+<section class="trace-input-section fade-in">
+  <div class="trace-input-container">
+    <p class="trace-intro">Enter the registry index to verify the certificate</p>
+    
+    <div class="trace-form">
+      <div class="input-wrapper">
+        <input type="text" id="trace-index" class="trace-input" 
+               placeholder="VIA.IT.II.210-0871" 
+               minlength="6" 
+               pattern="[A-Za-z0-9.\-_]+"
+               maxlength="50">
+        <button class="trace-submit" id="trace-submit">
+          VERIFY
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M4 10 L16 10 M16 10 L13 7 M16 10 L13 13" stroke="#FFF" stroke-width="1.5"/>
+          </svg>
+        </button>
+      </div>
+      <p class="input-hint">Minimum 6 characters. Latin letters and digits only.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TRACE Result Section (Hidden by default) -->
+<section class="trace-result-section fade-in" id="trace-result" style="display: none;">
+  <div class="trace-result-container">
+    
+    <!-- Found State -->
+    <div class="trace-found" id="trace-found" style="display: none;">
+      <div class="status-badge approved">APPROVED</div>
+      
+      <div class="result-grid">
+        <div class="result-row">
+          <span class="result-label">OBJECT</span>
+          <span class="result-value">Chapel Bench</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">MASTER</span>
+          <span class="result-value">Giovanni Sbilletti</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">REGISTRY</span>
+          <span class="result-value">COLLECTA</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">DATE</span>
+          <span class="result-value">19 April 2024</span>
         </div>
       </div>
       
-      <div class="trace-result-wrapper" id="traceResult" style="display: none;">
-        <div class="trace-result">
-          <div class="trace-result-header">
-            <span class="trace-result-status" id="resultStatus"></span>
-          </div>
-          <div class="trace-result-body" id="resultBody">
-            <!-- Results will be populated by JavaScript -->
-          </div>
-        </div>
+      <div class="result-actions">
+        <a href="/registry/VIA.IT.II.210-0871" class="btn-outline">View Object</a>
+        <a href="/trace/VIA.IT.II.210-0871/certificate" class="btn-primary">Download Certificate</a>
       </div>
     </div>
+    
+    <!-- Not Found State -->
+    <div class="trace-not-found" id="trace-not-found" style="display: none;">
+      <div class="status-badge not-found">NOT FOUND</div>
+      <p class="not-found-text">ЗАПИСЬ НЕ НАЙДЕНА</p>
+      <p class="not-found-subtext">Предоставленный индекс не зарегистрирован.</p>
+    </div>
+    
+    <!-- Error State -->
+    <div class="trace-error" id="trace-error" style="display: none;">
+      <div class="status-badge error">ERROR</div>
+      <p class="error-text">Connection error</p>
+      <p class="error-subtext">Please try again later</p>
+    </div>
+    
+  </div>
+</section>
+
+<!-- TRACE Info Section -->
+<section class="trace-info-section fade-in">
+  <div class="trace-info-container">
+    <h2 class="info-title">ABOUT TRACE</h2>
+    <p class="info-text">TRACE is a verification system that confirms the existence of a record in the PASYAKIN SYSTEM registry.</p>
+    <p class="info-text">Each registered object receives a unique index that can be used to verify its authenticity.</p>
   </div>
 </section>
 
 <script>
   document.addEventListener('DOMContentLoaded', function() {
-    const form = document.getElementById('traceForm');
-    const resultWrapper = document.getElementById('traceResult');
-    const resultStatus = document.getElementById('resultStatus');
-    const resultBody = document.getElementById('resultBody');
-    const submitButton = form.querySelector('.trace-button');
-    const buttonText = submitButton.querySelector('.button-text');
-    const buttonLoading = submitButton.querySelector('.button-loading');
-    const spinner = buttonLoading.querySelector('.spinner');
-
-    // Add spinner animation styles
-    if (!document.getElementById('spinner-styles')) {
-      const style = document.createElement('style');
-      style.id = 'spinner-styles';
-      style.textContent = `
-        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-        .spinner { animation: spin 1s linear infinite; }
-      `;
-      document.head.appendChild(style);
+    const traceInput = document.getElementById('trace-index');
+    const traceSubmit = document.getElementById('trace-submit');
+    const traceResult = document.getElementById('trace-result');
+    const traceFound = document.getElementById('trace-found');
+    const traceNotFound = document.getElementById('trace-not-found');
+    const traceError = document.getElementById('trace-error');
+    
+    // Get index from URL if present
+    const urlParams = new URLSearchParams(window.location.search);
+    const indexFromUrl = urlParams.get('index');
+    if (indexFromUrl) {
+      traceInput.value = indexFromUrl;
+      verifyTrace(indexFromUrl);
     }
-
-    form.addEventListener('submit', async function(e) {
-      e.preventDefault();
-      
-      const index = document.getElementById('registry_index').value.trim();
-      
-      if (index.length < 6) {
-        alert('Registry index must be at least 6 characters');
-        return;
-      }
-
-      // Show loading state
-      buttonText.style.display = 'none';
-      buttonLoading.style.display = 'inline';
-      submitButton.disabled = true;
-
-      try {
-        const response = await fetch('/api/trace?index=' + encodeURIComponent(index), {
-          method: 'GET',
-          headers: {
-            'Accept': 'application/json'
-          }
-        });
-
-        const data = await response.json();
-
-        // Show result
-        resultWrapper.style.display = 'block';
-        
-        if (data.status === 'APPROVED') {
-          resultStatus.className = 'trace-result-status approved';
-          resultStatus.textContent = '✓ APPROVED';
-          resultBody.innerHTML = `
-            <div class="trace-result-item">
-              <span class="trace-result-label">Object:</span>
-              <span class="trace-result-value">${data.object}</span>
-            </div>
-            <div class="trace-result-item">
-              <span class="trace-result-label">Master:</span>
-              <span class="trace-result-value">${data.master}</span>
-            </div>
-            <div class="trace-result-item">
-              <span class="trace-result-label">Registry:</span>
-              <span class="trace-result-value">${data.registry}</span>
-            </div>
-            <div class="trace-result-item">
-              <span class="trace-result-label">Date:</span>
-              <span class="trace-result-value">${data.date}</span>
-            </div>
-          `;
-        } else {
-          resultStatus.className = 'trace-result-status not-found';
-          resultStatus.textContent = '✗ NOT FOUND';
-          resultBody.innerHTML = `
-            <p class="trace-not-found-message">${data.message}</p>
-          `;
-        }
-      } catch (error) {
-        resultWrapper.style.display = 'block';
-        resultStatus.className = 'trace-result-status error';
-        resultStatus.textContent = '✗ ERROR';
-        resultBody.innerHTML = `
-          <p class="trace-error-message">Connection error. Please try again.</p>
-        `;
-      } finally {
-        // Reset button state
-        buttonText.style.display = 'inline';
-        buttonLoading.style.display = 'none';
-        submitButton.disabled = false;
+    
+    traceSubmit.addEventListener('click', function() {
+      const index = traceInput.value.trim();
+      verifyTrace(index);
+    });
+    
+    traceInput.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        const index = traceInput.value.trim();
+        verifyTrace(index);
       }
     });
+    
+    function verifyTrace(index) {
+      if (index.length < 6) {
+        alert('Index must be at least 6 characters');
+        return;
+      }
+      
+      // Show loading state
+      traceSubmit.disabled = true;
+      traceSubmit.innerHTML = 'VERIFYING...';
+      
+      // API call
+      fetch('/api/trace?index=' + encodeURIComponent(index))
+        .then(response => response.json())
+        .then(data => {
+          traceResult.style.display = 'block';
+          traceFound.style.display = 'none';
+          traceNotFound.style.display = 'none';
+          traceError.style.display = 'none';
+          
+          if (data.status === 'APPROVED') {
+            traceFound.style.display = 'block';
+          } else if (data.status === 'NOT_FOUND') {
+            traceNotFound.style.display = 'block';
+          } else {
+            traceError.style.display = 'block';
+          }
+        })
+        .catch(err => {
+          traceResult.style.display = 'block';
+          traceFound.style.display = 'none';
+          traceNotFound.style.display = 'none';
+          traceError.style.display = 'block';
+        })
+        .finally(() => {
+          traceSubmit.disabled = false;
+          traceSubmit.innerHTML = 'VERIFY <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10 L16 10 M16 10 L13 7 M16 10 L13 13" stroke="#FFF" stroke-width="1.5"/></svg>';
+        });
+    }
   });
 </script>

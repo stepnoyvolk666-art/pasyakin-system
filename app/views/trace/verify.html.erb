@@ -1,0 +1,62 @@
+<!-- TRACE Verification Result Page -->
+<section class="trace-result-page fade-in">
+  <div class="trace-result-container">
+    
+    <% if @object && @trace %>
+      <!-- Found State -->
+      <div class="trace-found">
+        <div class="status-badge approved">APPROVED</div>
+        
+        <h1 class="result-title">Certificate Verified</h1>
+        
+        <div class="result-grid">
+          <div class="result-row">
+            <span class="result-label">OBJECT</span>
+            <span class="result-value"><%= @object.name %></span>
+          </div>
+          <div class="result-row">
+            <span class="result-label">MASTER</span>
+            <span class="result-value"><%= @object.master.name %></span>
+          </div>
+          <div class="result-row">
+            <span class="result-label">REGISTRY</span>
+            <span class="result-value"><%= @object.series %></span>
+          </div>
+          <div class="result-row">
+            <span class="result-label">DATE</span>
+            <span class="result-value"><%= @object.created_at.strftime('%d %B %Y') %></span>
+          </div>
+          <div class="result-row">
+            <span class="result-label">REGISTRY INDEX</span>
+            <span class="result-value"><%= @object.registry_index %></span>
+          </div>
+          <% if @object.unique_code %>
+          <div class="result-row">
+            <span class="result-label">UNIQUE CODE</span>
+            <span class="result-value"><%= @object.formatted_unique_code %></span>
+          </div>
+          <% end %>
+        </div>
+        
+        <div class="result-actions">
+          <%= link_to "View Object", registry_path(@object.registry_index), class: "btn-outline" %>
+          <%= link_to "Download Certificate", download_certificate_trace_path(@object.registry_index), class: "btn-primary" %>
+        </div>
+      </div>
+      
+    <% else %>
+      <!-- Not Found State -->
+      <div class="trace-not-found">
+        <div class="status-badge not-found">NOT FOUND</div>
+        
+        <h1 class="result-title">ЗАПИСЬ НЕ НАЙДЕНА</h1>
+        <p class="not-found-text">Предоставленный индекс не зарегистрирован.</p>
+        
+        <div class="result-actions">
+          <%= link_to "Try Again", trace_path, class: "btn-primary" %>
+        </div>
+      </div>
+    <% end %>
+    
+  </div>
+</section>

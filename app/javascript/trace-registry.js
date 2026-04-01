@@ -1,0 +1,161 @@
+// TRACE Verification Functionality
+document.addEventListener('DOMContentLoaded', function() {
+  const traceInput = document.getElementById('trace-index');
+  const traceSubmit = document.getElementById('trace-submit');
+  const traceResult = document.getElementById('trace-result');
+  const traceFound = document.getElementById('trace-found');
+  const traceNotFound = document.getElementById('trace-not-found');
+  const traceError = document.getElementById('trace-error');
+  
+  // Get index from URL if present
+  const urlParams = new URLSearchParams(window.location.search);
+  const indexFromUrl = urlParams.get('index');
+  if (indexFromUrl) {
+    traceInput.value = indexFromUrl;
+    verifyTrace(indexFromUrl);
+  }
+  
+  if (traceSubmit) {
+    traceSubmit.addEventListener('click', function() {
+      const index = traceInput ? traceInput.value.trim() : '';
+      verifyTrace(index);
+    });
+  }
+  
+  if (traceInput) {
+    traceInput.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        const index = traceInput.value.trim();
+        verifyTrace(index);
+      }
+    });
+  }
+  
+  function verifyTrace(index) {
+    if (!index || index.length < 6) {
+      alert('Index must be at least 6 characters');
+      return;
+    }
+    
+    // Show loading state
+    if (traceSubmit) {
+      traceSubmit.disabled = true;
+      traceSubmit.innerHTML = 'VERIFYING...';
+    }
+    
+    // API call
+    fetch('/api/trace?index=' + encodeURIComponent(index))
+      .then(response => response.json())
+      .then(data => {
+        if (traceResult) traceResult.style.display = 'block';
+        if (traceFound) traceFound.style.display = 'none';
+        if (traceNotFound) traceNotFound.style.display = 'none';
+        if (traceError) traceError.style.display = 'none';
+        
+        if (data.status === 'APPROVED') {
+          if (traceFound) traceFound.style.display = 'block';
+        } else if (data.status === 'NOT_FOUND') {
+          if (traceNotFound) traceNotFound.style.display = 'block';
+        } else {
+          if (traceError) traceError.style.display = 'block';
+        }
+      })
+      .catch(err => {
+        console.error('Trace verification error:', err);
+        if (traceResult) traceResult.style.display = 'block';
+        if (traceFound) traceFound.style.display = 'none';
+        if (traceNotFound) traceNotFound.style.display = 'none';
+        if (traceError) traceError.style.display = 'block';
+      })
+      .finally(() => {
+        if (traceSubmit) {
+          traceSubmit.disabled = false;
+          traceSubmit.innerHTML = 'VERIFY <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10 L16 10 M16 10 L13 7 M16 10 L13 13" stroke="#FFF" stroke-width="1.5"/></svg>';
+        }
+      });
+  }
+  
+  // Registry Filters
+  const filterButtons = document.querySelectorAll('.filter-btn');
+  const objectCards = document.querySelectorAll('.registry-object-card');
+  
+  filterButtons.forEach(button => {
+    button.addEventListener('click', function() {
+      // Update active state
+      filterButtons.forEach(btn => btn.classList.remove('active'));
+      this.classList.add('active');
+      
+      const filter = this.textContent.trim().toLowerCase();
+      
+      // Filter cards
+      objectCards.forEach(card => {
+        const objectIndex = card.querySelector('.object-index')?.textContent || '';
+        const objectName = card.querySelector('.object-name')?.textContent || '';
+        const objectMaster = card.querySelector('.object-master')?.textContent || '';
+        
+        if (filter === 'all' || 
+            objectIndex.toLowerCase().includes(filter) ||
+            objectName.toLowerCase().includes(filter) ||
+            objectMaster.toLowerCase().includes(filter)) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+  
+  // Search functionality
+  const searchInput = document.querySelector('.search-input');
+  const searchButton = document.querySelector('.search-button');
+  
+  if (searchButton && searchInput) {
+    searchButton.addEventListener('click', function() {
+      const searchTerm = searchInput.value.trim().toLowerCase();
+      
+      objectCards.forEach(card => {
+        const objectIndex = card.querySelector('.object-index')?.textContent || '';
+        const objectName = card.querySelector('.object-name')?.textContent || '';
+        const objectMaster = card.querySelector('.object-master')?.textContent || '';
+        
+        if (objectIndex.toLowerCase().includes(searchTerm) ||
+            objectName.toLowerCase().includes(searchTerm) ||
+            objectMaster.toLowerCase().includes(searchTerm)) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+    
+    searchInput.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        searchButton.click();
+      }
+    });
+  }
+  
+  // Language toggle
+  const langToggle = document.getElementById('lang-toggle');
+  if (langToggle) {
+    langToggle.addEventListener('click', function(e) {
+      e.preventDefault();
+      const currentLang = document.documentElement.lang || 'ru';
+      const newLang = currentLang === 'ru' ? 'en' : 'ru';
+      document.documentElement.lang = newLang;
+      
+      // Update UI
+      const langActive = langToggle.querySelector('.lang-active');
+      const langInactive = langToggle.querySelector('.lang-inactive');
+      if (langActive && langInactive) {
+        langActive.textContent = newLang.toUpperCase();
+        langInactive.textContent = newLang === 'ru' ? 'EN' : 'RU';
+      }
+      
+      // Store in localStorage
+      localStorage.setItem('preferred_lang', newLang);
+      
+      console.log('Language switched to:', newLang);
+    });
+  }
+});

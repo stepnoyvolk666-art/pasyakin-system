@@ -1,51 +1,58 @@
-<section class="page-header fade-in">
-  <div class="page-container">
-    <h1 class="page-title">MASTER DASHBOARD</h1>
-  </div>
-</section>
-
-<section class="dashboard-section fade-in">
-  <div class="page-container">
-    <div class="dashboard-header">
+<!-- MASTERS DASHBOARD PAGE -->
+<div class="masters-dashboard-page">
+  <div class="dashboard-container">
+    <div class="dashboard-header-box">
       <div class="dashboard-welcome">
-        <h2 class="dashboard-heading">Welcome, <%= @master.name %></h2>
-        <p class="dashboard-subheading"><%= @master.company %></p>
+        <h1 class="dashboard-title">Welcome, <%= @master.name %></h1>
+        <p class="dashboard-subtitle"><%= @master.company %></p>
       </div>
       <div class="dashboard-actions">
-        <%= link_to 'Register New Object', new_masters_object_path, class: 'btn btn-primary' %>
-        <%= link_to 'Sign Out', masters_logout_path, method: :get, class: 'btn btn-secondary' %>
+        <%= link_to 'Register New Object', new_masters_object_path, class: 'dashboard-btn dashboard-btn-primary' %>
+        <%= link_to 'Sign Out', masters_logout_path, method: :get, class: 'dashboard-btn dashboard-btn-secondary' %>
       </div>
     </div>
 
     <div class="dashboard-content">
-      <h3 class="dashboard-section-title">Your Registered Objects</h3>
-      
+      <h2 class="dashboard-section-title">Your Registered Objects</h2>
+
       <% if @objects.any? %>
-        <div class="dashboard-grid">
+        <div class="objects-grid">
           <% @objects.each do |object| %>
-            <div class="dashboard-card">
-              <div class="dashboard-card-photo">
+            <div class="object-card">
+              <div class="object-photo">
                 <% if object.photo.present? %>
-                  <%= image_tag object.photo, alt: object.name %>
+                  <%= image_tag object.photo, alt: object.name, class: 'object-image' %>
                 <% else %>
-                  <div class="dashboard-card-placeholder">No Photo</div>
+                  <div class="object-placeholder">
+                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                      <rect width="48" height="48" fill="#E8E8E8"/>
+                      <circle cx="24" cy="18" r="6" fill="#D0D0D0"/>
+                      <path d="M12 36 C12 30 18 26 24 26 C30 26 36 30 36 36" fill="#D0D0D0"/>
+                    </svg>
+                  </div>
                 <% end %>
               </div>
-              <div class="dashboard-card-info">
-                <h4 class="dashboard-card-name"><%= object.name %></h4>
-                <p class="dashboard-card-index"><%= object.registry_index %></p>
-                <p class="dashboard-card-meta"><%= object.origin %> • <%= object.year %></p>
-                <%= link_to 'View Details', registry_path(object.registry_index), class: 'dashboard-card-link' %>
+              <div class="object-info">
+                <h3 class="object-name"><%= object.name %></h3>
+                <p class="object-index"><%= object.registry_index %></p>
+                <p class="object-meta"><%= object.origin %> • <%= object.year %></p>
+                <%= link_to 'View Details', registry_path(object.registry_index), class: 'object-link' %>
               </div>
             </div>
           <% end %>
         </div>
       <% else %>
         <div class="dashboard-empty">
-          <p>You haven't registered any objects yet.</p>
-          <%= link_to 'Register Your First Object', new_masters_object_path, class: 'btn btn-primary' %>
+          <div class="empty-icon">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+              <rect width="64" height="64" rx="8" fill="#E8E8E8"/>
+              <path d="M20 32 L28 40 L44 24" stroke="#999" stroke-width="3" fill="none"/>
+            </svg>
+          </div>
+          <p class="empty-text">You haven't registered any objects yet.</p>
+          <%= link_to 'Register Your First Object', new_masters_object_path, class: 'dashboard-btn dashboard-btn-primary' %>
         </div>
       <% end %>
     </div>
   </div>
-</section>
+</div>

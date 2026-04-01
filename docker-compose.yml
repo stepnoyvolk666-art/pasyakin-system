@@ -10,7 +10,7 @@ services:
       POSTGRES_PASSWORD: pasyakin_secret
       POSTGRES_DB: pasyakin_system_development
     ports:
-      - "5433:5432"
+      - "5434:5432"
 
   redis:
     image: redis:7-alpine

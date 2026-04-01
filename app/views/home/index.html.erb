@@ -1,41 +1,190 @@
-<section class="hero fade-in">
-  <div class="hero-container">
-    <h1 class="hero-title">PASYAKIN SYSTEM</h1>
-    <p class="hero-subtitle">Strategic Advisory · Compliance · Registry Infrastructure</p>
-    <div class="hero-actions">
-      <a href="<%= registry_index_path %>" class="btn btn-primary">Explore Registry</a>
-      <a href="<%= trace_path %>" class="btn btn-secondary">Verify Certificate</a>
-    </div>
+<!-- Hero Section -->
+<section class="hero-section fade-in">
+  <div class="hero-content">
+    <h1 class="hero-main-title">PASYAKIN SYSTEM</h1>
+    <p class="hero-subtitle">House of Masters</p>
+  </div>
+  
+  <!-- Four Cards -->
+  <div class="four-cards">
+    <a href="/via" class="card-four">
+      <h3 class="card-title">VIA</h3>
+      <p class="card-subtitle">ARCHIVE OF WAYS</p>
+    </a>
+    <a href="/arte" class="card-four">
+      <h3 class="card-title">ARTE</h3>
+      <p class="card-subtitle">ARCHIVE OF FORMS</p>
+    </a>
+    <a href="/collecta" class="card-four">
+      <h3 class="card-title">COLLECTA</h3>
+      <p class="card-subtitle">ARCHIVE OF FINDS</p>
+    </a>
+    <a href="/probatum" class="card-four">
+      <h3 class="card-title">PROBATUM</h3>
+      <p class="card-subtitle">STATE OF VERIFICATION</p>
+    </a>
+  </div>
+  
+  <!-- Description -->
+  <div class="hero-description">
+    <p>Система регистрации и фиксации пути, формы, ценности и допуска.</p>
+    <p>Не маркетинг. Не витрина. Не игра.</p>
+    <p class="strukture-title">СТРУКТУРА.</p>
   </div>
 </section>
 
-<section class="features fade-in">
-  <div class="features-container">
-    <div class="feature-card">
-      <h3 class="feature-title">Registry System</h3>
-      <p class="feature-description">Comprehensive database of certified objects with full traceability and verification.</p>
-      <a href="<%= registry_index_path %>" class="feature-link">Browse Registry →</a>
+<!-- PROBATUM Section -->
+<section class="probatum-section fade-in">
+  <h2 class="section-heading">PROBATUM</h2>
+  <p class="section-intro">PROBATUM - работа с решениями в средах, где последствия не отменяют ответственности.</p>
+  
+  <div class="structure-grid">
+    <div class="structure-title-block">
+      <h3>STRUKTURE</h3>
     </div>
-    <div class="feature-card">
-      <h3 class="feature-title">TRACE Verification</h3>
-      <p class="feature-description">Instant certificate verification using unique registry index for compliance assurance.</p>
-      <a href="<%= trace_path %>" class="feature-link">Verify Now →</a>
+    <div class="structure-items">
+      <div class="structure-item">
+        <span class="structure-label">Strategic Advisory</span>
+        <span class="structure-desc">среды, в которых ошибка необратима</span>
+      </div>
+      <div class="structure-item">
+        <span class="structure-label">VIA</span>
+        <span class="structure-desc">форма, культурная среда и ограниченные объекты</span>
+      </div>
+      <div class="structure-item">
+        <span class="structure-label">House of Masters</span>
+        <span class="structure-desc">единичные формы, допущенные через PROBATUM</span>
+      </div>
     </div>
-    <div class="feature-card">
-      <h3 class="feature-title">Master Access</h3>
-      <p class="feature-description">Secure portal for certified masters to register and manage their objects.</p>
-      <a href="<%= masters_login_path %>" class="feature-link">Master Login →</a>
-    </div>
+  </div>
+  
+  <div class="dark-box">
+    <p class="dark-box-title">Мы не занимаемся:</p>
+    <p>обучением, консультациями по теме, массовыми решениями, масштабируемыми продуктами.</p>
   </div>
 </section>
 
-<section class="about-preview fade-in">
-  <div class="about-container">
-    <h2 class="section-title">About PASYAKIN SYSTEM</h2>
-    <p class="section-description">
-      PASYAKIN SYSTEM provides strategic advisory services in compliance and risk management.
-      Our registry infrastructure ensures trust, transparency, and authority across all certified objects.
-    </p>
-    <a href="<%= about_path %>" class="btn btn-outline">Learn More</a>
+<!-- METHOD Section -->
+<section class="method-section fade-in">
+  <h2 class="section-heading">METHOD</h2>
+  <p class="section-intro">В основе PROBATUM — три принципа:</p>
+  
+  <div class="method-grid">
+    <div class="method-card dark">
+      <span class="method-number">01</span>
+      <h3 class="method-title">Форма</h3>
+      <p class="method-text">Решение существует, даже если его не объясняют.</p>
+    </div>
+    <div class="method-card light">
+      <span class="method-number">02</span>
+      <h3 class="method-title">Допуск</h3>
+      <p class="method-text">Не всё допустимо. Не всё должно быть реализовано.</p>
+    </div>
+    <div class="method-card light">
+      <span class="method-number">03</span>
+      <h3 class="method-title">Последствия</h3>
+      <p class="method-text">Каждое решение рассматривается через то, что станет невозможным после него.</p>
+    </div>
   </div>
+  
+  <div class="wide-box">
+    <p>Мы работаем там, где цена ошибки высока, а стандартные подходы не работают.</p>
+  </div>
+</section>
+
+<!-- SYSTEM Section -->
+<section class="system-section fade-in">
+  <h2 class="section-heading">SYSTEM</h2>
+  <p class="section-intro">STRATEGIC ADVISORY. Работа с решениями в условиях:</p>
+  
+  <div class="system-flow">
+    <div class="flow-box">
+      <p>Конфликта<br>интересов</p>
+    </div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-box">
+      <p>Высокой<br>неопределенности</p>
+    </div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-box">
+      <p>Крупных<br>ставок</p>
+    </div>
+  </div>
+  
+  <p class="system-note">Здесь не дают советы. Здесь удерживают решение.</p>
+  
+  <div class="system-grid">
+    <div class="system-card">
+      <h3>VIA</h3>
+      <p>Работа с формой и средой — фиксация процессов через путешествия, культуру, материю. Результат — предметы.</p>
+      <ul class="via-list">
+        <li>ограничены</li>
+        <li>зарегистрированы</li>
+        <li>не воспроизводятся по запросу</li>
+      </ul>
+    </div>
+    <div class="system-card">
+      <h3>HOUSE OF MASTERS</h3>
+      <p>Это высший уровень системы. Здесь фиксируются единичные формы, не предназначенные для тиражирования и иногда — не предназначенные для продажи.</p>
+      <p class="house-note">Допуск осуществляется через Probatum.</p>
+    </div>
+  </div>
+  
+  <div class="dark-box">
+    <p>Мы можем отказаться от работы без объяснения причин.</p>
+    <p class="dark-box-emphasis">Это часть системы.</p>
+  </div>
+</section>
+
+<!-- ACCESS Section -->
+<section class="access-section fade-in">
+  <h2 class="section-heading">ACCESS</h2>
+  <p class="section-intro">PROBATUM подойдет только тому, кто:</p>
+  
+  <div class="access-grid">
+    <div class="access-list-yes">
+      <p>✓ ответственность</p>
+      <p>✓ точность</p>
+      <p>✓ готовность к отказу</p>
+    </div>
+    <div class="access-list-no">
+      <p>✕ быстрый рост</p>
+      <p>✕ гарантия</p>
+      <p>✕ массовость</p>
+    </div>
+  </div>
+  
+  <p class="access-note">PROBATUM не для всех</p>
+</section>
+
+<!-- ABOUT Section -->
+<section class="about-section fade-in">
+  <h2 class="section-heading">ABOUT</h2>
+  
+  <div class="about-grid">
+    <div class="about-main">
+      <h3 class="about-name">Сергей Пасякин</h3>
+      <p class="about-desc">Работа в средах высокой ответственности. Конфликт. Неопределённость. Межкультурная среда.</p>
+    </div>
+    <div class="about-list">
+      <div class="about-item">международные проекты</div>
+      <div class="about-item">комплаенс и риск-контуры</div>
+      <div class="about-item">строительство и инвестиции</div>
+      <div class="about-item">работа в разных культурных средах</div>
+    </div>
+  </div>
+  
+  <div class="wide-box">
+    <p>Ключевая компетенция — дипломатичное удержание решений в конфликтных и неопределенных ситуациях.</p>
+  </div>
+</section>
+
+<!-- CONTACT Section -->
+<section class="contact-section fade-in">
+  <h2 class="section-heading">CONTACT</h2>
+  <p class="contact-intro">Если у вас есть запрос, который нельзя сформулировать как услугу и который требует ответственности, вы можете описать его кратко.</p>
+  
+  <a href="mailto:baliprimerealty@gmail.com" class="contact-email">baliprimerealty@gmail.com</a>
+  
+  <p class="contact-note">Ответ может быть отказом.</p>
 </section>

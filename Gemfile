@@ -72,3 +72,5 @@ gem "activeadmin", github: "activeadmin"
 
 # S3/MinIO storage for Active Storage
 gem "aws-sdk-s3", require: false
+
+gem "prawn-table", "~> 0.2.2"

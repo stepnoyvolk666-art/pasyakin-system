@@ -1,21 +1,25 @@
 <nav class="navbar">
   <div class="navbar-container">
     <div class="navbar-brand">
-      <a href="/" class="brand-logo">PASYAKIN SYSTEM</a>
+      <a href="/" class="brand-logo">
+        <%= image_tag "logo.svg", alt: "PASYAKIN SYSTEM", class: "logo-image" %>
+        <span class="brand-text">PASYAKIN SYSTEM</span>
+      </a>
     </div>
 
     <!-- Desktop Navigation -->
     <div class="navbar-menu desktop-menu">
-      <a href="<%= about_path %>" class="nav-link">ABOUT SYSTEM</a>
-      <a href="<%= registry_index_path %>" class="nav-link">REGISTRY</a>
-      <a href="<%= trace_path %>" class="nav-link">TRACE</a>
+      <a href="/via" class="nav-link">VIA</a>
+      <a href="/arte" class="nav-link">ARTE</a>
+      <a href="/collecta" class="nav-link">COLLECTA</a>
+      <a href="/probatum" class="nav-link">PROBATUM</a>
       <a href="<%= contact_path %>" class="nav-link">CONTACT</a>
-      <% if current_master %>
-        <a href="<%= masters_dashboard_path %>" class="nav-link nav-login"><%= current_master.name %></a>
-        <a href="<%= masters_logout_path %>" class="nav-link">LOGOUT</a>
-      <% else %>
-        <a href="<%= masters_login_path %>" class="nav-link nav-login">MASTERS</a>
-      <% end %>
+      <span class="nav-divider">|</span>
+      <a href="<%= trace_path %>" class="nav-link">TRACE</a>
+      <span class="nav-divider">|</span>
+      <a href="#" class="nav-link lang-link">
+        <span class="lang-active">RU</span><span class="lang-sep">|</span><span class="lang-inactive">EN</span>
+      </a>
     </div>
 
     <!-- Mobile Burger Button -->
@@ -36,10 +40,12 @@
         </svg>
       </button>
       <div class="mobile-menu-items">
-        <a href="<%= about_path %>" class="mobile-nav-link">ABOUT SYSTEM</a>
-        <a href="<%= registry_index_path %>" class="mobile-nav-link">REGISTRY</a>
-        <a href="<%= trace_path %>" class="mobile-nav-link">TRACE</a>
+        <a href="/via" class="mobile-nav-link">VIA</a>
+        <a href="/arte" class="mobile-nav-link">ARTE</a>
+        <a href="/collecta" class="mobile-nav-link">COLLECTA</a>
+        <a href="/probatum" class="mobile-nav-link">PROBATUM</a>
         <a href="<%= contact_path %>" class="mobile-nav-link">CONTACT</a>
+        <a href="<%= trace_path %>" class="mobile-nav-link">TRACE</a>
         <% if current_master %>
           <a href="<%= masters_dashboard_path %>" class="mobile-nav-link">DASHBOARD</a>
           <a href="<%= masters_logout_path %>" class="mobile-nav-link">LOGOUT</a>

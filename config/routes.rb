@@ -33,6 +33,7 @@ Rails.application.routes.draw do
   # API for trace verification
   namespace :api do
     get "trace", to: "trace#show"
+    get "trace.:format", to: "trace#show"
   end
 
   # Health check

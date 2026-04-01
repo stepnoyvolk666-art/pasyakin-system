@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 require "prawn"
-require "prawn/svg"
+require "prawn-svg"
 require "rqrcode"
 
 # Сервис для генерации PDF сертификатов с QR-кодом

@@ -1,5 +1,17 @@
-// TRACE Verification Functionality
-document.addEventListener('DOMContentLoaded', function() {
+// TRACE Verification & Registry Filters
+// Uses Turbo events for proper page load handling
+
+document.addEventListener('turbo:load', initTraceRegistry);
+document.addEventListener('DOMContentLoaded', initTraceRegistry);
+
+function initTraceRegistry() {
+  initTraceVerification();
+  initRegistryFilters();
+  initSearch();
+  initLangToggle();
+}
+
+function initTraceVerification() {
   const traceInput = document.getElementById('trace-index');
   const traceSubmit = document.getElementById('trace-submit');
   const traceResult = document.getElementById('trace-result');
@@ -10,13 +22,14 @@ document.addEventListener('DOMContentLoaded', function() {
   // Get index from URL if present
   const urlParams = new URLSearchParams(window.location.search);
   const indexFromUrl = urlParams.get('index');
-  if (indexFromUrl) {
+  if (indexFromUrl && traceInput) {
     traceInput.value = indexFromUrl;
     verifyTrace(indexFromUrl);
   }
   
   if (traceSubmit) {
-    traceSubmit.addEventListener('click', function() {
+    traceSubmit.addEventListener('click', function(e) {
+      e.preventDefault();
       const index = traceInput ? traceInput.value.trim() : '';
       verifyTrace(index);
     });
@@ -25,6 +38,7 @@ document.addEventListener('DOMContentLoaded', function() {
   if (traceInput) {
     traceInput.addEventListener('keypress', function(e) {
       if (e.key === 'Enter') {
+        e.preventDefault();
         const index = traceInput.value.trim();
         verifyTrace(index);
       }
@@ -74,8 +88,9 @@ document.addEventListener('DOMContentLoaded', function() {
         }
       });
   }
-  
-  // Registry Filters
+}
+
+function initRegistryFilters() {
   const filterButtons = document.querySelectorAll('.filter-btn');
   const objectCards = document.querySelectorAll('.registry-object-card');
   
@@ -85,33 +100,43 @@ document.addEventListener('DOMContentLoaded', function() {
       filterButtons.forEach(btn => btn.classList.remove('active'));
       this.classList.add('active');
       
-      const filter = this.textContent.trim().toLowerCase();
+      const filter = this.dataset.filter || this.textContent.trim().toLowerCase();
       
-      // Filter cards
+      // Filter cards by data-series attribute
       objectCards.forEach(card => {
+        const series = card.dataset.series || '';
         const objectIndex = card.querySelector('.object-index')?.textContent || '';
         const objectName = card.querySelector('.object-name')?.textContent || '';
         const objectMaster = card.querySelector('.object-master')?.textContent || '';
         
-        if (filter === 'all' || 
-            objectIndex.toLowerCase().includes(filter) ||
-            objectName.toLowerCase().includes(filter) ||
-            objectMaster.toLowerCase().includes(filter)) {
-          card.style.display = 'block';
-        } else {
-          card.style.display = 'none';
+        let matches = false;
+        
+        if (filter === 'all') {
+          matches = true;
+        } else if (series.toUpperCase().includes(filter.toUpperCase())) {
+          matches = true;
+        } else if (objectIndex.toUpperCase().includes(filter.toUpperCase())) {
+          matches = true;
+        } else if (objectName.toUpperCase().includes(filter.toUpperCase())) {
+          matches = true;
+        } else if (objectMaster.toUpperCase().includes(filter.toUpperCase())) {
+          matches = true;
         }
+        
+        card.style.display = matches ? 'block' : 'none';
       });
     });
   });
-  
-  // Search functionality
+}
+
+function initSearch() {
   const searchInput = document.querySelector('.search-input');
   const searchButton = document.querySelector('.search-button');
   
   if (searchButton && searchInput) {
     searchButton.addEventListener('click', function() {
       const searchTerm = searchInput.value.trim().toLowerCase();
+      const objectCards = document.querySelectorAll('.registry-object-card');
       
       objectCards.forEach(card => {
         const objectIndex = card.querySelector('.object-index')?.textContent || '';
@@ -130,12 +155,14 @@ document.addEventListener('DOMContentLoaded', function() {
     
     searchInput.addEventListener('keypress', function(e) {
       if (e.key === 'Enter') {
+        e.preventDefault();
         searchButton.click();
       }
     });
   }
-  
-  // Language toggle
+}
+
+function initLangToggle() {
   const langToggle = document.getElementById('lang-toggle');
   if (langToggle) {
     langToggle.addEventListener('click', function(e) {
@@ -158,4 +185,4 @@ document.addEventListener('DOMContentLoaded', function() {
       console.log('Language switched to:', newLang);
     });
   }
-});
+}

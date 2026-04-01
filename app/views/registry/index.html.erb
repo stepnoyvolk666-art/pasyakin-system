@@ -18,88 +18,53 @@
         </svg>
       </button>
     </div>
-    
+
     <div class="filter-buttons">
-      <button class="filter-btn active">All</button>
-      <button class="filter-btn">VIA</button>
-      <button class="filter-btn">ARTE</button>
-      <button class="filter-btn">COLLECTA</button>
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="VIA">VIA</button>
+      <button class="filter-btn" data-filter="ARTE">ARTE</button>
+      <button class="filter-btn" data-filter="COLLECTA">COLLECTA</button>
     </div>
   </div>
 </section>
 
 <!-- Registry Grid -->
 <section class="registry-grid-section fade-in">
-  <div class="registry-grid">
-    <!-- Object Card 1 -->
-    <div class="registry-object-card">
-      <div class="object-photo">
-        <div class="photo-placeholder">
-          <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-            <rect width="48" height="48" fill="#E8E8E8"/>
-            <circle cx="24" cy="18" r="6" fill="#D0D0D0"/>
-            <path d="M12 36 C12 30 18 26 24 26 C30 26 36 30 36 36" fill="#D0D0D0"/>
-          </svg>
+  <% if @objects.any? %>
+    <div class="registry-grid">
+      <% @objects.each do |object| %>
+        <div class="registry-object-card" data-series="<%= object.series %>">
+          <div class="object-photo">
+            <% if object.photo.present? %>
+              <%= image_tag object.photo, alt: object.name, class: 'object-image' %>
+            <% else %>
+              <div class="photo-placeholder">
+                <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                  <rect width="48" height="48" fill="#E8E8E8"/>
+                  <circle cx="24" cy="18" r="6" fill="#D0D0D0"/>
+                  <path d="M12 36 C12 30 18 26 24 26 C30 26 36 30 36 36" fill="#D0D0D0"/>
+                </svg>
+              </div>
+            <% end %>
+          </div>
+          <div class="object-info">
+            <h3 class="object-name"><%= object.name %></h3>
+            <p class="object-master"><%= object.master.name %></p>
+            <p class="object-index"><%= object.registry_index %></p>
+            <div class="object-meta">
+              <span class="meta-item"><%= object.origin %></span>
+              <span class="meta-item"><%= object.year %></span>
+            </div>
+            <%= link_to "View Details →", registry_path(object.registry_index), class: "object-link", data: { turbo: false } %>
+          </div>
         </div>
-      </div>
-      <div class="object-info">
-        <h3 class="object-name">Chapel Bench</h3>
-        <p class="object-master">Giovanni Sbilletti</p>
-        <p class="object-index">VIA.IT.II.210-0871</p>
-        <div class="object-meta">
-          <span class="meta-item">Italy</span>
-          <span class="meta-item">2024</span>
-        </div>
-        <a href="/registry/VIA.IT.II.210-0871" class="object-link">View Details →</a>
-      </div>
+      <% end %>
     </div>
-    
-    <!-- Object Card 2 -->
-    <div class="registry-object-card">
-      <div class="object-photo">
-        <div class="photo-placeholder">
-          <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-            <rect width="48" height="48" fill="#E8E8E8"/>
-            <circle cx="24" cy="18" r="6" fill="#D0D0D0"/>
-            <path d="M12 36 C12 30 18 26 24 26 C30 26 36 30 36 36" fill="#D0D0D0"/>
-          </svg>
-        </div>
-      </div>
-      <div class="object-info">
-        <h3 class="object-name">Tea Ceremony Set</h3>
-        <p class="object-master">Hiroshi Tanaka</p>
-        <p class="object-index">VIA.JP.ARTE.002</p>
-        <div class="object-meta">
-          <span class="meta-item">Japan</span>
-          <span class="meta-item">2024</span>
-        </div>
-        <a href="/registry/VIA.JP.ARTE.002" class="object-link">View Details →</a>
-      </div>
+  <% else %>
+    <div class="registry-empty">
+      <p>No objects registered yet.</p>
     </div>
-    
-    <!-- Object Card 3 -->
-    <div class="registry-object-card">
-      <div class="object-photo">
-        <div class="photo-placeholder">
-          <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-            <rect width="48" height="48" fill="#E8E8E8"/>
-            <circle cx="24" cy="18" r="6" fill="#D0D0D0"/>
-            <path d="M12 36 C12 30 18 26 24 26 C30 26 36 30 36 36" fill="#D0D0D0"/>
-          </svg>
-        </div>
-      </div>
-      <div class="object-info">
-        <h3 class="object-name">Ancient Vessel</h3>
-        <p class="object-master">Marie Dubois</p>
-        <p class="object-index">COLLECTA.FR.003</p>
-        <div class="object-meta">
-          <span class="meta-item">France</span>
-          <span class="meta-item">2024</span>
-        </div>
-        <a href="/registry/COLLECTA.FR.003" class="object-link">View Details →</a>
-      </div>
-    </div>
-  </div>
+  <% end %>
   
   <!-- Pagination -->
   <div class="registry-pagination">

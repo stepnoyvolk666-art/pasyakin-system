@@ -1,68 +1,89 @@
+# frozen_string_literal: true
+
+require "nokogiri"
+
 class CertificateGenerator
+  BASE_DOMAIN = ENV.fetch("BASE_DOMAIN", "https://pasyakin-system.stepnoy-volk.ru")
+
   def initialize(object, trace)
     @object = object
     @trace = trace
   end
 
   def generate_pdf
-    pdf = Prawn::Document.new(page_size: "A4", page_layout: :portrait)
+    # Load SVG template
+    svg_path = Rails.root.join("app/assets/images/certificate-template.svg")
+    svg_content = File.read(svg_path)
     
-    # Header
-    pdf.font_size 24
-    pdf.text "PASYAKIN SYSTEM", align: :center
-    pdf.font_size 14
-    pdf.text "REGISTRY CERTIFICATE", align: :center, style: :bold
-    pdf.move_down 30
+    # Parse SVG and replace placeholder text
+    doc = Nokogiri::XML(svg_content)
     
-    # Status badge
-    pdf.font_size 16
-    pdf.text "Status: #{@trace.status}", align: :center, style: :bold
-    pdf.move_down 30
+    # Replace placeholders with actual data
+    replace_text(doc, "registry-index", @object.registry_index)
+    replace_text(doc, "object-name", @object.name)
+    replace_text(doc, "master-name", @object.master.name)
+    replace_text(doc, "origin", @object.origin)
+    replace_text(doc, "material", @object.material)
+    replace_text(doc, "year", @object.year.to_s)
+    replace_text(doc, "series", @object.series)
     
-    # Object details table
-    pdf.font_size 12
-    data = [
-      ["OBJECT", @object.name],
-      ["REGISTRY INDEX", @object.registry_index],
-      ["MASTER", @object.master.name],
-      ["ORIGIN", @object.origin],
-      ["MATERIAL", @object.material],
-      ["YEAR", @object.year.to_s],
-      ["SERIES", @object.series],
-      ["VERIFIED DATE", @trace.verified_at&.strftime("%d %B %Y") || @object.created_at.strftime("%d %B %Y")],
-      ["CERTIFICATE DATE", Time.now.strftime("%d %B %Y")]
-    ]
+    verification_date = @trace.verified_at&.strftime("%d %B %Y") || @object.created_at.strftime("%d %B %Y")
+    replace_text(doc, "verification-date", verification_date)
+    replace_text(doc, "certificate-date", Time.current.strftime("%d %B %Y"))
     
-    pdf.table(data, 
-      column_widths: [150, 300],
-      cell_style: { 
-        borders: [:bottom], 
-        border_color: "CCCCCC",
-        padding: 10
-      },
-      row_colors: ["FFFFFF", "F5F5F5"]
-    ) do
-      cells.borders = [:bottom]
-      cells.border_width = 1
-      cells.border_color = "CCCCCC"
+    # Generate QR code and embed as base64
+    qr_url = "#{BASE_DOMAIN}/trace/#{@object.registry_index}"
+    qr_svg = generate_qr_svg(qr_url)
+    replace_qr_code(doc, qr_svg)
+    
+    # Return as PDF using prawn-svg
+    require "prawn"
+    require "prawn-svg"
+    
+    Prawn::Document.new(page_size: "A4", page_layout: :portrait, margin: 0) do |pdf|
+      pdf.svg doc.to_xml, width: pdf.page.width, height: pdf.page.height
     end
-    
-    pdf.move_down 50
-    
-    # QR Code placeholder (text representation)
-    pdf.font_size 10
-    pdf.text "Verification Code:", style: :bold
-    pdf.move_down 5
-    pdf.text @object.registry_index, font: "Courier", size: 14
-    pdf.move_down 20
-    pdf.text "Verify at: https://pasyakin-system.stepnoy-volk.ru/trace", size: 9
-    
-    # Footer
-    pdf.number_pages "Page <page> of <total>", 
-      at: [pdf.bounds.right - 100, 0],
-      align: :right,
-      size: 9
-    
-    pdf
+  end
+
+  def save_pdf(file_path)
+    pdf = generate_pdf
+    File.write(file_path, pdf.render)
+    file_path
+  end
+
+  private
+
+  def replace_text(doc, element_id, text)
+    # Try different SVG text element selectors
+    elements = doc.css("[id$='#{element_id}'], [id*='#{element_id}']")
+    elements.each do |el|
+      # Replace text content
+      if el.children.any? { |c| c.text? }
+        el.children.first.content = text
+      else
+        el.content = text
+      end
+    end
+  end
+
+  def replace_qr_code(doc, qr_svg)
+    # Find QR code placeholder element
+    qr_placeholder = doc.at_css("[id*='qr-code'], [id*='QR']")
+    if qr_placeholder
+      # Parse QR SVG and extract path data
+      qr_doc = Nokogiri::XML(qr_svg)
+      qr_placeholder.replace(qr_doc.root)
+    end
+  end
+
+  def generate_qr_svg(url)
+    require "rqrcode"
+    qr = RQRCode::QRCode.new(url)
+    qr.as_svg(
+      module_size: 4,
+      color: "000000",
+      fill: "ffffff",
+      standalone: true
+    )
   end
 end

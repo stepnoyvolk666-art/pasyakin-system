@@ -64,6 +64,7 @@ gem "devise", "~> 5.0"
 gem "prawn"
 gem "prawn-table"
 gem "prawn-svg"
+gem "nokogiri"
 
 # QR Code generation
 gem "rqrcode"

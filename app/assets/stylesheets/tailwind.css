@@ -1852,6 +1852,284 @@ p {
    RESPONSIVE FOR NEW SECTIONS
    ======================================== */
 
+/* ========================================
+   VIA PAGE STYLES
+   ======================================== */
+
+/* VIA Header */
+.via-header {
+  padding: 6rem 2rem 4rem;
+  background: var(--color-bg);
+}
+
+.via-header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.via-title-section {
+  padding-right: 2rem;
+  border-right: 1px solid var(--color-border);
+}
+
+.via-main-title {
+  font-size: 5rem;
+  font-weight: var(--font-weight-light);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text);
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.via-description p {
+  font-size: 1.125rem;
+  font-weight: var(--font-weight-light);
+  color: var(--color-text-secondary);
+  margin-bottom: 0.5rem;
+  line-height: 1.8;
+}
+
+.via-right-section {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  padding-left: 2rem;
+}
+
+.via-right-item {
+  font-size: 2.5rem;
+  font-weight: var(--font-weight-light);
+  letter-spacing: 0.05em;
+  color: var(--color-text);
+}
+
+/* What is Recorded */
+.what-recorded {
+  padding: 4rem 2rem;
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+}
+
+.recorded-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 2rem auto 0;
+}
+
+.recorded-card {
+  background: var(--color-bg-card);
+  padding: 2rem;
+  text-align: center;
+  font-size: 0.9375rem;
+  font-weight: var(--font-weight-light);
+  color: var(--color-text);
+  letter-spacing: 0.05em;
+}
+
+/* Registry Section */
+.registry-section {
+  padding: 4rem 2rem;
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+}
+
+.registry-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+}
+
+.registry-left {
+  padding-right: 2rem;
+  border-right: 1px solid var(--color-border);
+}
+
+.registry-column {
+  font-size: 1.25rem;
+  font-weight: var(--font-weight-light);
+  letter-spacing: 0.1em;
+  color: var(--color-text);
+  margin-bottom: 2rem;
+}
+
+.registry-case {
+  font-size: 1.125rem;
+  font-weight: var(--font-weight-light);
+  color: var(--color-text);
+  margin-bottom: 1rem;
+  letter-spacing: 0.05em;
+}
+
+.registry-right {
+  padding-left: 2rem;
+}
+
+.registry-table {
+  margin-bottom: 3rem;
+}
+
+.registry-table-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.registry-table-row.header {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+  text-transform: uppercase;
+  font-size: 0.875rem;
+  letter-spacing: 0.1em;
+}
+
+.registry-table-row:not(.header) {
+  font-weight: var(--font-weight-light);
+  color: var(--color-text-secondary);
+  font-size: 0.9375rem;
+}
+
+.table-cell {
+  padding: 0.5rem 0;
+}
+
+/* Serial Info */
+.serial-info {
+  padding: 4rem 2rem;
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+}
+
+.serial-note {
+  font-size: 1rem;
+  font-weight: var(--font-weight-light);
+  color: var(--color-text-secondary);
+  margin-bottom: 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.example-entry {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.entry-code {
+  font-size: 1.5rem;
+  font-weight: var(--font-weight-light);
+  color: var(--color-text);
+  margin-bottom: 2rem;
+  letter-spacing: 0.05em;
+}
+
+.entry-details {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.detail-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.detail-label {
+  font-size: 0.8125rem;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.detail-value {
+  font-size: 1rem;
+  font-weight: var(--font-weight-light);
+  color: var(--color-text);
+}
+
+/* Responsive for VIA */
+@media (max-width: 1024px) {
+  .via-header-content {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  
+  .via-title-section {
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
+    padding-right: 0;
+    padding-bottom: 2rem;
+  }
+  
+  .via-right-section {
+    padding-left: 0;
+  }
+  
+  .via-right-item {
+    font-size: 2rem;
+  }
+  
+  .recorded-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .registry-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .registry-left {
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
+    padding-right: 0;
+    padding-bottom: 2rem;
+  }
+  
+  .registry-right {
+    padding-left: 0;
+  }
+  
+  .entry-details {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .via-main-title {
+    font-size: 3.5rem;
+  }
+  
+  .via-right-item {
+    font-size: 1.5rem;
+  }
+  
+  .recorded-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .registry-table-row {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 375px) {
+  .via-main-title {
+    font-size: 2.5rem;
+  }
+}
+
 @media (max-width: 1024px) {
   .four-cards {
     grid-template-columns: repeat(2, 1fr);

@@ -1,10 +1,16 @@
 Rails.application.routes.draw do
   devise_for :admin_users, ActiveAdmin::Devise.config
   ActiveAdmin.routes(self)
+  
   # Root
   root "home#index"
 
-  # Main pages
+  # Main pages - PASYAKIN SYSTEM sections
+  get "via", to: "via#index", as: :via
+  get "arte", to: "home#arte", as: :arte
+  get "collecta", to: "home#collecta", as: :collecta
+  get "probatum", to: "home#probatum", as: :probatum
+  
   get "about", to: "home#about", as: :about
   get "contact", to: "home#contact", as: :contact
 

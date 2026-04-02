@@ -483,6 +483,7 @@ DEPENDENCIES
   importmap-rails
   jbuilder
   kamal
+  nokogiri
   pg (~> 1.1)
   prawn
   prawn-svg

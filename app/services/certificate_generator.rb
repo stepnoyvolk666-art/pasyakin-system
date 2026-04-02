@@ -27,53 +27,43 @@ class CertificateGenerator
       # Header
       pdf.move_down 30
       pdf.font_size 28
-      pdf.font_style :bold
-      pdf.text "PASYAKIN SYSTEM", align: :center, color: "000000"
+      pdf.text "PASYAKIN SYSTEM", align: :center, style: :bold, color: "000000"
       
       pdf.font_size 14
-      pdf.font_style :normal
       pdf.text "House of Masters", align: :center, color: "666666"
       
       pdf.move_down 20
       pdf.font_size 18
-      pdf.font_style :bold
-      pdf.text "REGISTRY CERTIFICATE", align: :center, color: "000000"
+      pdf.text "REGISTRY CERTIFICATE", align: :center, style: :bold, color: "000000"
       
       pdf.move_down 40
       
       # Certificate details
       pdf.font_size 11
-      pdf.font_style :normal
       
       # Object Name
       pdf.font_size 16
-      pdf.font_style :bold
-      pdf.text "Object:", color: "333333"
+      pdf.text "Object:", style: :bold, color: "333333"
       pdf.font_size 14
-      pdf.font_style :normal
       pdf.text @object.name, color: "000000"
       pdf.move_down 20
       
       # Registry Index
       pdf.font_size 12
-      pdf.font_style :bold
-      pdf.text "Registry Index:", color: "333333"
+      pdf.text "Registry Index:", style: :bold, color: "333333"
       pdf.font_size 14
-      pdf.font_style :normal
       pdf.text @object.registry_index, color: "000000"
       pdf.move_down 20
       
       # Master
       master_name = @object.master&.name || "Unknown Master"
       pdf.font_size 12
-      pdf.font_style :bold
-      pdf.text "Master:", color: "333333"
+      pdf.text "Master:", style: :bold, color: "333333"
       pdf.font_size 14
-      pdf.font_style :normal
       pdf.text master_name, color: "000000"
       pdf.move_down 20
       
-      # Details grid
+      # Details
       pdf.font_size 11
       details = [
         ["Origin:", @object.origin || "Unknown"],
@@ -83,9 +73,7 @@ class CertificateGenerator
       ]
       
       details.each do |label, value|
-        pdf.font_style :bold
-        pdf.text label, color: "333333"
-        pdf.font_style :normal
+        pdf.text label, style: :bold, color: "333333"
         pdf.text value, color: "000000"
         pdf.move_down 15
       end
@@ -93,10 +81,7 @@ class CertificateGenerator
       # Verification Date
       pdf.move_down 10
       verification_date = @trace.verified_at&.strftime("%d %B %Y") || @object.created_at.strftime("%d %B %Y")
-      pdf.font_size 11
-      pdf.font_style :bold
-      pdf.text "Verified:", color: "333333"
-      pdf.font_style :normal
+      pdf.text "Verified:", style: :bold, color: "333333"
       pdf.text verification_date, color: "000000"
       
       pdf.move_down 40
@@ -105,7 +90,7 @@ class CertificateGenerator
       qr_url = "#{BASE_DOMAIN}/trace/#{@object.registry_index}"
       qr = RQRCode::QRCode.new(qr_url)
       
-      # Generate QR as PNG and add to PDF
+      # Generate QR as PNG
       require 'stringio'
       qr_png = qr.as_png(
         bit_depth: 1,
@@ -117,13 +102,11 @@ class CertificateGenerator
         resize_exactly_to: false
       )
       
-      # Save QR to temp file
+      # Save QR to temp and add to PDF
       require 'tempfile'
       Tempfile.create(['qr', '.png']) do |f|
         qr_png.save(f.path)
-        pdf.image f.path, 
-                  position: :center, 
-                  width: 120
+        pdf.image f.path, position: :center, width: 120
       end
       
       pdf.move_down 10

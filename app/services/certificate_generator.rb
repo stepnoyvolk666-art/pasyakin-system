@@ -13,9 +13,12 @@ class CertificateGenerator
 
   def generate_pdf
     Prawn::Document.new(page_size: "A4", page_layout: :landscape, margin: 0) do |pdf|
+      page_width = pdf.page.width
+      page_height = pdf.page.height
+      
       # Load and embed the SVG template as background
       svg_path = Rails.root.join("app/assets/images/certificate-template.svg")
-      pdf.svg File.read(svg_path), at: [0, pdf.page.height], width: pdf.page.width, height: pdf.page.height
+      pdf.svg File.read(svg_path), at: [0, page_height], width: page_width, height: page_height
       
       # Add dynamic text data over the SVG template
       # Registry Index (top right area)

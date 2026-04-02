@@ -63,8 +63,8 @@ gem "devise", "~> 5.0"
 # PDF generation
 gem "prawn"
 gem "prawn-table"
-gem "wkhtmltopdf-binary"
-gem "wicked_pdf"
+gem "prawn-svg"
+gem "nokogiri"
 
 # QR Code generation
 gem "rqrcode"

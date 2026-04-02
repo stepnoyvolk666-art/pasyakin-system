@@ -19,42 +19,17 @@ class TraceController < ApplicationController
     @trace = @object&.trace
 
     if @object && @trace
-      # Generate QR code
-      qr_url = "#{BASE_DOMAIN}/trace/#{@object.registry_index}"
-      qr = RQRCode::QRCode.new(qr_url)
-      @qr_code_svg = qr.as_svg(module_size: 4, color: "000", fill: "ffffff").html_safe
-      
-      # Prepare data for template
-      @object_name = @object.name
-      @master_name = @object.master&.name || "Unknown Master"
-      @origin = @object.origin || "Unknown"
-      @material = @object.material || "Unknown"
-      @year = @object.year.to_s
-      @series = @object.series || "Unknown"
-      @registry_index = @object.registry_index
-      @verification_date = @trace.verified_at&.strftime("%d %B %Y") || @object.created_at.strftime("%d %B %Y")
-      
-      # Render PDF from HTML template
-      respond_to do |format|
-        format.pdf do
-          render pdf: "certificate-#{@object.registry_index}",
-                 template: "trace/certificate.html.erb",
-                 layout: false,
-                 disposition: "inline",
-                 page_size: "A4",
-                 margin: { top: 10, bottom: 10, left: 10, right: 10 },
-                 encoding: "UTF-8"
-        end
-      end
+      generator = CertificateGenerator.new(@object, @trace)
+      pdf_data = generator.generate_pdf.render
+
+      # Открывать в браузере (inline) вместо скачивания
+      send_data pdf_data,
+                filename: "certificate-#{@object.registry_index}.pdf",
+                type: "application/pdf",
+                disposition: "inline"
     else
       redirect_to trace_path, alert: "Объект не найден"
     end
-  end
-
-  private
-
-  def BASE_DOMAIN
-    ENV.fetch("BASE_DOMAIN", "https://pasyakin-system.stepnoy-volk.ru")
   end
 
   private

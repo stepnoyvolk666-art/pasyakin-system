@@ -14,9 +14,11 @@
   --color-border: #D0D0D0;
   --color-border-light: #E0E0E0;
   
-  /* Typography - Luxerie and Maven Pro */
+  /* Typography - Luxerie for headings, Maven Pro for body */
   --font-primary: 'Luxerie', 'Maven Pro', 'Helvetica Neue', 'Arial', sans-serif;
   --font-secondary: 'Maven Pro', 'Helvetica Neue', 'Arial', sans-serif;
+  --font-heading: 'Luxerie', 'Maven Pro', sans-serif;
+  --font-body: 'Maven Pro', 'Helvetica Neue', 'Arial', sans-serif;
   --font-weight-light: 300;
   --font-weight-regular: 400;
   --font-weight-medium: 500;
@@ -115,7 +117,7 @@ html {
 }
 
 body {
-  font-family: var(--font-primary);
+  font-family: var(--font-body);
   background-color: var(--color-bg);
   color: var(--color-text);
   line-height: 1.6;
@@ -125,6 +127,20 @@ body {
   flex-direction: column;
   -webkit-font-smoothing: antialiased;
 }
+
+/* Apply Luxerie to all headings */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: var(--font-weight-light);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-text);
+  margin-bottom: 1rem;
+}
+
+h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
+h2 { font-size: clamp(2rem, 4vw, 3rem); }
+h3 { font-size: clamp(1.5rem, 3vw, 2rem); }
 
 .main-content {
   flex: 1;

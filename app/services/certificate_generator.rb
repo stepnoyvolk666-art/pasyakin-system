@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require "prawn"
-require "prawn-svg"
 require "rqrcode"
 
 class CertificateGenerator
@@ -13,124 +12,131 @@ class CertificateGenerator
   end
 
   def generate_pdf
-    Prawn::Document.new(page_size: "A4", page_layout: :portrait, margin: 0) do |pdf|
-      # Load SVG template
-      svg_path = Rails.root.join("app/assets/images/certificate-template.svg")
-      svg_content = File.read(svg_path)
+    Prawn::Document.new(page_size: "A4", page_layout: :portrait, margin: 50) do |pdf|
+      # Border
+      pdf.stroke_color "333333"
+      pdf.line_width 3
+      pdf.rectangle [pdf.bounds.left, pdf.bounds.top], pdf.bounds.width, pdf.bounds.height
+      pdf.stroke
       
-      # Render SVG as full page background
-      pdf.svg svg_content, 
-              at: [0, pdf.page.height],
-              width: pdf.page.width,
-              height: pdf.page.height
+      pdf.stroke_color "666666"
+      pdf.line_width 1
+      pdf.rectangle [pdf.bounds.left + 5, pdf.bounds.top + 5], pdf.bounds.width - 10, pdf.bounds.height - 10
+      pdf.stroke
       
-      # Add dynamic text overlay
-      pdf.font "Helvetica"
-      
-      # Certificate Number
-      pdf.font_size 11
-      pdf.text_box @object.registry_index, 
-        at: [450, 750],
-        width: 140,
-        align: :right,
-        color: "#333333"
-      
-      # Object Name (center, large)
-      pdf.font_size 18
+      # Header
+      pdf.move_down 30
+      pdf.font_size 28
       pdf.font_style :bold
-      pdf.text_box @object.name,
-        at: [100, 520],
-        width: 400,
-        align: :center,
-        color: "#000000"
+      pdf.text "PASYAKIN SYSTEM", align: :center, color: "000000"
       
-      # Master Name
       pdf.font_size 14
       pdf.font_style :normal
-      master_name = @object.master&.name || "Unknown Master"
-      pdf.text_box "Master: #{master_name}",
-        at: [100, 470],
-        width: 400,
-        align: :center,
-        color: "#333333"
+      pdf.text "House of Masters", align: :center, color: "666666"
       
-      # Origin & Material
-      pdf.font_size 11
-      origin = @object.origin || "Unknown"
-      material = @object.material || "Unknown"
-      pdf.text_box "#{origin} • #{material}",
-        at: [100, 440],
-        width: 400,
-        align: :center,
-        color: "#666666"
-      
-      # Year & Series
-      pdf.font_size 11
-      year = @object.year || "N/A"
-      series = @object.series || "N/A"
-      pdf.text_box "Year: #{year} • Series: #{series}",
-        at: [100, 415],
-        width: 400,
-        align: :center,
-        color: "#666666"
-      
-      # Registry Index label
-      pdf.font_size 14
-      pdf.font_style :bold
-      pdf.text_box "REGISTRY INDEX",
-        at: [100, 360],
-        width: 400,
-        align: :center,
-        color: "#999999"
-      
-      # Registry Index value (large)
+      pdf.move_down 20
       pdf.font_size 18
-      pdf.text_box @object.registry_index,
-        at: [100, 330],
-        width: 400,
-        align: :center,
-        color: "#000000"
+      pdf.font_style :bold
+      pdf.text "REGISTRY CERTIFICATE", align: :center, color: "000000"
+      
+      pdf.move_down 40
+      
+      # Certificate details
+      pdf.font_size 11
+      pdf.font_style :normal
+      
+      # Object Name
+      pdf.font_size 16
+      pdf.font_style :bold
+      pdf.text "Object:", color: "333333"
+      pdf.font_size 14
+      pdf.font_style :normal
+      pdf.text @object.name, color: "000000"
+      pdf.move_down 20
+      
+      # Registry Index
+      pdf.font_size 12
+      pdf.font_style :bold
+      pdf.text "Registry Index:", color: "333333"
+      pdf.font_size 14
+      pdf.font_style :normal
+      pdf.text @object.registry_index, color: "000000"
+      pdf.move_down 20
+      
+      # Master
+      master_name = @object.master&.name || "Unknown Master"
+      pdf.font_size 12
+      pdf.font_style :bold
+      pdf.text "Master:", color: "333333"
+      pdf.font_size 14
+      pdf.font_style :normal
+      pdf.text master_name, color: "000000"
+      pdf.move_down 20
+      
+      # Details grid
+      pdf.font_size 11
+      details = [
+        ["Origin:", @object.origin || "Unknown"],
+        ["Material:", @object.material || "Unknown"],
+        ["Year:", @object.year.to_s],
+        ["Series:", @object.series || "Unknown"]
+      ]
+      
+      details.each do |label, value|
+        pdf.font_style :bold
+        pdf.text label, color: "333333"
+        pdf.font_style :normal
+        pdf.text value, color: "000000"
+        pdf.move_down 15
+      end
       
       # Verification Date
-      pdf.font_size 10
+      pdf.move_down 10
       verification_date = @trace.verified_at&.strftime("%d %B %Y") || @object.created_at.strftime("%d %B %Y")
-      pdf.text_box "Verified: #{verification_date}",
-        at: [100, 290],
-        width: 400,
-        align: :center,
-        color: "#666666"
+      pdf.font_size 11
+      pdf.font_style :bold
+      pdf.text "Verified:", color: "333333"
+      pdf.font_style :normal
+      pdf.text verification_date, color: "000000"
+      
+      pdf.move_down 40
       
       # QR Code
       qr_url = "#{BASE_DOMAIN}/trace/#{@object.registry_index}"
       qr = RQRCode::QRCode.new(qr_url)
-      qr_svg = qr.as_svg(module_size: 4, color: "000", fill: "ffffff")
       
-      # Save QR SVG to temp and render
+      # Generate QR as PNG and add to PDF
+      require 'stringio'
+      qr_png = qr.as_png(
+        bit_depth: 1,
+        border_modules: 4,
+        color_mode: ChunkyPNG::COLOR_GRAYSCALE,
+        color: "000000",
+        fill: "ffffff",
+        module_px_size: 6,
+        resize_exactly_to: false
+      )
+      
+      # Save QR to temp file
       require 'tempfile'
-      Tempfile.create(['qr', '.svg']) do |f|
-        f.write(qr_svg)
-        f.close
-        pdf.svg File.read(f.path), 
-                at: [250, 150],
-                width: 100,
-                height: 100
+      Tempfile.create(['qr', '.png']) do |f|
+        qr_png.save(f.path)
+        pdf.image f.path, 
+                  position: :center, 
+                  width: 120
       end
       
-      # QR Label
-      pdf.font_size 8
-      pdf.text_box "Scan to verify",
-        at: [250, 135],
-        width: 100,
-        align: :center,
-        color: "#999999"
+      pdf.move_down 10
+      pdf.font_size 9
+      pdf.text "Scan to verify authenticity", align: :center, color: "666666"
+      pdf.text qr_url, align: :center, color: "999999", size: 8
       
       # Footer
-      pdf.font_size 7
-      pdf.text_box "PASYAKIN SYSTEM • House of Masters",
-        at: [100, 80],
-        width: 400,
-        align: :center,
-        color: "#CCCCCC"
+      pdf.move_down 30
+      pdf.font_size 8
+      pdf.text "© #{Time.current.year} PASYAKIN SYSTEM. All rights reserved.", 
+               align: :center, 
+               color: "CCCCCC"
     end
   end
 

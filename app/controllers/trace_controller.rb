@@ -22,10 +22,11 @@ class TraceController < ApplicationController
       generator = CertificateGenerator.new(@object, @trace)
       pdf_data = generator.generate_pdf.render
 
+      # Открывать в браузере (inline) вместо скачивания
       send_data pdf_data,
                 filename: "certificate-#{@object.registry_index}.pdf",
                 type: "application/pdf",
-                disposition: "attachment"
+                disposition: "inline"
     else
       redirect_to trace_path, alert: "Объект не найден"
     end

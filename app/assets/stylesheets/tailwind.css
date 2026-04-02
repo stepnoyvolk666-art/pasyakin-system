@@ -34,12 +34,12 @@
   --spacing-2xl: 4rem;
 }
 
-/* Font Faces - Local fonts */
+/* Font Faces - Local fonts from assets/fonts/ */
 
 /* Luxerie - Primary Display Font */
 @font-face {
   font-family: 'Luxerie';
-  src: asset-url('Luxerie.ttf') format('truetype');
+  src: url('/fonts/Luxerie.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -47,7 +47,7 @@
 
 @font-face {
   font-family: 'Luxerie';
-  src: asset-url('Luxerie.ttf') format('truetype');
+  src: url('/fonts/Luxerie.ttf') format('truetype');
   font-weight: 300;
   font-style: normal;
   font-display: swap;
@@ -55,7 +55,7 @@
 
 @font-face {
   font-family: 'Luxerie';
-  src: asset-url('Luxerie-Bold.ttf') format('truetype');
+  src: url('/fonts/Luxerie-Bold.ttf') format('truetype');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -64,7 +64,7 @@
 /* Maven Pro - Body Text Font */
 @font-face {
   font-family: 'Maven Pro';
-  src: asset-url('MavenPro-Regular.ttf') format('truetype');
+  src: url('/fonts/MavenPro-Regular.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -72,7 +72,7 @@
 
 @font-face {
   font-family: 'Maven Pro';
-  src: asset-url('MavenPro-Light.ttf') format('truetype');
+  src: url('/fonts/MavenPro-Light.ttf') format('truetype');
   font-weight: 300;
   font-style: normal;
   font-display: swap;
@@ -80,7 +80,7 @@
 
 @font-face {
   font-family: 'Maven Pro';
-  src: asset-url('MavenPro-Medium.ttf') format('truetype');
+  src: url('/fonts/MavenPro-Medium.ttf') format('truetype');
   font-weight: 500;
   font-style: normal;
   font-display: swap;
@@ -88,7 +88,7 @@
 
 @font-face {
   font-family: 'Maven Pro';
-  src: asset-url('MavenPro-SemiBold.ttf') format('truetype');
+  src: url('/fonts/MavenPro-SemiBold.ttf') format('truetype');
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -96,7 +96,7 @@
 
 @font-face {
   font-family: 'Maven Pro';
-  src: asset-url('MavenPro-Bold.ttf') format('truetype');
+  src: url('/fonts/MavenPro-Bold.ttf') format('truetype');
   font-weight: 700;
   font-style: normal;
   font-display: swap;

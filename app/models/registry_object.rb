@@ -1,6 +1,9 @@
 class RegistryObject < ApplicationRecord
   belongs_to :master
   has_one :trace, dependent: :destroy
+  
+  # Active Storage для загрузки фото в MinIO
+  has_one_attached :photo_file
 
   validates :name, presence: true
   validates :registry_index, presence: true, uniqueness: true
@@ -15,6 +18,15 @@ class RegistryObject < ApplicationRecord
   # Форматированный уникальный код с префиксом
   def formatted_unique_code
     unique_code ? "PSY-#{unique_code}" : nil
+  end
+  
+  # URL фото (либо из photo_file, либо из photo URL)
+  def photo_url
+    if photo_file.attached?
+      Rails.application.routes.url_helpers.rails_blob_url(photo_file, only_path: false)
+    elsif photo.present?
+      photo
+    end
   end
 
   private

@@ -1,0 +1,174 @@
+/* ========================================
+   COLLECTA PAGE - EXACT FIGMA MATCH
+   ======================================== */
+
+.collecta-page {
+  padding: 140px 40px 80px;
+  background: #F5F5F5;
+  min-height: 100vh;
+}
+
+.collecta-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Header Section */
+.collecta-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  margin-bottom: 80px;
+}
+
+.collecta-title {
+  font-size: 64px;
+  font-weight: 300;
+  letter-spacing: 6.4px;
+  text-transform: uppercase;
+  color: #000000;
+  margin: 0;
+}
+
+.collecta-description {
+  padding-top: 10px;
+}
+
+.collecta-subtitle {
+  font-size: 18px;
+  font-weight: 400;
+  color: #000000;
+  margin: 0 0 16px 0;
+  line-height: 1.6;
+}
+
+.collecta-text {
+  font-size: 18px;
+  font-weight: 300;
+  color: #666666;
+  margin: 0;
+  line-height: 1.8;
+}
+
+/* Not Statements Section */
+.collecta-not-section {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  padding: 40px 0;
+  border-top: 1px solid #D0D0D0;
+  border-bottom: 1px solid #D0D0D0;
+  margin-bottom: 80px;
+}
+
+.not-item {
+  font-size: 18px;
+  font-weight: 300;
+  color: #000000;
+  text-align: center;
+  letter-spacing: 0.9px;
+}
+
+/* Description Section */
+.collecta-desc-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  margin-bottom: 100px;
+}
+
+.collecta-desc-text {
+  font-size: 18px;
+  font-weight: 300;
+  color: #666666;
+  margin: 0;
+  line-height: 1.8;
+}
+
+/* Indexing Section */
+.collecta-indexing {
+  margin-top: 60px;
+}
+
+.indexing-title {
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: 3.2px;
+  text-transform: uppercase;
+  color: #000000;
+  margin: 0 0 16px 0;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #D0D0D0;
+}
+
+.indexing-subtitle {
+  font-size: 18px;
+  font-weight: 300;
+  color: #000000;
+  margin: 32px 0 60px 0;
+  line-height: 1.6;
+}
+
+.indexing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 60px;
+}
+
+.indexing-item {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.indexing-item-title {
+  font-size: 18px;
+  font-weight: 400;
+  color: #000000;
+  margin: 0 0 24px 0;
+  letter-spacing: 0.9px;
+}
+
+.indexing-item-text {
+  font-size: 16px;
+  font-weight: 300;
+  color: #999999;
+  margin: 0;
+  line-height: 1.8;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .collecta-header {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  
+  .collecta-desc-section {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  
+  .indexing-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .collecta-page {
+    padding: 120px 24px 60px;
+  }
+  
+  .collecta-title {
+    font-size: 40px;
+  }
+  
+  .collecta-not-section {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  
+  .indexing-title {
+    font-size: 24px;
+  }
+}

@@ -1,114 +1,56 @@
 <!-- COLLECTA Page - EXACT FIGMA MATCH -->
-<section class="collecta-header-section fade-in">
-  <div class="collecta-header-content">
-    <div class="collecta-left">
-      <h1 class="collecta-main-title">COLLECTA</h1>
+<section class="collecta-page fade-in">
+  <div class="collecta-container">
+    
+    <!-- Header Section -->
+    <div class="collecta-header">
+      <h1 class="collecta-title">COLLECTA</h1>
       <div class="collecta-description">
-        <p>COLLECTA does not guarantee discovery.</p>
-        <p>COLLECTA guarantees documentation.</p>
+        <p class="collecta-subtitle"><%= t('collecta.subtitle') %></p>
+        <p class="collecta-text"><%= t('collecta.description') %></p>
       </div>
     </div>
-    
-    <div class="collecta-right">
-      <h2 class="collecta-right-item">DISCOVERY.</h2>
-      <h2 class="collecta-right-item">AUTHENTICATION</h2>
-      <h2 class="collecta-right-item">PRESERVATION.</h2>
-    </div>
-  </div>
-</section>
 
-<!-- What is Recorded -->
-<section class="what-recorded-section fade-in">
-  <h2 class="section-heading-light">WHAT IS RECORDED</h2>
-  
-  <div class="recorded-cards">
-    <div class="recorded-card">Provenance</div>
-    <div class="recorded-card">Authenticity</div>
-    <div class="recorded-card">Historical context</div>
-    <div class="recorded-card">Preservation status</div>
-  </div>
-</section>
-
-<!-- Registry Table -->
-<section class="registry-table-section fade-in">
-  <div class="registry-table-grid">
-    <div class="registry-table-left">
-      <h3 class="table-column-title">CASE</h3>
-      <div class="registry-case-item">COLLECTA / FRANCE / DUBOIS / 001</div>
-      <div class="registry-case-item">COLLECTA / GREECE / PAPADOPoulos / 002</div>
+    <!-- Not Statements -->
+    <div class="collecta-not-section">
+      <div class="not-item"><%= t('collecta.not_gallery') %></div>
+      <div class="not-item"><%= t('collecta.not_presentation') %></div>
+      <div class="not-item"><%= t('collecta.not_catalogue') %></div>
     </div>
-    
-    <div class="registry-table-right">
-      <div class="registry-subtable">
-        <div class="registry-subtable-row header">
-          <span class="table-cell">COUNTRY</span>
-          <span class="table-cell">MASTER</span>
-          <span class="table-cell">DATE</span>
-        </div>
-        <div class="registry-subtable-row">
-          <span class="table-cell">FRANCE</span>
-          <span class="table-cell">DUBOIS</span>
-          <span class="table-cell">10.09.2024</span>
-        </div>
-        <div class="registry-subtable-row">
-          <span class="table-cell">GREECE</span>
-          <span class="table-cell">PAPADOPOULOS</span>
-          <span class="table-cell">05.07.2024</span>
-        </div>
-        <div class="registry-subtable-row">
-          <span class="table-cell">EGYPT</span>
-          <span class="table-cell">HASSAN</span>
-          <span class="table-cell">18.04.2024</span>
-        </div>
-      </div>
+
+    <!-- Description Section -->
+    <div class="collecta-desc-section">
+      <p class="collecta-desc-text"><%= t('collecta.registry_text') %></p>
+      <p class="collecta-desc-text"><%= t('collecta.documented_text') %></p>
+    </div>
+
+    <!-- Indexing Section -->
+    <div class="collecta-indexing">
+      <h2 class="indexing-title"><%= t('collecta.indexing_title') %></h2>
+      <p class="indexing-subtitle"><%= t('collecta.indexing_subtitle') %></p>
       
-      <div class="registry-subtable">
-        <div class="registry-subtable-row header">
-          <span class="table-cell">MODE</span>
-          <span class="table-cell">STATUS</span>
+      <div class="indexing-grid">
+        <div class="indexing-item">
+          <h3 class="indexing-item-title"><%= t('collecta.serial_number') %></h3>
+          <p class="indexing-item-text"><%= t('collecta.serial_number_desc') %></p>
         </div>
-        <div class="registry-subtable-row">
-          <span class="table-cell">COLLECTA</span>
-          <span class="table-cell">PENDING</span>
+        
+        <div class="indexing-item">
+          <h3 class="indexing-item-title"><%= t('collecta.registry_entry') %></h3>
+          <p class="indexing-item-text"><%= t('collecta.registry_entry_desc') %></p>
         </div>
-        <div class="registry-subtable-row">
-          <span class="table-cell">VIA</span>
-          <span class="table-cell">APPROVED</span>
+        
+        <div class="indexing-item">
+          <h3 class="indexing-item-title"><%= t('collecta.connection_via') %></h3>
+          <p class="indexing-item-text"><%= t('collecta.connection_via_desc') %></p>
         </div>
-        <div class="registry-subtable-row">
-          <span class="table-cell">ARTE</span>
-          <span class="table-cell">CONFIRMED</span>
+        
+        <div class="indexing-item">
+          <h3 class="indexing-item-title"><%= t('collecta.history_origin') %></h3>
+          <p class="indexing-item-text"><%= t('collecta.history_origin_desc') %></p>
         </div>
       </div>
     </div>
-  </div>
-</section>
 
-<!-- Serial Number Info -->
-<section class="serial-info-section fade-in">
-  <p class="serial-note">Each item has its own serial number.</p>
-  
-  <h2 class="section-heading-light">ENTRY EXAMPLE</h2>
-  
-  <div class="entry-example">
-    <div class="entry-code">COLLECTA / FRANCE / DUBOIS / 001</div>
-    <div class="entry-details-grid">
-      <div class="entry-detail-item">
-        <span class="detail-label">Country:</span>
-        <span class="detail-value">France</span>
-      </div>
-      <div class="entry-detail-item">
-        <span class="detail-label">Master:</span>
-        <span class="detail-value">Marie Dubois</span>
-      </div>
-      <div class="entry-detail-item">
-        <span class="detail-label">Object:</span>
-        <span class="detail-value">Ancient Vessel</span>
-      </div>
-      <div class="entry-detail-item">
-        <span class="detail-label">Status:</span>
-        <span class="detail-value">PENDING</span>
-      </div>
-    </div>
   </div>
 </section>

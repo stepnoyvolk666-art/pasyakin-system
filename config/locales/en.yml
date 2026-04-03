@@ -112,6 +112,26 @@ en:
       email: "baliprimerealty@gmail.com"
       note: "A response may also be a refusal."
   
+  # COLLECTA page
+  collecta:
+    subtitle: "Fixing the collection form."
+    description: "COLLECTA defines the method by which objects are registered and preserved within the PASYAKIN system."
+    not_gallery: "It is not a gallery."
+    not_presentation: "Not a presentation format."
+    not_catalogue: "Not a marketing catalogue."
+    registry_text: "COLLECTA is a structured registry of objects."
+    documented_text: "Each object exists as a documented entry that preserves its origin, its relation to the system and its traceable path through time."
+    indexing_title: "INDEXING"
+    indexing_subtitle: "Every object registered in COLLECTA receives a structured identity inside the system."
+    serial_number: "Serial number"
+    serial_number_desc: "A permanent identifier that fixes the object within the registry."
+    registry_entry: "Registry entry"
+    registry_entry_desc: "A formal record confirming the object's presence in the system."
+    connection_via: "Connection to VIA"
+    connection_via_desc: "A reference to the path through which the object entered the system."
+    history_origin: "History of origin"
+    history_origin_desc: "A documented trace describing the object's origin and context."
+
   # VIA page
   via:
     title: "VIA"

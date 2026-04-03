@@ -35,8 +35,8 @@
       <% @objects.each do |object| %>
         <div class="registry-object-card" data-series="<%= object.series %>">
           <div class="object-photo">
-            <% if object.photo.present? %>
-              <%= image_tag object.photo, alt: object.name, class: 'object-image' %>
+            <% if object.photo_url.present? %>
+              <%= image_tag object.photo_url, alt: object.name, class: 'object-image' %>
             <% else %>
               <div class="photo-placeholder">
                 <svg width="48" height="48" viewBox="0 0 48 48" fill="none">

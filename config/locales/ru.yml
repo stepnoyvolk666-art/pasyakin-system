@@ -13,18 +13,18 @@ ru:
     dashboard: "DASHBOARD"
     logout: "LOGOUT"
     login: "LOGIN"
-  
+
   # Footer
   footer:
     name: "Sergey Pasyakin"
     title: "Strategic Advisor · Compliance & Risk"
     copyright: "© %{year} PASYAKIN SYSTEM. All rights reserved."
-  
+
   # Home page
   home:
     title: "PASYAKIN SYSTEM"
     subtitle: "House of Masters"
-    
+
     cards:
       via: "VIA"
       via_subtitle: "ARCHIVE OF WAYS"
@@ -34,12 +34,12 @@ ru:
       collecta_subtitle: "ARCHIVE OF FINDS"
       probatum: "PROBATUM"
       probatum_subtitle: "STATE OF VERIFICATION"
-    
+
     description:
       text1: "Система регистрации и фиксации пути, формы, ценности и допуска."
       text2: "Не маркетинг. Не витрина. Не игра."
       structure: "СТРУКТУРА."
-    
+
     probatum:
       title: "PROBATUM"
       intro: "PROBATUM - работа с решениями в средах, где последствия не отменяют ответственности."
@@ -52,7 +52,7 @@ ru:
       house_of_masters_desc: "единичные формы, допущенные через PROBATUM"
       not_engaged_title: "Мы не занимаемся:"
       not_engaged_text: "обучением, консультациями по теме, массовыми решениями, масштабируемыми продуктами."
-    
+
     method:
       title: "METHOD"
       intro: "В основе PROBATUM — три принципа:"
@@ -66,7 +66,7 @@ ru:
       consequence_title: "Последствия"
       consequence_text: "Каждое решение рассматривается через то, что станет невозможным после него."
       wide_box: "Мы работаем там, где цена ошибки высока, а стандартные подходы не работают."
-    
+
     system:
       title: "SYSTEM"
       intro: "STRATEGIC ADVISORY. Работа с решениями в условиях:"
@@ -84,7 +84,7 @@ ru:
       house_note: "Допуск осуществляется через Probatum."
       dark_box_text1: "Мы можем отказаться от работы без объяснения причин."
       dark_box_text2: "Это часть системы."
-    
+
     access:
       title: "ACCESS"
       intro: "PROBATUM подойдет только тому, кто:"
@@ -95,7 +95,7 @@ ru:
       no_2: "гарантия"
       no_3: "массовость"
       note: "PROBATUM не для всех"
-    
+
     about:
       title: "ABOUT"
       name: "Сергей Пасякин"
@@ -105,13 +105,33 @@ ru:
       item3: "строительство и инвестиции"
       item4: "работа в разных культурных средах"
       wide_box: "Ключевая компетенция — дипломатичное удержание решений в конфликтных и неопределенных ситуациях."
-    
+
     contact:
       title: "CONTACT"
       intro: "Если у вас есть запрос, который нельзя сформулировать как услугу и который требует ответственности, вы можете описать его кратко."
       email: "baliprimerealty@gmail.com"
       note: "Ответ может быть отказом."
-  
+
+  # COLLECTA page
+  collecta:
+    subtitle: "Фиксация формы коллекции."
+    description: "COLLECTA определяет метод регистрации и сохранения объектов в системе PASYAKIN."
+    not_gallery: "Это не галерея."
+    not_presentation: "Не формат презентации."
+    not_catalogue: "Не маркетинговый каталог."
+    registry_text: "COLLECTA — структурированный реестр объектов."
+    documented_text: "Каждый объект существует в виде документированной записи, которая сохраняет его происхождение, его связь с системой и прослеживаемый путь во времени."
+    indexing_title: "Система индексации"
+    indexing_subtitle: "Каждый объект, зарегистрированный в COLLECTA, получает структурированную идентификацию в системе."
+    serial_number: "Серийный номер"
+    serial_number_desc: "Постоянный идентификатор, закрепляющий объект в реестре."
+    registry_entry: "Регистрационная запись"
+    registry_entry_desc: "Официальный документ, подтверждающий присутствие объекта в системе."
+    connection_via: "Связь с VIA"
+    connection_via_desc: "Ссылка на путь, по которому объект попал в систему."
+    history_origin: "История происхождения"
+    history_origin_desc: "Документально зафиксированный след, описывающий формирование объекта и его контекст."
+
   # VIA page
   via:
     title: "VIA"

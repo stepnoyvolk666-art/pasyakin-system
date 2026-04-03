@@ -46,7 +46,13 @@
         <div class="form-group">
           <%= f.label :photo, 'Photo URL', class: 'form-label' %>
           <%= f.text_field :photo, class: 'form-input', placeholder: 'https://example.com/photo.jpg' %>
-          <p class="form-hint">Enter a URL for the object photo.</p>
+          <p class="form-hint">Enter a URL for the object photo or upload a file below.</p>
+        </div>
+
+        <div class="form-group">
+          <%= f.label :photo_file, 'Upload Photo', class: 'form-label' %>
+          <%= f.file_field :photo_file, class: 'form-input', accept: 'image/*' %>
+          <p class="form-hint">Upload an image file (will be stored in MinIO).</p>
         </div>
 
         <%= f.hidden_field :master_id, value: current_master.id %>

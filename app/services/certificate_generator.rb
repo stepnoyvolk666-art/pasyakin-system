@@ -22,8 +22,13 @@ class CertificateGenerator
       svg_path = Rails.root.join("app/assets/images/certificate-template.svg")
       svg_content = File.read(svg_path)
 
-      # Render SVG template to fill the page
-      pdf.svg svg_content, at: [0, page_height], width: page_width, height: page_height
+      # Render SVG template to fill the page with timeout settings
+      begin
+        pdf.svg svg_content, at: [0, page_height], width: page_width, height: page_height,
+              enable_web_requests: false, allow_web_requests: false
+      rescue => e
+        Rails.logger.warn "SVG render failed: #{e.message}, continuing without background"
+      end
 
       # Add dynamic text data over the SVG template
       # Registry Index (top right area)

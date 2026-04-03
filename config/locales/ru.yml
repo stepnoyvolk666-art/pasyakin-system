@@ -112,6 +112,18 @@ ru:
       email: "baliprimerealty@gmail.com"
       note: "Ответ может быть отказом."
 
+  # CONTACT page
+  contact:
+    registry_curation: "REGISTRY CURATION"
+    due_diligence: "DUE DILIGENCE"
+    consultancy: "CONSULTANCY"
+    name: "Сергей Пасякин"
+    legal_entity_label: "Юридическое лицо:"
+    direct_contact_label: "Прямой контакт:"
+    system_reference: "Системная ссылка"
+    location_label: "Местоположение:"
+    location_value: "Бали, Индонезия"
+
   # COLLECTA page
   collecta:
     subtitle: "Фиксация формы коллекции."

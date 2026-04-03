@@ -112,6 +112,18 @@ en:
       email: "baliprimerealty@gmail.com"
       note: "A response may also be a refusal."
   
+  # CONTACT page
+  contact:
+    registry_curation: "REGISTRY CURATION"
+    due_diligence: "DUE DILIGENCE"
+    consultancy: "CONSULTANCY"
+    name: "Sergey Pasyakin"
+    legal_entity_label: "Legal Entity:"
+    direct_contact_label: "Direct contact"
+    system_reference: "System reference"
+    location_label: "Location"
+    location_value: "Bali, Indonesia"
+
   # COLLECTA page
   collecta:
     subtitle: "Fixing the collection form."

@@ -38,14 +38,17 @@ module PasyakinSystem
 
     # Don't generate system test files.
     config.generators.system_tests = nil
+    
     # Autoload middleware
     config.autoload_paths << Rails.root.join('app/middleware')
-    
-    # Middleware for locale switching
-    config.middleware.use LocaleMiddleware
     
     # Default locale
     config.i18n.default_locale = :ru
     config.i18n.available_locales = [:ru, :en]
+  end
+
+  # Middleware for locale switching - must be after autoload paths are set
+  config.after_initialize do
+    config.middleware.use LocaleMiddleware
   end
 end

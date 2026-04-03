@@ -5,6 +5,9 @@ Rails.application.routes.draw do
   # Root
   root "home#index"
 
+  # Locale switching
+  get "locale/switch/:locale", to: "locale#switch", as: :switch_locale
+
   # Main pages - PASYAKIN SYSTEM sections
   get "via", to: "via#index", as: :via
   get "arte", to: "home#arte", as: :arte

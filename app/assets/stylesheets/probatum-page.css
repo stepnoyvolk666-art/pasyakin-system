@@ -1,0 +1,174 @@
+/* ========================================
+   PROBATUM PAGE - EXACT FIGMA MATCH
+   ======================================== */
+
+.probatum-page {
+  padding: 140px 40px 80px;
+  background: #F5F5F5;
+  min-height: 100vh;
+}
+
+.probatum-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Header Section */
+.probatum-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  margin-bottom: 80px;
+}
+
+.probatum-title {
+  font-size: 64px;
+  font-weight: 300;
+  letter-spacing: 6.4px;
+  text-transform: uppercase;
+  color: #000000;
+  margin: 0;
+}
+
+.probatum-description {
+  padding-top: 10px;
+}
+
+.probatum-subtitle {
+  font-size: 18px;
+  font-weight: 400;
+  color: #000000;
+  margin: 0 0 16px 0;
+  line-height: 1.6;
+}
+
+.probatum-text {
+  font-size: 18px;
+  font-weight: 300;
+  color: #666666;
+  margin: 0;
+  line-height: 1.8;
+}
+
+/* Not Statements Section */
+.probatum-not-section {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  padding: 40px 0;
+  border-top: 1px solid #D0D0D0;
+  border-bottom: 1px solid #D0D0D0;
+  margin-bottom: 80px;
+}
+
+.probatum-not-section .not-item {
+  font-size: 18px;
+  font-weight: 300;
+  color: #000000;
+  text-align: center;
+  letter-spacing: 0.9px;
+}
+
+/* Description Section */
+.probatum-desc-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  margin-bottom: 100px;
+}
+
+.probatum-desc-text {
+  font-size: 18px;
+  font-weight: 300;
+  color: #666666;
+  margin: 0;
+  line-height: 1.8;
+}
+
+/* Principles Section */
+.probatum-principles {
+  margin-top: 60px;
+}
+
+.principles-title {
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: 3.2px;
+  text-transform: uppercase;
+  color: #000000;
+  margin: 0 0 16px 0;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #D0D0D0;
+}
+
+.principles-subtitle {
+  font-size: 18px;
+  font-weight: 300;
+  color: #000000;
+  margin: 32px 0 60px 0;
+  line-height: 1.6;
+}
+
+.principles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+.principle-item {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.principle-item-title {
+  font-size: 18px;
+  font-weight: 400;
+  color: #000000;
+  margin: 0 0 24px 0;
+  letter-spacing: 0.9px;
+}
+
+.principle-item-text {
+  font-size: 16px;
+  font-weight: 300;
+  color: #999999;
+  margin: 0;
+  line-height: 1.8;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .probatum-header {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  
+  .probatum-desc-section {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  
+  .principles-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .probatum-page {
+    padding: 120px 24px 60px;
+  }
+  
+  .probatum-title {
+    font-size: 40px;
+  }
+  
+  .probatum-not-section {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  
+  .principles-title {
+    font-size: 24px;
+  }
+}

@@ -1,114 +1,56 @@
 <!-- ARTE Page - EXACT FIGMA MATCH -->
-<section class="arte-header-section fade-in">
-  <div class="arte-header-content">
-    <div class="arte-left">
-      <h1 class="arte-main-title">ARTE</h1>
+<section class="arte-page fade-in">
+  <div class="arte-container">
+    
+    <!-- Header Section -->
+    <div class="arte-header">
+      <h1 class="arte-title">ARTE</h1>
       <div class="arte-description">
-        <p>ARTE does not define beauty.</p>
-        <p>ARTE defines the form.</p>
+        <p class="arte-subtitle"><%= t('arte.subtitle') %></p>
+        <p class="arte-text"><%= t('arte.description') %></p>
       </div>
     </div>
-    
-    <div class="arte-right">
-      <h2 class="arte-right-item">AESTHETICS.</h2>
-      <h2 class="arte-right-item">CANON</h2>
-      <h2 class="arte-right-item">HARMONY.</h2>
-    </div>
-  </div>
-</section>
 
-<!-- What is Recorded -->
-<section class="what-recorded-section fade-in">
-  <h2 class="section-heading-light">WHAT IS RECORDED</h2>
-  
-  <div class="recorded-cards">
-    <div class="recorded-card">Form perfection</div>
-    <div class="recorded-card">Artistic value</div>
-    <div class="recorded-card">Technical mastery</div>
-    <div class="recorded-card">Cultural code</div>
-  </div>
-</section>
-
-<!-- Registry Table -->
-<section class="registry-table-section fade-in">
-  <div class="registry-table-grid">
-    <div class="registry-table-left">
-      <h3 class="table-column-title">CASE</h3>
-      <div class="registry-case-item">ARTE / JAPAN / TANAKA / 001</div>
-      <div class="registry-case-item">ARTE / ITALY / ROSSI / 002</div>
+    <!-- Not Statements -->
+    <div class="arte-not-section">
+      <div class="not-item"><%= t('arte.not_gallery') %></div>
+      <div class="not-item"><%= t('arte.not_presentation') %></div>
+      <div class="not-item"><%= t('arte.not_catalogue') %></div>
     </div>
-    
-    <div class="registry-table-right">
-      <div class="registry-subtable">
-        <div class="registry-subtable-row header">
-          <span class="table-cell">COUNTRY</span>
-          <span class="table-cell">MASTER</span>
-          <span class="table-cell">DATE</span>
-        </div>
-        <div class="registry-subtable-row">
-          <span class="table-cell">JAPAN</span>
-          <span class="table-cell">TANAKA</span>
-          <span class="table-cell">15.03.2024</span>
-        </div>
-        <div class="registry-subtable-row">
-          <span class="table-cell">ITALY</span>
-          <span class="table-cell">ROSSI</span>
-          <span class="table-cell">22.06.2024</span>
-        </div>
-        <div class="registry-subtable-row">
-          <span class="table-cell">FRANCE</span>
-          <span class="table-cell">DUBOIS</span>
-          <span class="table-cell">10.09.2024</span>
-        </div>
-      </div>
+
+    <!-- Description Section -->
+    <div class="arte-desc-section">
+      <p class="arte-desc-text"><%= t('arte.registry_text') %></p>
+      <p class="arte-desc-text"><%= t('arte.documented_text') %></p>
+    </div>
+
+    <!-- Indexing Section -->
+    <div class="arte-indexing">
+      <h2 class="indexing-title"><%= t('arte.indexing_title') %></h2>
+      <p class="indexing-subtitle"><%= t('arte.indexing_subtitle') %></p>
       
-      <div class="registry-subtable">
-        <div class="registry-subtable-row header">
-          <span class="table-cell">MODE</span>
-          <span class="table-cell">STATUS</span>
+      <div class="indexing-grid">
+        <div class="indexing-item">
+          <h3 class="indexing-item-title"><%= t('arte.serial_number') %></h3>
+          <p class="indexing-item-text"><%= t('arte.serial_number_desc') %></p>
         </div>
-        <div class="registry-subtable-row">
-          <span class="table-cell">ARTE</span>
-          <span class="table-cell">CONFIRMED</span>
+        
+        <div class="indexing-item">
+          <h3 class="indexing-item-title"><%= t('arte.registry_entry') %></h3>
+          <p class="indexing-item-text"><%= t('arte.registry_entry_desc') %></p>
         </div>
-        <div class="registry-subtable-row">
-          <span class="table-cell">VIA</span>
-          <span class="table-cell">APPROVED</span>
+        
+        <div class="indexing-item">
+          <h3 class="indexing-item-title"><%= t('arte.connection_via') %></h3>
+          <p class="indexing-item-text"><%= t('arte.connection_via_desc') %></p>
         </div>
-        <div class="registry-subtable-row">
-          <span class="table-cell">COLLECTA</span>
-          <span class="table-cell">PENDING</span>
+        
+        <div class="indexing-item">
+          <h3 class="indexing-item-title"><%= t('arte.history_origin') %></h3>
+          <p class="indexing-item-text"><%= t('arte.history_origin_desc') %></p>
         </div>
       </div>
     </div>
-  </div>
-</section>
 
-<!-- Serial Number Info -->
-<section class="serial-info-section fade-in">
-  <p class="serial-note">Each item has its own serial number.</p>
-  
-  <h2 class="section-heading-light">ENTRY EXAMPLE</h2>
-  
-  <div class="entry-example">
-    <div class="entry-code">ARTE / JAPAN / TANAKA / 001</div>
-    <div class="entry-details-grid">
-      <div class="entry-detail-item">
-        <span class="detail-label">Country:</span>
-        <span class="detail-value">Japan</span>
-      </div>
-      <div class="entry-detail-item">
-        <span class="detail-label">Master:</span>
-        <span class="detail-value">Hiroshi Tanaka</span>
-      </div>
-      <div class="entry-detail-item">
-        <span class="detail-label">Form:</span>
-        <span class="detail-value">Tea Ceremony Set</span>
-      </div>
-      <div class="entry-detail-item">
-        <span class="detail-label">Status:</span>
-        <span class="detail-value">CONFIRMED</span>
-      </div>
-    </div>
   </div>
 </section>

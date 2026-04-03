@@ -94,7 +94,7 @@ class CertificateGenerator
         align: :center,
         color: "666666"
 
-      # QR Code - positioned on the right side, higher up to avoid footer
+      # QR Code - positioned on the right side
       qr_url = "#{BASE_DOMAIN}/trace/#{@object.registry_index}"
       qr = RQRCode::QRCode.new(qr_url)
       qr_svg = qr.as_svg(module_size: 4, color: "000", fill: "ffffff")
@@ -105,15 +105,15 @@ class CertificateGenerator
         f.write(qr_svg)
         f.close
         pdf.svg File.read(f.path),
-                at: [680, 220],
+                at: [680, 200],
                 width: 120,
                 height: 120
       end
 
-      # QR Label
+      # QR Label - positioned below QR code, not overlapping
       pdf.font "Helvetica", size: 8
       pdf.text_box "Scan to verify",
-        at: [680, 205],
+        at: [680, 175],
         width: 120,
         align: :center,
         color: "999999"

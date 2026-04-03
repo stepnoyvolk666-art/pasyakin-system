@@ -112,6 +112,44 @@ en:
       email: "baliprimerealty@gmail.com"
       note: "A response may also be a refusal."
   
+  # ARTE page
+  arte:
+    subtitle: "Fixing the art form."
+    description: "ARTE defines the method of registering and preserving artistic objects within the PASYAKIN system."
+    not_gallery: "It is not a gallery."
+    not_presentation: "Not a presentation format."
+    not_catalogue: "Not a marketing catalogue."
+    registry_text: "ARTE is a structured registry of artistic objects."
+    documented_text: "Each object exists as a documented entry that preserves its origin, its relation to the system and its traceable path through time."
+    indexing_title: "INDEXING"
+    indexing_subtitle: "Every object registered in ARTE receives a structured identity inside the system."
+    serial_number: "Serial number"
+    serial_number_desc: "A permanent identifier that fixes the object within the registry."
+    registry_entry: "Registry entry"
+    registry_entry_desc: "A formal record confirming the object's presence in the system."
+    connection_via: "Connection to VIA"
+    connection_via_desc: "A reference to the path through which the object entered the system."
+    history_origin: "History of origin"
+    history_origin_desc: "A documented trace describing the object's origin and context."
+
+  # PROBATUM page
+  probatum:
+    subtitle: "The practice of working with decisions."
+    description: "PROBATUM defines the method of making decisions in environments where consequences are irreversible."
+    not_training: "Not training."
+    not_consulting: "Not consulting."
+    not_mass: "Not mass solutions."
+    practice_text: "PROBATUM is the practice of working with decisions in environments where consequences cannot be reversed."
+    decisions_text: "Each decision exists as a documented entry that preserves its rationale, its relation to the system and its traceable path through time."
+    principles_title: "PRINCIPLES"
+    principles_subtitle: "PROBATUM is based on three principles that define the method of decision making."
+    form_title: "Form"
+    form_desc: "A decision exists even when it cannot yet be explained."
+    admission_title: "Admission"
+    admission_desc: "Not everything is admissible. Not everything should be implemented."
+    consequence_title: "Consequence"
+    consequence_desc: "Every decision is evaluated through what becomes irreversible after it."
+
   # CONTACT page
   contact:
     registry_curation: "REGISTRY CURATION"

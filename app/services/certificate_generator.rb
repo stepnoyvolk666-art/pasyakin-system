@@ -13,8 +13,9 @@ class CertificateGenerator
 
   def generate_pdf
     Prawn::Document.new(page_size: "A4", page_layout: :landscape, margin: 0) do |pdf|
-      page_width = pdf.page.width
-      page_height = pdf.page.height
+      # A4 landscape dimensions in points: 841.89 x 595.28
+      page_width = 841.89
+      page_height = 595.28
       
       # Load and embed the SVG template as background
       svg_path = Rails.root.join("app/assets/images/certificate-template.svg")

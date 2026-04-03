@@ -45,10 +45,9 @@ module PasyakinSystem
     # Default locale
     config.i18n.default_locale = :ru
     config.i18n.available_locales = [:ru, :en]
-  end
-
-  # Middleware for locale switching - must be after autoload paths are set
-  config.after_initialize do
+    
+    # Middleware for locale switching
+    require_relative '../app/middleware/locale_middleware'
     config.middleware.use LocaleMiddleware
   end
 end

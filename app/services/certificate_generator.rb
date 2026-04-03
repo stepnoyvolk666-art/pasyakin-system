@@ -21,7 +21,7 @@ class CertificateGenerator
       # Load and embed the SVG template as background
       svg_path = Rails.root.join("app/assets/images/certificate-template.svg")
       svg_content = File.read(svg_path)
-      
+
       # Render SVG template to fill the page
       pdf.svg svg_content, at: [0, page_height], width: page_width, height: page_height
 
@@ -89,7 +89,7 @@ class CertificateGenerator
         align: :center,
         color: "666666"
 
-      # QR Code - positioned on the right side
+      # QR Code - positioned on the right side, higher up to avoid footer
       qr_url = "#{BASE_DOMAIN}/trace/#{@object.registry_index}"
       qr = RQRCode::QRCode.new(qr_url)
       qr_svg = qr.as_svg(module_size: 4, color: "000", fill: "ffffff")
@@ -100,7 +100,7 @@ class CertificateGenerator
         f.write(qr_svg)
         f.close
         pdf.svg File.read(f.path),
-                at: [680, 180],
+                at: [680, 220],
                 width: 120,
                 height: 120
       end
@@ -108,18 +108,18 @@ class CertificateGenerator
       # QR Label
       pdf.font "Helvetica", size: 8
       pdf.text_box "Scan to verify",
-        at: [680, 165],
+        at: [680, 205],
         width: 120,
         align: :center,
         color: "999999"
 
-      # Footer - moved to bottom center, away from QR code
+      # Footer - centered at bottom, away from QR code
       pdf.font "Helvetica", size: 7
       pdf.text_box "© #{Time.current.year} PASYAKIN SYSTEM. All rights reserved.",
-        at: [200, 40],
-        width: 440,
+        at: [100, 50],
+        width: 500,
         align: :center,
-        color: "CCCCCC"
+        color: "999999"
     end
   end
 

@@ -61,6 +61,9 @@
         <% else %>
           <a href="<%= masters_login_path %>" class="mobile-nav-link">MASTERS LOGIN</a>
         <% end %>
+        <a href="<%= switch_locale_path(locale: I18n.locale == :ru ? 'en' : 'ru') %>" class="mobile-nav-link mobile-lang-link">
+          <%= I18n.locale == :ru ? 'EN' : 'RU' %>
+        </a>
       </div>
     </div>
   </div>
@@ -92,28 +95,7 @@
       });
     }
 
-    // Language toggle
-    if (langToggle) {
-      langToggle.addEventListener('click', function(e) {
-        e.preventDefault();
-        const currentLang = document.documentElement.lang || 'ru';
-        const newLang = currentLang === 'ru' ? 'en' : 'ru';
-        document.documentElement.lang = newLang;
-        
-        // Update UI
-        const langActive = langToggle.querySelector('.lang-active');
-        const langInactive = langToggle.querySelector('.lang-inactive');
-        if (langActive && langInactive) {
-          langActive.textContent = newLang.toUpperCase();
-          langInactive.textContent = newLang === 'ru' ? 'EN' : 'RU';
-        }
-        
-        // Store in localStorage
-        localStorage.setItem('preferred_lang', newLang);
-        
-        // TODO: Implement actual language switching logic
-        console.log('Language switched to:', newLang);
-      });
-    }
+    // Language switching works via server route /locale/switch/:locale
+    // No client-side JS needed - the link handles it
   });
 </script>

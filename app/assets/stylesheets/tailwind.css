@@ -728,6 +728,12 @@ h3 { font-size: clamp(1.5rem, 3vw, 2rem); }
   text-transform: uppercase;
 }
 
+.mobile-lang-link {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 24px;
+  opacity: 0.7;
+}
+
 /* Footer */
 .footer {
   background: var(--color-footer);

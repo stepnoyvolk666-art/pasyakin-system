@@ -1,0 +1,32 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: db-migrate-job
+  namespace: pasyakin-system
+spec:
+  template:
+    spec:
+      containers:
+      - name: db-migrate
+        image: youdo.cr.cloud.ru/pasyakin-system:2026.04.03-22
+        command: ["/app/bin/rails", "db:migrate"]
+        env:
+        - name: RAILS_ENV
+          value: "production"
+        - name: DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: pasyakin-system-secrets
+              key: DATABASE_URL
+        - name: SECRET_KEY_BASE
+          valueFrom:
+            secretKeyRef:
+              name: pasyakin-system-secrets
+              key: SECRET_KEY_BASE
+        - name: RAILS_MASTER_KEY
+          valueFrom:
+            secretKeyRef:
+              name: pasyakin-system-secrets
+              key: RAILS_MASTER_KEY
+      restartPolicy: Never
+  backoffLimit: 3

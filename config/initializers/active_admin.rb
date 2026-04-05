@@ -1,12 +1,9 @@
 ActiveAdmin.setup do |config|
   # == Site Title
-  #
-  # Set the title that is displayed on the main layout
-  # for each of the active admin pages. Can also be customized
-  # by extracting the _site_header partial into your project
-  # to use your own logo, styles, etc.
-  #
-  config.site_title = "Pasyakin System"
+  config.site_title = "PASYAKIN SYSTEM"
+  
+  # == Custom Stylesheets
+  config.register_stylesheet 'active_admin_custom.css'
 
   # == Load Paths
   #

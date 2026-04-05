@@ -3,7 +3,7 @@ ActiveAdmin.setup do |config|
   config.site_title = "PASYAKIN SYSTEM"
   
   # == Register custom stylesheet
-  config.register_stylesheet 'active_admin_custom.scss'
+  config.register_stylesheet 'active_admin_custom'
 
   # == Load Paths
   #

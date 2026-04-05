@@ -1,6 +1,36 @@
 ActiveAdmin.setup do |config|
   # == Site Title
   config.site_title = "PASYAKIN SYSTEM"
+  
+  # == Disable filters (causing 500 with Ransack)
+  config.filters = false
+  
+  # == Custom head
+  config.head = <<-HEAD
+    <style>
+      /* Active Admin Custom Styles */
+      #header { background: #1a1a1a; }
+      #header h1#site_title a { color: #fff; font-weight: 300; letter-spacing: 2px; }
+      #header #tabs li a { color: rgba(255,255,255,0.7); }
+      #header #tabs li a.current { color: #fff; background: rgba(255,255,255,0.15); }
+      #active_admin_content { padding: 40px; background: #f5f5f5; }
+      .panel { background: #fff; border: 1px solid #e0e0e0; border-radius: 4px; }
+      table thead tr { background: #1a1a1a; }
+      table thead tr th { color: #fff; }
+      .index_table th { background: #1a1a1a; color: #fff; }
+      input[type="submit"], button[type="submit"] { background: #1a1a1a; color: #fff; border: none; padding: 10px 24px; border-radius: 4px; }
+      a { color: #2563eb; }
+      .dashboard-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 32px; }
+      .stat-card { background: #fff; border: 1px solid #e0e0e0; border-radius: 6px; padding: 24px; text-align: center; }
+      .stat-card h3 { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #666; margin: 0 0 12px 0; }
+      .stat-card .stat_number { font-size: 36px; font-weight: 300; color: #1a1a1a; }
+      body.logged_out { background: #f5f5f5; }
+      body.logged_out #login { background: #fff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 48px 40px; max-width: 400px; margin: 100px auto; box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
+      body.logged_out #login h2 { font-size: 24px; font-weight: 300; letter-spacing: 4px; text-transform: uppercase; text-align: center; }
+      body.logged_out #login input[type="email"], body.logged_out #login input[type="password"] { width: 100%; padding: 14px 16px; border: 1px solid #e0e0e0; border-radius: 4px; margin-bottom: 16px; }
+      body.logged_out #login input[type="submit"] { width: 100%; background: #1a1a1a; color: #fff; border: none; padding: 14px 32px; border-radius: 4px; cursor: pointer; }
+    </style>
+  HEAD
 
   # == Load Paths
   #

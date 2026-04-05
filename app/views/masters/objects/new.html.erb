@@ -44,15 +44,20 @@
         </div>
 
         <div class="form-group">
-          <%= f.label :photo, 'Photo URL', class: 'form-label' %>
-          <%= f.text_field :photo, class: 'form-input', placeholder: 'https://example.com/photo.jpg' %>
-          <p class="form-hint">Enter a URL for the object photo or upload a file below.</p>
-        </div>
-
-        <div class="form-group">
-          <%= f.label :photo_file, 'Upload Photo', class: 'form-label' %>
-          <%= f.file_field :photo_file, class: 'form-input', accept: 'image/*' %>
-          <p class="form-hint">Upload an image file (will be stored in MinIO).</p>
+          <%= f.label :photo_file, 'Photo', class: 'form-label' %>
+          <div class="file-upload-wrapper">
+            <%= f.file_field :photo_file, class: 'file-input', accept: 'image/*', id: 'photo_file_input' %>
+            <label class="file-upload-label" for="photo_file_input">
+              <svg class="file-upload-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+              <span class="file-upload-text">Choose file or drag here</span>
+              <span class="file-upload-hint">PNG, JPG up to 10MB</span>
+            </label>
+          </div>
+          <p class="file-name-display" id="file_name_display"></p>
         </div>
 
         <%= f.hidden_field :master_id, value: current_master.id %>
@@ -65,3 +70,20 @@
     </div>
   </div>
 </section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const fileInput = document.getElementById('photo_file_input');
+    const fileNameDisplay = document.getElementById('file_name_display');
+    
+    if (fileInput) {
+      fileInput.addEventListener('change', function() {
+        if (this.files && this.files.length > 0) {
+          fileNameDisplay.textContent = 'Selected: ' + this.files[0].name;
+        } else {
+          fileNameDisplay.textContent = '';
+        }
+      });
+    }
+  });
+</script>

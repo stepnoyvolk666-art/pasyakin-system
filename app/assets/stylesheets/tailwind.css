@@ -849,16 +849,18 @@ h3 { font-size: clamp(1.5rem, 3vw, 2rem); }
 
 .form-wrapper {
   background: #FFFFFF;
-  border: 1px solid #D0D0D0;
+  border: 1px solid #E0E0E0;
   padding: 48px;
   max-width: 800px;
   margin: 0 auto;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 .object-form {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 32px;
 }
 
 .form-group {
@@ -868,11 +870,11 @@ h3 { font-size: clamp(1.5rem, 3vw, 2rem); }
 }
 
 .form-label {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 1.4px;
+  letter-spacing: 1.8px;
   text-transform: uppercase;
-  color: #333333;
+  color: #1a1a1a;
 }
 
 .form-input {
@@ -880,20 +882,77 @@ h3 { font-size: clamp(1.5rem, 3vw, 2rem); }
   font-size: 15px;
   font-weight: 400;
   color: #000000;
-  background: #FFFFFF;
-  border: 1px solid #D0D0D0;
+  background: #FAFAFA;
+  border: 1px solid #E0E0E0;
+  border-radius: 4px;
   transition: all 200ms ease;
   font-family: 'Maven Pro', 'Helvetica Neue', Arial, sans-serif;
 }
 
 .form-input::placeholder {
-  color: #999999;
+  color: #AAAAAA;
 }
 
 .form-input:focus {
   outline: none;
-  border-color: #000000;
-  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.05);
+  border-color: #1a1a1a;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.06);
+}
+
+/* File Upload */
+.file-upload-wrapper {
+  position: relative;
+}
+
+.file-input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.file-upload-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px;
+  border: 2px dashed #D0D0D0;
+  border-radius: 6px;
+  background: #FAFAFA;
+  cursor: pointer;
+  transition: all 200ms ease;
+}
+
+.file-upload-label:hover {
+  border-color: #1a1a1a;
+  background: #F5F5F5;
+}
+
+.file-upload-icon {
+  color: #999999;
+  margin-bottom: 12px;
+}
+
+.file-upload-text {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333333;
+  letter-spacing: 0.5px;
+}
+
+.file-upload-hint {
+  font-size: 12px;
+  color: #999999;
+  margin-top: 4px;
+}
+
+.file-name-display {
+  font-size: 13px;
+  color: #1a1a1a;
+  font-weight: 500;
+  margin-top: 8px;
 }
 
 .form-hint {

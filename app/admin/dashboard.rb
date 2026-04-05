@@ -7,15 +7,15 @@ ActiveAdmin.register_page "Dashboard" do
     div class: "dashboard-stats" do
       div class: "stat-card" do
         h3 "Объекты в реестре"
-        div class: "stat-number", RegistryObject.count
+        div RegistryObject.count, class: "stat-number"
       end
       div class: "stat-card" do
         h3 "Мастера"
-        div class: "stat-number", Master.count
+        div Master.count, class: "stat-number"
       end
       div class: "stat-card" do
         h3 "Верификации"
-        div class: "stat-number", Trace.count
+        div Trace.count, class: "stat-number"
       end
     end
 

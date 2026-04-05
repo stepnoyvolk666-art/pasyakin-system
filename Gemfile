@@ -69,8 +69,8 @@ gem "nokogiri"
 # QR Code generation
 gem "rqrcode"
 
-# Active Admin
-gem "activeadmin", github: "activeadmin"
+# Active Admin - stable version with CSS support
+gem "activeadmin", "~> 3.2"
 
 # S3/MinIO storage for Active Storage
 gem "aws-sdk-s3", require: false

@@ -1,9 +1,6 @@
 ActiveAdmin.register AdminUser do
   permit_params :email, :password, :password_confirmation
 
-  # Disable filters (Ransack compatibility)
-  config.filters = false
-
   index do
     selectable_column
     id_column

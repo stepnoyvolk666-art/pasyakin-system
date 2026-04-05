@@ -1,10 +1,14 @@
 ActiveAdmin.register Trace do
   permit_params :registry_index, :status, :registry_object_id, :verified_at
 
-  # Disable filters (Ransack compatibility)
-  config.filters = false
-
   actions :all, except: []
+
+  # Фильтры
+  filter :registry_index
+  filter :status
+  filter :registry_object
+  filter :verified_at
+  filter :created_at
 
   # Список записей
   index do

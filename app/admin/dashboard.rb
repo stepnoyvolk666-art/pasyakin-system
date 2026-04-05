@@ -4,21 +4,18 @@ ActiveAdmin.register_page "Dashboard" do
 
   content title: proc { I18n.t("active_admin.dashboard") } do
     # Статистика
-    columns do
-      column do
-        panel "Объекты в реестре", class: "text-center" do
-          stat_number RegistryObject.count, class: "text-4xl font-bold text-indigo-600"
-        end
+    div class: "dashboard-stats" do
+      div class: "stat-card" do
+        h3 "Объекты в реестре"
+        div class: "stat-number", RegistryObject.count
       end
-      column do
-        panel "Мастера", class: "text-center" do
-          stat_number Master.count, class: "text-4xl font-bold text-indigo-600"
-        end
+      div class: "stat-card" do
+        h3 "Мастера"
+        div class: "stat-number", Master.count
       end
-      column do
-        panel "Верификации", class: "text-center" do
-          stat_number Trace.count, class: "text-4xl font-bold text-indigo-600"
-        end
+      div class: "stat-card" do
+        h3 "Верификации"
+        div class: "stat-number", Trace.count
       end
     end
 
@@ -51,13 +48,6 @@ ActiveAdmin.register_page "Dashboard" do
           link_to "Просмотр", admin_master_path(master)
         end
       end
-    end
-  end
-
-  # Helper для отображения чисел
-  def stat_number(number, options = {})
-    content_tag(:div, options.merge(class: "text-4xl font-bold text-indigo-600")) do
-      number.to_s
     end
   end
 end

@@ -354,3 +354,42 @@ a {
   color: $secondary-color;
   font-size: 13px;
 }
+
+// Dashboard Stats
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.stat-card {
+  background: $white;
+  border: 1px solid $border-color;
+  border-radius: 6px;
+  padding: 24px;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  
+  h3 {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: $secondary-color;
+    margin: 0 0 12px 0;
+  }
+  
+  .stat-number {
+    font-size: 36px;
+    font-weight: 300;
+    color: $primary-color;
+    letter-spacing: 2px;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-stats {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="<%= I18n.locale %>">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <meta content="IE=edge,chrome=1" http-equiv="X-UA-Compatible"/>
+  <title><%= [content_for(:title), "PASYAKIN SYSTEM"].compact.join(" | ") %></title>
+  <%= stylesheet_link_tag :active_admin %>
+  <%= stylesheet_link_tag 'active_admin_custom', media: 'all' %>
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+  <%= javascript_importmap_tags "active_admin" %>
+</head>
+<body class="<%= body_class %>">
+  <div id="wrapper">
+    <%= render "main_navigation" %>
+    <div id="main_content_wrapper">
+      <div id="main_content">
+        <%= render "flashes" %>
+        <%= yield %>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

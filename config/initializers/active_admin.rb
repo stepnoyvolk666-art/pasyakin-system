@@ -1,9 +1,6 @@
 ActiveAdmin.setup do |config|
   # == Site Title
   config.site_title = "PASYAKIN SYSTEM"
-  
-  # == Disable filters (causing 500 with Ransack)
-  config.filters = false
 
   # == Load Paths
   #

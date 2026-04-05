@@ -1,13 +1,10 @@
 ActiveAdmin.register Master do
   permit_params :name, :email, :company, :password, :password_confirmation
 
-  actions :all, except: []
+  # Disable filters (Ransack compatibility)
+  config.filters = false
 
-  # Фильтры
-  filter :email
-  filter :name
-  filter :company
-  filter :created_at
+  actions :all, except: []
 
   # Список записей
   index do

@@ -1,16 +1,10 @@
 ActiveAdmin.register RegistryObject do
   permit_params :name, :master_id, :origin, :material, :year, :series, :registry_index, :photo, :unique_code
 
-  actions :all, except: []
+  # Disable filters (Ransack compatibility)
+  config.filters = false
 
-  # Фильтры
-  filter :registry_index
-  filter :name
-  filter :master
-  filter :series
-  filter :year
-  filter :unique_code
-  filter :created_at
+  actions :all, except: []
 
   # Список записей
   index do

@@ -393,3 +393,164 @@ a {
     grid-template-columns: 1fr;
   }
 }
+
+// Login Page
+body.logged_out {
+  background: #F5F5F5;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  #header {
+    display: none;
+  }
+  
+  #active_admin_content {
+    padding: 0;
+    background: transparent;
+    min-height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  #content {
+    width: 100%;
+    max-width: 420px;
+    padding: 40px;
+  }
+  
+  #login {
+    background: $white;
+    border: 1px solid $border-color;
+    border-radius: 8px;
+    padding: 48px 40px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+    
+    h2 {
+      font-size: 24px;
+      font-weight: 300;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: $primary-color;
+      text-align: center;
+      margin: 0 0 8px 0;
+    }
+    
+    .subtitle {
+      text-align: center;
+      color: $secondary-color;
+      font-size: 14px;
+      font-weight: 300;
+      margin-bottom: 32px;
+      letter-spacing: 0.5px;
+    }
+    
+    form {
+      fieldset {
+        background: transparent;
+        border: none;
+        padding: 0;
+        margin: 0;
+        box-shadow: none;
+        
+        legend {
+          display: none;
+        }
+        
+        ol {
+          padding: 0;
+          
+          li {
+            padding: 0 0 20px 0;
+            border-bottom: none;
+            
+            label {
+              font-size: 11px;
+              font-weight: 600;
+              letter-spacing: 1.5px;
+              text-transform: uppercase;
+              color: $primary-color;
+              margin-bottom: 8px;
+              display: block;
+            }
+            
+            input[type="email"],
+            input[type="password"],
+            input[type="text"] {
+              width: 100%;
+              padding: 14px 16px;
+              font-size: 15px;
+              font-weight: 400;
+              color: $primary-color;
+              background: #FAFAFA;
+              border: 1px solid $border-color;
+              border-radius: 4px;
+              transition: all 200ms ease;
+              font-family: 'Maven Pro', 'Helvetica Neue', Arial, sans-serif;
+              box-sizing: border-box;
+              
+              &:focus {
+                outline: none;
+                border-color: $primary-color;
+                background: $white;
+                box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.06);
+              }
+              
+              &::placeholder {
+                color: #AAAAAA;
+              }
+            }
+          }
+        }
+      }
+      
+      .actions {
+        margin-top: 32px;
+        padding-top: 24px;
+        border-top: 1px solid $border-color;
+        
+        input[type="submit"] {
+          width: 100%;
+          padding: 14px 32px;
+          font-size: 13px;
+          font-weight: 500;
+          letter-spacing: 1.5px;
+          text-transform: uppercase;
+          background: $primary-color;
+          color: $white;
+          border: none;
+          border-radius: 4px;
+          cursor: pointer;
+          transition: background 200ms ease;
+          
+          &:hover {
+            background: #333333;
+          }
+        }
+      }
+    }
+    
+    .remember-me {
+      margin-top: 16px;
+      
+      label {
+        font-size: 13px;
+        font-weight: 400;
+        color: $secondary-color;
+        text-transform: none;
+        letter-spacing: normal;
+        cursor: pointer;
+        
+        input[type="checkbox"] {
+          margin-right: 8px;
+        }
+      }
+    }
+  }
+  
+  #footer {
+    display: none;
+  }
+}

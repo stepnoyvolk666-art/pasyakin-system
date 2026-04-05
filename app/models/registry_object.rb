@@ -15,6 +15,15 @@ class RegistryObject < ApplicationRecord
   scope :by_year, ->(year) { where(year: year) }
   scope :by_series, ->(series) { where(series: series) }
 
+  # Ransack searchable attributes
+  def self.ransackable_attributes(auth_object = nil)
+    ["created_at", "id", "id_value", "master_id", "material", "name", "origin", "photo", "registry_index", "series", "unique_code", "updated_at", "year"]
+  end
+
+  def self.ransackable_associations(auth_object = nil)
+    ["master", "trace"]
+  end
+
   # Форматированный уникальный код с префиксом
   def formatted_unique_code
     unique_code ? "PSY-#{unique_code}" : nil

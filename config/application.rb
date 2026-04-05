@@ -44,6 +44,6 @@ module PasyakinSystem
     config.i18n.available_locales = [:ru, :en]
     
     # Precompile Active Admin custom stylesheets
-    config.assets.precompile << 'active_admin_custom.css'
+    config.assets.precompile << 'active_admin_custom.scss'
   end
 end

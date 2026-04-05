@@ -1,4 +1,16 @@
 en:
+  # Date/Time formats
+  date:
+    formats:
+      default: "%m/%d/%Y"
+      long: "%B %d, %Y"
+      short: "%b %d"
+  time:
+    formats:
+      default: "%m/%d/%Y %H:%M"
+      long: "%B %d, %Y at %H:%M"
+      short: "%b %d, %H:%M"
+
   # Navbar
   navbar:
     via: "VIA"

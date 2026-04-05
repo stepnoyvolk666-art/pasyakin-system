@@ -1,6 +1,16 @@
 # PASYAKIN SYSTEM - Database Seeding
 # Run with: bin/rails db:seed
 
+puts "Creating admin user..."
+
+admin = AdminUser.find_or_create_by!(email: 'admin@pasyakin.system') do |u|
+  u.password = 'PasyakinAdmin2026!'
+  u.password_confirmation = 'PasyakinAdmin2026!'
+end
+
+puts "Admin user: #{admin.email} / PasyakinAdmin2026!"
+puts "Admin panel: /admin"
+
 puts "Creating masters..."
 
 # Create test masters

@@ -32,9 +32,11 @@ class RegistryObject < ApplicationRecord
   # URL фото (либо из photo_file, либо из photo URL)
   def photo_url
     if photo_file.attached?
-      Rails.application.routes.url_helpers.rails_blob_url(photo_file, only_path: false)
+      Rails.application.routes.url_helpers.rails_blob_url(photo_file, only_path: true)
     elsif photo.present?
       photo
+    else
+      nil
     end
   end
 

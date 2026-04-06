@@ -46,7 +46,7 @@ class Masters::ObjectsController < ApplicationController
 
   def object_params
     params.require(:registry_object).permit(
-      :name, :origin, :material, :year, :series, :registry_index, :photo, :master_id
+      :name, :origin, :material, :year, :series, :registry_index, :photo, :photo_file, :master_id
     )
   end
 end

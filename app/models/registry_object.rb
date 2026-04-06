@@ -11,10 +11,6 @@ class RegistryObject < ApplicationRecord
 
   before_create :generate_unique_code
 
-  scope :by_master, ->(master_id) { where(master_id: master_id) }
-  scope :by_year, ->(year) { where(year: year) }
-  scope :by_series, ->(series) { where(series: series) }
-
   # Ransack searchable attributes
   def self.ransackable_attributes(auth_object = nil)
     ["created_at", "id", "id_value", "master_id", "material", "name", "origin", "photo", "registry_index", "series", "unique_code", "updated_at", "year"]

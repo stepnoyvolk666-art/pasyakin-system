@@ -15,8 +15,8 @@
 
         <div class="form-group">
           <%= f.label :registry_index, 'Registry Index', class: 'form-label' %>
-          <%= f.text_field :registry_index, class: 'form-input', required: true, disabled: true %>
-          <p class="form-hint">Registry index cannot be changed.</p>
+          <%= f.text_field :registry_index, class: 'form-input', disabled: true %>
+          <p class="form-hint">Registry index is auto-generated and cannot be changed.</p>
         </div>
 
         <div class="form-row">
@@ -39,13 +39,31 @@
 
           <div class="form-group">
             <%= f.label :series, 'Series', class: 'form-label' %>
-            <%= f.text_field :series, class: 'form-input', required: true %>
+            <%= f.select :series, [['VIA', 'VIA'], ['ARTE', 'ARTE'], ['COLLECTA', 'COLLECTA']], { include_blank: 'Select series' }, class: 'form-input', required: true %>
           </div>
         </div>
 
         <div class="form-group">
-          <%= f.label :photo, 'Photo URL', class: 'form-label' %>
-          <%= f.text_field :photo, class: 'form-input' %>
+          <%= f.label :photo_file, 'Photo', class: 'form-label' %>
+          <div class="file-upload-wrapper">
+            <%= f.file_field :photo_file, class: 'file-input', accept: 'image/*', id: 'photo_file_input_edit' %>
+            <label class="file-upload-label" for="photo_file_input_edit">
+              <svg class="file-upload-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+              <span class="file-upload-text">Choose file or drag here</span>
+              <span class="file-upload-hint">PNG, JPG up to 10MB</span>
+            </label>
+          </div>
+          <% if @object.photo_url.present? %>
+            <div class="current-photo">
+              <p class="current-photo-label">Current photo:</p>
+              <%= image_tag @object.photo_url, alt: @object.name, class: 'current-photo-image' %>
+            </div>
+          <% end %>
+          <p class="file-name-display" id="file_name_display_edit"></p>
         </div>
 
         <div class="form-actions">
@@ -56,3 +74,20 @@
     </div>
   </div>
 </section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const fileInput = document.getElementById('photo_file_input_edit');
+    const fileNameDisplay = document.getElementById('file_name_display_edit');
+    
+    if (fileInput) {
+      fileInput.addEventListener('change', function() {
+        if (this.files && this.files.length > 0) {
+          fileNameDisplay.textContent = 'Selected: ' + this.files[0].name;
+        } else {
+          fileNameDisplay.textContent = '';
+        }
+      });
+    }
+  });
+</script>

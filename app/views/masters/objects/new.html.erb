@@ -13,12 +13,6 @@
           <%= f.text_field :name, class: 'form-input', required: true, placeholder: 'e.g., Chapel Bench' %>
         </div>
 
-        <div class="form-group">
-          <%= f.label :registry_index, 'Registry Index', class: 'form-label' %>
-          <%= f.text_field :registry_index, class: 'form-input', required: true, placeholder: 'e.g., VIA.IT.II.210-0871', pattern: '[A-Za-z0-9.\-]+' %>
-          <p class="form-hint">Unique identifier. Minimum 6 characters. Latin letters and digits only.</p>
-        </div>
-
         <div class="form-row">
           <div class="form-group">
             <%= f.label :origin, 'Origin', class: 'form-label' %>
@@ -39,7 +33,7 @@
 
           <div class="form-group">
             <%= f.label :series, 'Series', class: 'form-label' %>
-            <%= f.text_field :series, class: 'form-input', required: true, placeholder: 'e.g., COLLECTA' %>
+            <%= f.select :series, [['VIA', 'VIA'], ['ARTE', 'ARTE'], ['COLLECTA', 'COLLECTA']], { prompt: 'Select series' }, class: 'form-input', required: true %>
           </div>
         </div>
 

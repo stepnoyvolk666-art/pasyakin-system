@@ -36,7 +36,10 @@
                 <h3 class="object-name"><%= object.name %></h3>
                 <p class="object-index"><%= object.registry_index %></p>
                 <p class="object-meta"><%= object.origin %> • <%= object.year %></p>
-                <%= link_to 'View Details', registry_path(object.registry_index), class: 'object-link' %>
+                <div class="object-actions">
+                  <%= link_to 'View Details', registry_path(object.registry_index), class: 'object-link' %>
+                  <%= link_to 'Edit', edit_masters_object_path(object.registry_index), class: 'object-link object-edit-link' %>
+                </div>
               </div>
             </div>
           <% end %>

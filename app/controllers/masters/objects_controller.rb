@@ -8,7 +8,8 @@ class Masters::ObjectsController < ApplicationController
 
   def create
     @object = current_master.registry_objects.build(object_params)
-    
+    @object.registry_index = generate_registry_index(@object)
+
     if @object.save
       # Создаем TRACE запись автоматически
       @object.create_trace(status: 'APPROVED')
@@ -46,7 +47,23 @@ class Masters::ObjectsController < ApplicationController
 
   def object_params
     params.require(:registry_object).permit(
-      :name, :origin, :material, :year, :series, :registry_index, :photo, :photo_file, :master_id
+      :name, :origin, :material, :year, :series, :photo_file, :master_id
     )
+  end
+
+  def generate_registry_index(object)
+    series = object.series.to_s.upcase
+    country_code = object.origin.to_s.upcase.gsub(/[^A-Z]/, '').first(2) || 'XX'
+    random_id = SecureRandom.alphanumeric(6).upcase
+    
+    index = "#{series}.#{country_code}.#{random_id}"
+    
+    # Ensure uniqueness
+    while RegistryObject.exists?(registry_index: index)
+      random_id = SecureRandom.alphanumeric(6).upcase
+      index = "#{series}.#{country_code}.#{random_id}"
+    end
+    
+    index
   end
 end

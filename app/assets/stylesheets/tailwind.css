@@ -900,6 +900,23 @@ h3 { font-size: clamp(1.5rem, 3vw, 2rem); }
   box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.06);
 }
 
+.form-input select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23666' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+}
+
+select.form-input {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23666' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+  cursor: pointer;
+}
+
 /* File Upload */
 .file-upload-wrapper {
   position: relative;
@@ -953,6 +970,44 @@ h3 { font-size: clamp(1.5rem, 3vw, 2rem); }
   color: #1a1a1a;
   font-weight: 500;
   margin-top: 8px;
+}
+
+.current-photo {
+  margin-top: 16px;
+  padding: 16px;
+  background: #f5f5f5;
+  border-radius: 6px;
+  border: 1px solid #e0e0e0;
+}
+
+.current-photo-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #666;
+  margin-bottom: 12px;
+}
+
+.current-photo-image {
+  max-width: 200px;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.object-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.object-edit-link {
+  color: #666;
+  text-decoration: underline;
+}
+
+.object-edit-link:hover {
+  color: #1a1a1a;
 }
 
 .form-hint {

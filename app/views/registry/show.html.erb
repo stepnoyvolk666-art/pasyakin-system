@@ -16,53 +16,63 @@
         <% end %>
       </div>
     </div>
-    
+
     <div class="object-detail-right">
-      <h1 class="object-detail-name">Chapel Bench</h1>
-      <p class="object-detail-index">VIA.IT.II.210-0871</p>
-      
+      <h1 class="object-detail-name"><%= @object.name %></h1>
+      <p class="object-detail-index"><%= @object.registry_index %></p>
+
       <div class="object-detail-grid">
         <div class="detail-row">
           <span class="detail-label">OBJECT</span>
-          <span class="detail-value">Chapel Bench</span>
+          <span class="detail-value"><%= @object.name %></span>
         </div>
+        <% if @object.master.present? %>
         <div class="detail-row">
           <span class="detail-label">MASTER</span>
-          <span class="detail-value">Giovanni Sbilletti</span>
+          <span class="detail-value"><%= @object.master.name %></span>
         </div>
+        <% end %>
         <div class="detail-row">
           <span class="detail-label">FORM</span>
-          <span class="detail-value">VIA</span>
+          <span class="detail-value"><%= @object.series %></span>
         </div>
         <div class="detail-row">
           <span class="detail-label">ORIGIN</span>
-          <span class="detail-value">Italy</span>
+          <span class="detail-value"><%= @object.origin %></span>
         </div>
         <div class="detail-row">
           <span class="detail-label">MATERIAL</span>
-          <span class="detail-value">Wood, Tempera</span>
+          <span class="detail-value"><%= @object.material %></span>
         </div>
         <div class="detail-row">
           <span class="detail-label">YEAR</span>
-          <span class="detail-value">2024</span>
+          <span class="detail-value"><%= @object.year %></span>
         </div>
         <div class="detail-row">
           <span class="detail-label">SERIES</span>
-          <span class="detail-value">COLLECTA</span>
+          <span class="detail-value"><%= @object.series %></span>
         </div>
         <div class="detail-row">
           <span class="detail-label">REGISTRY DATA</span>
-          <span class="detail-value">19 April 2024</span>
+          <span class="detail-value"><%= @object.created_at.strftime("%d %B %Y") %></span>
         </div>
+        <% if @object.unique_code.present? %>
+        <div class="detail-row">
+          <span class="detail-label">UNIQUE CODE</span>
+          <span class="detail-value"><%= @object.formatted_unique_code %></span>
+        </div>
+        <% end %>
       </div>
-      
+
+      <% if @object.trace.present? %>
       <div class="trace-verification-block">
         <h3 class="trace-title">TRACE VERIFICATION</h3>
         <div class="trace-status">
-          <span class="status-badge approved">APPROVED</span>
+          <span class="status-badge <%= @object.trace.status.downcase %>"><%= @object.trace.status %></span>
         </div>
-        <a href="/trace/VIA.IT.II.210-0871" class="verify-link">Verify Certificate →</a>
+        <a href="/trace/<%= @object.registry_index %>" class="verify-link">Verify Certificate →</a>
       </div>
+      <% end %>
     </div>
   </div>
 </section>
@@ -89,7 +99,7 @@
   <div class="certificate-container">
     <h2 class="certificate-title">CERTIFICATE</h2>
     <p class="certificate-note">Download official registry certificate</p>
-    <a href="/trace/VIA.IT.II.210-0871/certificate" class="download-btn">
+    <a href="/trace/<%= @object.registry_index %>/certificate" class="download-btn">
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
         <path d="M10 3 L10 12 M10 12 L7 9 M10 12 L13 9" stroke="#000" stroke-width="1.5"/>
         <rect x="4" y="14" width="12" height="3" fill="#000"/>

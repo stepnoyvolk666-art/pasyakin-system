@@ -36,8 +36,27 @@
                 <h3 class="object-name"><%= object.name %></h3>
                 <p class="object-index"><%= object.registry_index %></p>
                 <p class="object-meta"><%= object.origin %> • <%= object.year %></p>
+                
+                <!-- Moderation Status -->
+                <div class="moderation-status status-<%= object.moderation_status %>">
+                  <% if object.pending_review? %>
+                    <span class="status-badge">⏳ Pending Review</span>
+                    <p class="status-text">Object is awaiting moderation</p>
+                  <% elsif object.approved? %>
+                    <span class="status-badge status-approved">✅ Approved</span>
+                    <p class="status-text">Published in registry</p>
+                  <% elsif object.rejected? %>
+                    <span class="status-badge status-rejected">❌ Rejected</span>
+                    <% if object.admin_comment.present? %>
+                      <p class="status-text status-comment">Admin: <%= object.admin_comment %></p>
+                    <% end %>
+                  <% end %>
+                </div>
+
                 <div class="object-actions">
-                  <%= link_to 'View Details', registry_path(object.registry_index), class: 'object-link' %>
+                  <% if object.approved? %>
+                    <%= link_to 'View Details', registry_path(object.registry_index), class: 'object-link' %>
+                  <% end %>
                   <%= link_to 'Edit', edit_masters_object_path(object.registry_index), class: 'object-link object-edit-link' %>
                 </div>
               </div>

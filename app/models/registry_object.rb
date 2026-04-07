@@ -1,7 +1,7 @@
 class RegistryObject < ApplicationRecord
   belongs_to :master
   has_one :trace, dependent: :destroy
-  
+
   # Active Storage для загрузки фото в MinIO
   has_one_attached :photo_file
 
@@ -11,20 +11,36 @@ class RegistryObject < ApplicationRecord
 
   before_create :generate_unique_code
 
+  # Статусы модерации
+  MODERATION_STATUSES = %w[pending_review approved rejected].freeze
+
+  enum :moderation_status, {
+    pending_review: 'pending_review',
+    approved: 'approved',
+    rejected: 'rejected'
+  }
+
+  belongs_to :reviewed_by_master, class_name: 'Master', optional: true, foreign_key: :reviewed_by
+
+  # Скоупы для фильтрации
+  scope :pending_review, -> { where(moderation_status: 'pending_review') }
+  scope :approved, -> { where(moderation_status: 'approved') }
+  scope :rejected, -> { where(moderation_status: 'rejected') }
+
   # Ransack searchable attributes
   def self.ransackable_attributes(auth_object = nil)
-    ["created_at", "id", "id_value", "master_id", "material", "name", "origin", "photo", "registry_index", "series", "unique_code", "updated_at", "year"]
+    ["created_at", "id", "id_value", "master_id", "material", "name", "origin", "photo", "registry_index", "series", "unique_code", "updated_at", "year", "moderation_status", "admin_comment", "reviewed_by", "reviewed_at"]
   end
 
   def self.ransackable_associations(auth_object = nil)
-    ["master", "trace"]
+    ["master", "trace", "reviewed_by_master"]
   end
 
   # Форматированный уникальный код с префиксом
   def formatted_unique_code
     unique_code ? "PSY-#{unique_code}" : nil
   end
-  
+
   # URL фото (либо из photo_file, либо из photo URL)
   def photo_url
     if photo_file.attached?
@@ -34,6 +50,50 @@ class RegistryObject < ApplicationRecord
     else
       nil
     end
+  end
+
+  # Методы для модерации
+  def approve!(admin_master = nil)
+    transaction do
+      update!(
+        moderation_status: 'approved',
+        reviewed_by: admin_master&.id,
+        reviewed_at: Time.current
+      )
+      # Создаем или обновляем TRACE запись
+      if trace.present?
+        trace.update!(status: 'APPROVED', verified_at: Time.current)
+      else
+        create_trace(status: 'APPROVED', verified_at: Time.current)
+      end
+    end
+  end
+
+  def reject!(admin_master = nil, comment = nil)
+    transaction do
+      update!(
+        moderation_status: 'rejected',
+        reviewed_by: admin_master&.id,
+        reviewed_at: Time.current,
+        admin_comment: comment
+      )
+      # Удаляем TRACE запись если была
+      trace&.destroy
+    end
+  end
+
+  def pending_review!
+    update!(
+      moderation_status: 'pending_review',
+      reviewed_by: nil,
+      reviewed_at: nil,
+      admin_comment: nil
+    )
+    trace&.destroy
+  end
+
+  def approved_for_registry?
+    approved?
   end
 
   private

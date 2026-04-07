@@ -11,26 +11,41 @@ end
 puts "Admin user: #{admin.email} / PasyakinAdmin2026!"
 puts "Admin panel: /admin"
 
+puts "Creating admin master..."
+
+admin_master = Master.find_or_create_by!(email: 'admin@pasyakinsystem.com') do |m|
+  m.name = 'System Administrator'
+  m.company = 'PASYAKIN SYSTEM'
+  m.role = 'admin'
+  m.password = 'AdminPass2026!'
+  m.password_confirmation = 'AdminPass2026!'
+end
+
+puts "Admin master: #{admin_master.email} / AdminPass2026!"
+
 puts "Creating masters..."
 
 # Create test masters
 master1 = Master.find_or_create_by!(email: 'giovanni@sbilletti.com') do |m|
   m.name = 'Giovanni Sbilletti'
-  m.workshop_name = 'Sbilletti Workshop'
+  m.company = 'Sbilletti Workshop'
+  m.role = 'master'
   m.password = 'password123'
   m.password_confirmation = 'password123'
 end
 
 master2 = Master.find_or_create_by!(email: 'hiroshi@tanaka.jp') do |m|
   m.name = 'Hiroshi Tanaka'
-  m.workshop_name = 'Tanaka Tea Ceremonies'
+  m.company = 'Tanaka Tea Ceremonies'
+  m.role = 'master'
   m.password = 'password123'
   m.password_confirmation = 'password123'
 end
 
 master3 = Master.find_or_create_by!(email: 'marie@dubois.fr') do |m|
   m.name = 'Marie Dubois'
-  m.workshop_name = 'Dubois Antiquities'
+  m.company = 'Dubois Antiquities'
+  m.role = 'master'
   m.password = 'password123'
   m.password_confirmation = 'password123'
 end
@@ -49,7 +64,8 @@ objects = [
     origin: 'Italy',
     material: 'Wood, Tempera',
     year: 2024,
-    series: 'VIA'
+    series: 'VIA',
+    moderation_status: 'approved'
   },
   {
     name: 'Tea Ceremony Set',
@@ -59,7 +75,8 @@ objects = [
     origin: 'Japan',
     material: 'Ceramic, Bamboo',
     year: 2024,
-    series: 'ARTE'
+    series: 'ARTE',
+    moderation_status: 'approved'
   },
   {
     name: 'Ancient Vessel',
@@ -69,7 +86,8 @@ objects = [
     origin: 'France',
     material: 'Bronze',
     year: 2024,
-    series: 'COLLECTA'
+    series: 'COLLECTA',
+    moderation_status: 'approved'
   },
   {
     name: 'Meditation Bell',
@@ -79,7 +97,8 @@ objects = [
     origin: 'Japan',
     material: 'Bronze, Wood',
     year: 2024,
-    series: 'VIA'
+    series: 'VIA',
+    moderation_status: 'pending_review'
   },
   {
     name: 'Illuminated Manuscript',
@@ -89,7 +108,8 @@ objects = [
     origin: 'Italy',
     material: 'Parchment, Gold Leaf',
     year: 2024,
-    series: 'ARTE'
+    series: 'ARTE',
+    moderation_status: 'approved'
   },
   {
     name: 'Roman Amphora',
@@ -99,7 +119,9 @@ objects = [
     origin: 'Greece',
     material: 'Terracotta',
     year: 2024,
-    series: 'COLLECTA'
+    series: 'COLLECTA',
+    moderation_status: 'rejected',
+    admin_comment: 'Please provide more detailed photos of the restoration work'
   }
 ]
 
@@ -112,16 +134,30 @@ objects.each do |obj_data|
     o.material = obj_data[:material]
     o.year = obj_data[:year]
     o.series = obj_data[:series]
+    o.moderation_status = obj_data[:moderation_status]
+    o.admin_comment = obj_data[:admin_comment] if obj_data[:admin_comment].present?
+    o.reviewed_by = admin_master.id if obj_data[:moderation_status] == 'approved'
+    o.reviewed_at = Time.current if obj_data[:moderation_status] == 'approved'
   end
-  
-  # Create trace for each object
-  Trace.find_or_create_by!(registry_object: object) do |t|
-    t.registry_index = object.registry_index
-    t.status = ['APPROVED', 'CONFIRMED', 'PENDING'].sample
-    t.verified_at = Time.current
+
+  # Create trace only for approved objects
+  if object.approved?
+    Trace.find_or_create_by!(registry_object: object) do |t|
+      t.registry_index = object.registry_index
+      t.status = 'APPROVED'
+      t.verified_at = object.reviewed_at
+    end
   end
 end
 
 puts "Created #{RegistryObject.count} registry objects."
 puts "Created #{Trace.count} traces."
 puts "Seeding completed!"
+puts ""
+puts "=== LOGIN CREDENTIALS ==="
+puts "Admin Panel: admin@pasyakin.system / PasyakinAdmin2026!"
+puts "Admin Master: admin@pasyakinsystem.com / AdminPass2026!"
+puts "Master 1: giovanni@sbilletti.com / password123"
+puts "Master 2: hiroshi@tanaka.jp / password123"
+puts "Master 3: marie@dubois.fr / password123"
+puts "========================="

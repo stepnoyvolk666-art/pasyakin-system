@@ -9,11 +9,10 @@ class Masters::ObjectsController < ApplicationController
   def create
     @object = current_master.registry_objects.build(object_params)
     @object.registry_index = generate_registry_index(@object)
+    @object.moderation_status = 'pending_review'
 
     if @object.save
-      # Создаем TRACE запись автоматически
-      @object.create_trace(status: 'APPROVED')
-      redirect_to masters_dashboard_path, notice: 'Object registered successfully'
+      redirect_to masters_dashboard_path, notice: 'Object submitted for moderation'
     else
       render :new, status: :unprocessable_entity
     end

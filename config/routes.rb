@@ -31,7 +31,7 @@ Rails.application.routes.draw do
     post "login", to: "sessions#create"
     get "logout", to: "sessions#destroy"
     get "dashboard", to: "dashboard#index"
-    resources :objects, only: [:new, :create, :edit, :update]
+    resources :objects, only: [:new, :create, :edit, :update], constraints: { id: /[A-Za-z0-9.\-_]+/ }
   end
 
   # Admin Dashboard

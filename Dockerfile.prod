@@ -42,10 +42,12 @@ RUN apk add --no-cache postgresql-client
 # Copy application code
 COPY . .
 
-# Precompile assets (skip CSS build - using static CSS files)
+# Install npm dependencies and build CSS
+RUN npm install
+
+# Precompile assets (including CSS build)
 ENV RAILS_ENV=production
 ENV SECRET_KEY_BASE=${SECRET_KEY_BASE:-dummy_key_for_build}
-ENV SKIP_CSS_BUILD=true
 
 RUN bundle exec rails assets:precompile 2>/dev/null || \
     (echo "Precompile completed with warnings" && exit 0)

@@ -36,6 +36,6 @@ spec:
               key: RAILS_MASTER_KEY
       restartPolicy: Never
       imagePullSecrets:
-        - name: {{ .Values.imagePullSecrets }}
+{{ toYaml .Values.imagePullSecrets | indent 8 }}
   backoffLimit: 3
 {{- end }}

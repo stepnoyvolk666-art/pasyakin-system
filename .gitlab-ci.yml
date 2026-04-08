@@ -51,7 +51,7 @@ build:
 deploy:
   stage: deploy
   image:
-    name: alpine/kubectl:1.35
+    name: alpine/kubectl:1.35.3
     entrypoint: [""]
   before_script:
     - mkdir -p ~/.kube
@@ -72,7 +72,7 @@ deploy:
 migrate:
   stage: migrate
   image:
-    name: alpine/kubectl:1.35
+    name: alpine/kubectl:1.35.3
     entrypoint: [""]
   before_script:
     - mkdir -p ~/.kube

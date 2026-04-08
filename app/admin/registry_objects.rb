@@ -69,7 +69,14 @@ ActiveAdmin.register RegistryObject do
         end
       elsif resource.approved?
         para "✅ Объект размещен в реестре"
-        para link_to("Скачать сертификат", download_certificate_trace_path(resource.registry_index), class: "button")
+        if resource.certificate_pdf.attached?
+          para "Сертификат сгенерирован и хранится в S3/MinIO"
+          para link_to("📄 Скачать сертификат (из хранилища)", Rails.application.routes.url_helpers.rails_blob_url(resource.certificate_pdf, only_path: true), class: "button", target: "_blank")
+        else
+          para link_to("📄 Скачать сертификат", download_certificate_trace_path(resource.registry_index), class: "button")
+        end
+        # Кнопка перегенерации
+        para link_to("🔄 Перегенерировать сертификат", regenerate_certificate_admin_registry_object_path(resource), method: :post, class: "button")
       elsif resource.rejected?
         para "❌ Объект отклонен"
         para "Комментарий администратора: #{resource.admin_comment}" if resource.admin_comment.present?
@@ -107,14 +114,15 @@ ActiveAdmin.register RegistryObject do
 
   # Действия модерации
   member_action :approve, method: :post do
-    admin_user = Master.find_by(id: session[:master_id]) || Master.first
+    # Находим admin master или используем первого админа
+    admin_user = Master.admin.first || Master.first
     resource.approve!(admin_user)
     redirect_to admin_registry_object_path(resource), notice: "Объект одобрен и размещен в реестре"
   end
 
   member_action :reject, method: :post do
     comment = params[:admin_comment] || "Объект отклонен администратором"
-    admin_user = Master.find_by(id: session[:master_id]) || Master.first
+    admin_user = Master.admin.first || Master.first
     resource.reject!(admin_user, comment)
     redirect_to admin_registry_object_path(resource), notice: "Объект отклонен"
   end
@@ -122,6 +130,11 @@ ActiveAdmin.register RegistryObject do
   member_action :reset_moderation, method: :post do
     resource.pending_review!
     redirect_to admin_registry_object_path(resource), notice: "Модерация сброшена"
+  end
+
+  member_action :regenerate_certificate, method: :post do
+    resource.generate_and_store_certificate
+    redirect_to admin_registry_object_path(resource), notice: "Сертификат перегенерирован"
   end
 
   action_item :approve, only: :show, if: -> { resource.pending_review? } do
@@ -134,6 +147,10 @@ ActiveAdmin.register RegistryObject do
 
   action_item :reset, only: :show, if: -> { resource.rejected? } do
     link_to "🔄 Сбросить модерацию", reset_moderation_admin_registry_object_path(resource), method: :post
+  end
+
+  action_item :regenerate_cert, only: :show, if: -> { resource.approved? } do
+    link_to "🔄 Перегенерировать сертификат", regenerate_certificate_admin_registry_object_path(resource), method: :post
   end
 
   # Кнопка действия "Скачать сертификат"

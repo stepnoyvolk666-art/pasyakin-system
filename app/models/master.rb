@@ -15,6 +15,10 @@ class Master < ApplicationRecord
     role == 'admin'
   end
 
+  # Скоупы
+  scope :admin, -> { where(role: 'admin') }
+  scope :masters, -> { where(role: 'master') }
+
   # Ransack searchable attributes
   def self.ransackable_attributes(auth_object = nil)
     ["company", "created_at", "email", "id", "id_value", "name", "updated_at", "workshop_name", "role"]

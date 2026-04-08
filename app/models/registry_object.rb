@@ -4,6 +4,7 @@ class RegistryObject < ApplicationRecord
 
   # Active Storage для загрузки фото в MinIO
   has_one_attached :photo_file
+  has_one_attached :certificate_pdf
 
   validates :name, presence: true
   validates :registry_index, presence: true, uniqueness: true
@@ -66,6 +67,8 @@ class RegistryObject < ApplicationRecord
       else
         create_trace(status: 'APPROVED', verified_at: Time.current)
       end
+      # Генерируем и сохраняем PDF сертификат
+      generate_and_store_certificate
     end
   end
 
@@ -94,6 +97,24 @@ class RegistryObject < ApplicationRecord
 
   def approved_for_registry?
     approved?
+  end
+
+  # Генерация и сохранение PDF сертификата
+  def generate_and_store_certificate
+    return unless approved?
+
+    generator = CertificateGenerator.new(self)
+    pdf_data = generator.generate_pdf.render
+
+    # Удаляем старый если есть
+    certificate_pdf.purge if certificate_pdf.attached?
+
+    # Прикрепляем новый PDF
+    certificate_pdf.attach(
+      io: StringIO.new(pdf_data),
+      filename: "certificate-#{registry_index}.pdf",
+      content_type: 'application/pdf'
+    )
   end
 
   private

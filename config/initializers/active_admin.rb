@@ -2,6 +2,11 @@ ActiveAdmin.setup do |config|
   # == Site Title
   config.site_title = "PASYAKIN SYSTEM"
 
+  # == Asset Pipeline
+  # Disable webpacker, use Propshaft
+  config.use_webpacker = false
+  config.allow_comments = false
+
   # == Load Paths
   #
   # By default Active Admin files go inside app/admin/.

@@ -60,7 +60,7 @@ deploy:
     - chmod 600 ~/.kube/config
     - kubectl config current-context
   script:
-    - helm upgrade "${HELM_RELEASE}" "${HELM_CHART_PATH}" --namespace "${K8S_NAMESPACE}" --create-namespace --install --set image.tag="${IMAGE_TAG}" --set image.repository="${IMAGE_FULL_PATH}" --set secrets.SECRET_KEY_BASE="${SECRET_KEY_BASE}" --set secrets.RAILS_MASTER_KEY="${RAILS_MASTER_KEY}" --set secrets.DATABASE_PASSWORD="${POSTGRES_PASSWORD}" --set postgresql.auth.password="${POSTGRES_PASSWORD}" --set redis.auth.password="${REDIS_PASSWORD}" --wait --timeout 5m
+    - helm upgrade "${HELM_RELEASE}" "${HELM_CHART_PATH}" --namespace "${K8S_NAMESPACE}" --create-namespace --install --set image.tag="${IMAGE_TAG}" --set image.repository="${IMAGE_FULL_PATH}" --set secrets.secretKeyBase="${SECRET_KEY_BASE}" --set secrets.railsMasterKey="${RAILS_MASTER_KEY}" --set secrets.databasePassword="${POSTGRES_PASSWORD}" --set postgresql.auth.password="${POSTGRES_PASSWORD}" --set redis.auth.password="${REDIS_PASSWORD}" --wait --timeout 5m
     - kubectl rollout status "deployment/${HELM_RELEASE}" -n "${K8S_NAMESPACE}" --timeout=300s
   dependencies:
     - build

@@ -79,10 +79,11 @@ migrate:
     - echo "${KUBE_CONFIG}" | base64 -d > ~/.kube/config
     - chmod 600 ~/.kube/config
   script:
-    - POD=$(kubectl get pods -n ${K8S_NAMESPACE} -l app.kubernetes.io/name=${HELM_RELEASE} --no-headers | grep -v minio | head -1 | awk '{print $1}')
-    - echo "Using pod: ${POD}"
-    - kubectl exec -n ${K8S_NAMESPACE} ${POD} -- sh -c 'cd /app && bin/rails db:prepare'
-    - echo "Migration complete"
+    - |
+      POD=$(kubectl get pods -n ${K8S_NAMESPACE} -l app.kubernetes.io/name=${HELM_RELEASE} --no-headers | grep -v minio | head -1 | awk '{print $1}')
+      echo "Using pod: ${POD}"
+      kubectl exec -n ${K8S_NAMESPACE} ${POD} -- sh -c 'cd /app && bin/rails db:prepare'
+      echo "Migration complete"
   dependencies:
     - deploy
   rules:

@@ -52,7 +52,12 @@
       <h1><%= ActiveAdmin.application.site_title(self) %></h1>
     </div>
     <div id="active_admin_content">
-      <%= render partial: "active_admin/devise/shared/messages" %>
+      <% if notice %>
+        <div class="flash_notice"><%= notice %></div>
+      <% end %>
+      <% if alert %>
+        <div class="flash_alert"><%= alert %></div>
+      <% end %>
       <%= yield %>
     </div>
   </div>

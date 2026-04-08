@@ -1,0 +1,212 @@
+<!-- ADMIN DASHBOARD PAGE -->
+<div class="admin-dashboard-page">
+  <div class="dashboard-container">
+    <!-- Header -->
+    <div class="dashboard-header-box">
+      <div class="dashboard-welcome">
+        <h1 class="dashboard-title">Admin Dashboard</h1>
+        <p class="dashboard-subtitle">Manage masters and moderate objects</p>
+      </div>
+      <div class="dashboard-actions">
+        <%= link_to 'Sign Out', masters_logout_path, method: :get, class: 'dashboard-btn dashboard-btn-secondary' %>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value"><%= @stats[:total_masters] %></div>
+        <div class="stat-label">Total Masters</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value"><%= @stats[:total_objects] %></div>
+        <div class="stat-label">Total Objects</div>
+      </div>
+      <div class="stat-card stat-approved">
+        <div class="stat-value"><%= @stats[:approved_objects] %></div>
+        <div class="stat-label">Approved</div>
+      </div>
+      <div class="stat-card stat-pending">
+        <div class="stat-value"><%= @stats[:pending_objects] %></div>
+        <div class="stat-label">Pending Review</div>
+      </div>
+      <div class="stat-card stat-rejected">
+        <div class="stat-value"><%= @stats[:rejected_objects] %></div>
+        <div class="stat-label">Rejected</div>
+      </div>
+    </div>
+
+    <!-- Pending Objects Moderation -->
+    <div class="dashboard-content">
+      <h2 class="dashboard-section-title">Objects Pending Moderation</h2>
+
+      <% if @pending_objects.any? %>
+        <div class="objects-moderation-list">
+          <% @pending_objects.each do |object| %>
+            <div class="moderation-card">
+              <div class="moderation-photo">
+                <% if object.photo_url.present? %>
+                  <%= image_tag object.photo_url, alt: object.name %>
+                <% else %>
+                  <div class="photo-placeholder">
+                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                      <rect width="48" height="48" fill="#E8E8E8"/>
+                      <circle cx="24" cy="18" r="6" fill="#D0D0D0"/>
+                      <path d="M12 36 C12 30 18 26 24 26 C30 26 36 30 36 36" fill="#D0D0D0"/>
+                    </svg>
+                  </div>
+                <% end %>
+              </div>
+              <div class="moderation-info">
+                <h3 class="object-name"><%= object.name %></h3>
+                <p class="object-index"><%= object.registry_index %></p>
+                <p class="object-meta"><%= object.master.name %> • <%= object.origin %> • <%= object.year %></p>
+                <p class="object-meta"><%= object.material %> • <%= object.series %></p>
+              </div>
+              <div class="moderation-actions">
+                <%= form_with url: approve_admin_object_path(object.id), method: :post, class: 'inline-form' do %>
+                  <button type="submit" class="btn-approve">✓ Approve</button>
+                <% end %>
+                <%= form_with url: reject_admin_object_path(object.id), method: :post, class: 'inline-form' do |f| %>
+                  <input type="text" name="admin_comment" placeholder="Reason for rejection..." class="reject-comment">
+                  <button type="submit" class="btn-reject">✗ Reject</button>
+                <% end %>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      <% else %>
+        <div class="empty-state">
+          <p>No objects pending moderation.</p>
+        </div>
+      <% end %>
+    </div>
+
+    <!-- Masters Management -->
+    <div class="dashboard-content">
+      <h2 class="dashboard-section-title">Manage Masters</h2>
+
+      <!-- Add Master Form -->
+      <div class="add-master-form">
+        <h3 class="form-title">Add New Master</h3>
+        <%= form_with url: admin_masters_create_path, method: :post, class: 'master-form' do |f| %>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Name</label>
+              <input type="text" name="master[name]" class="form-input" required placeholder="Master name">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input type="email" name="master[email]" class="form-input" required placeholder="master@example.com">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Company / Workshop</label>
+              <input type="text" name="master[company]" class="form-input" placeholder="Workshop name">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Password</label>
+              <input type="password" name="master[password]" class="form-input" required placeholder="Min 6 characters">
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Create Master</button>
+          </div>
+        <% end %>
+      </div>
+
+      <!-- Masters List -->
+      <% if @masters.any? %>
+        <table class="masters-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Company</th>
+              <th>Objects</th>
+              <th>Created</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @masters.each do |master| %>
+              <tr>
+                <td><%= master.name %></td>
+                <td><%= master.email %></td>
+                <td><%= master.company || '-' %></td>
+                <td><%= master.registry_objects.count %></td>
+                <td><%= master.created_at.strftime('%d %b %Y') %></td>
+                <td>
+                  <% unless master.admin? %>
+                    <%= form_with url: admin_masters_delete_path(master.id), method: :post, class: 'inline-form' do %>
+                      <button type="submit" class="btn-delete" onclick="return confirm('Delete this master?')">Delete</button>
+                    <% end %>
+                  <% else %>
+                    <span class="admin-badge">Admin</span>
+                  <% end %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      <% end %>
+    </div>
+
+    <!-- Recent Objects -->
+    <div class="dashboard-content">
+      <h2 class="dashboard-section-title">Recent Objects</h2>
+
+      <% if @recent_objects.any? %>
+        <table class="objects-table">
+          <thead>
+            <tr>
+              <th>Index</th>
+              <th>Name</th>
+              <th>Master</th>
+              <th>Series</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @recent_objects.each do |object| %>
+              <tr>
+                <td><%= object.registry_index %></td>
+                <td><%= object.name %></td>
+                <td><%= object.master.name %></td>
+                <td><%= object.series %></td>
+                <td>
+                  <span class="status-badge status-<%= object.moderation_status %>">
+                    <% if object.pending_review? %>
+                      ⏳ Pending
+                    <% elsif object.approved? %>
+                      ✓ Approved
+                    <% elsif object.rejected? %>
+                      ✗ Rejected
+                    <% end %>
+                  </span>
+                </td>
+                <td>
+                  <div class="table-actions">
+                    <% if object.approved? %>
+                      <%= link_to 'View', registry_path(object.registry_index), class: 'action-link' %>
+                    <% end %>
+                    <% if object.rejected? %>
+                      <%= form_with url: reset_admin_object_path(object.id), method: :post, class: 'inline-form' do %>
+                        <button type="submit" class="action-link">Reset</button>
+                      <% end %>
+                    <% end %>
+                    <%= form_with url: delete_admin_object_path(object.id), method: :post, class: 'inline-form' do %>
+                      <button type="submit" class="action-link action-delete" onclick="return confirm('Delete this object?')">Delete</button>
+                    <% end %>
+                  </div>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      <% end %>
+    </div>
+  </div>
+</div>

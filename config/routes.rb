@@ -39,6 +39,17 @@ Rails.application.routes.draw do
     resources :objects, only: [:new, :create, :edit, :update]
   end
 
+  # Admin Dashboard
+  namespace :admin do
+    get "dashboard", to: "dashboard#index"
+    post "masters/create", to: "dashboard#create_master"
+    post "masters/:id/delete", to: "dashboard#delete_master"
+    post "objects/:id/approve", to: "dashboard#approve_object"
+    post "objects/:id/reject", to: "dashboard#reject_object"
+    post "objects/:id/reset", to: "dashboard#reset_object"
+    post "objects/:id/delete", to: "dashboard#delete_object"
+  end
+
   # API for trace verification
   namespace :api do
     get "trace", to: "trace#show"

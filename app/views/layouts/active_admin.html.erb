@@ -2,73 +2,130 @@
 <html>
 <head>
   <title><%= [ActiveAdmin.application.site_title(self), @page_title].compact.join(" | ") %></title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
   <%= csrf_meta_tags %>
   <%= csp_meta_tag %>
-  <meta name="viewport" content="width=device-width,initial-scale=1">
   <style>
-    body { font-family: Helvetica, Arial, sans-serif; margin: 0; padding: 0; background: #f5f5f5; }
-    .active_admin { max-width: 1400px; margin: 0 auto; }
-    #header { background: #696969; color: #fff; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; }
-    #header a { color: #fff; }
-    #header h1 { margin: 0; font-size: 18px; }
-    #active_admin_content { padding: 20px; }
-    .flash_notice { background: #d6f5d6; border: 1px solid #a5d6a7; padding: 10px; margin: 10px 0; }
-    .flash_alert { background: #f5d6d6; border: 1px solid #d6a5a5; padding: 10px; margin: 10px 0; }
-    table.index_table { width: 100%; border-collapse: collapse; background: #fff; }
-    table.index_table th { background: #f5f5f5; padding: 8px 12px; text-align: left; border-bottom: 2px solid #ddd; }
-    table.index_table td { padding: 8px 12px; border-bottom: 1px solid #eee; }
-    .panel { background: #fff; border: 1px solid #e0e0e0; margin: 20px 0; padding: 20px; }
-    .panel h2 { margin: 0 0 15px 0; font-size: 18px; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f5f5f5; color: #333; line-height: 1.5; }
+    a { color: #3b82f6; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Header */
+    #header { background: #1f2937; color: #fff; padding: 0 24px; height: 56px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+    #header h1 { font-size: 18px; font-weight: 600; }
+    #header h1 a { color: #fff; text-decoration: none; }
+    #utility_nav { display: flex; gap: 20px; align-items: center; }
+    #utility_nav a { color: #d1d5db; font-size: 14px; }
+    #utility_nav a:hover { color: #fff; text-decoration: none; }
+
+    /* Breadcrumb */
+    .breadcrumb { padding: 16px 24px; font-size: 13px; color: #6b7280; }
+    .breadcrumb a { color: #6b7280; }
+    .breadcrumb a:hover { color: #333; }
+    .breadcrumb .separator { margin: 0 8px; }
+
+    /* Content */
+    #active_admin_content { padding: 24px; max-width: 1400px; margin: 0 auto; }
+
+    /* Flash messages */
+    .flash_notice { background: #d1fae5; border: 1px solid #6ee7b7; color: #065f46; padding: 12px 16px; border-radius: 6px; margin-bottom: 20px; }
+    .flash_alert { background: #fee2e2; border: 1px solid #fca5a5; color: #991b1b; padding: 12px 16px; border-radius: 6px; margin-bottom: 20px; }
+
+    /* Page title */
+    .page_title { font-size: 24px; font-weight: 600; margin-bottom: 20px; color: #111827; }
+
+    /* Action items */
+    .action_items { margin-bottom: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
+    .action_item a { display: inline-block; padding: 8px 16px; background: #3b82f6; color: #fff; border-radius: 6px; font-size: 14px; font-weight: 500; }
+    .action_item a:hover { background: #2563eb; text-decoration: none; }
+
+    /* Index table */
+    .index_content { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); overflow: hidden; }
+    table.index_table { width: 100%; border-collapse: collapse; }
+    table.index_table th { background: #f9fafb; padding: 12px 16px; text-align: left; font-size: 12px; font-weight: 600; color: #6b7280; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid #e5e7eb; }
+    table.index_table td { padding: 12px 16px; border-bottom: 1px solid #e5e7eb; font-size: 14px; }
+    table.index_table tr:last-child td { border-bottom: none; }
+    table.index_table tr:hover td { background: #f9fafb; }
+    table.index_table td.actions { white-space: nowrap; }
+    table.index_table td.actions a { margin-right: 8px; font-size: 13px; }
+
+    /* Status tags */
+    .status_tag { display: inline-block; padding: 3px 10px; border-radius: 9999px; font-size: 12px; font-weight: 500; }
+    .status_tag.pending_review { background: #fef3c7; color: #92400e; }
+    .status_tag.approved { background: #d1fae5; color: #065f46; }
+    .status_tag.rejected { background: #fee2e2; color: #991b1b; }
+    .status_tag.success { background: #d1fae5; color: #065f46; }
+    .status_tag.info { background: #dbeafe; color: #1e40af; }
+    .status_tag.error { background: #fee2e2; color: #991b1b; }
+
+    /* Show page */
+    .panel { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 24px; }
+    .panel h2 { font-size: 16px; font-weight: 600; padding: 16px 20px; border-bottom: 1px solid #e5e7eb; margin: 0; }
+    .panel .panel_contents { padding: 20px; }
     .attributes_table { width: 100%; }
-    .attributes_table th { text-align: left; padding: 8px; border-bottom: 1px solid #eee; width: 200px; }
-    .attributes_table td { padding: 8px; border-bottom: 1px solid #eee; }
-    a.button, input[type="submit"] { background: #696969; color: #fff; padding: 8px 16px; text-decoration: none; border: none; cursor: pointer; display: inline-block; }
-    a.button:hover, input[type="submit"]:hover { background: #555; }
-    .status_tag { padding: 3px 8px; border-radius: 3px; font-size: 12px; }
-    .status_tag.pending_review { background: #fff3cd; color: #856404; }
-    .status_tag.approved { background: #d4edda; color: #155724; }
-    .status_tag.rejected { background: #f8d7da; color: #721c24; }
-    .status_tag.success { background: #d4edda; color: #155724; }
-    .status_tag.info { background: #d1ecf1; color: #0c5460; }
-    .breadcrumb { padding: 10px 0; font-size: 14px; }
-    .breadcrumb a { color: #696969; }
-    .pagination { padding: 20px 0; text-align: center; }
-    .pagination a, .pagination span { padding: 5px 10px; margin: 0 2px; }
-    .pagination .current { background: #696969; color: #fff; }
-    form fieldset { background: #fff; border: 1px solid #e0e0e0; padding: 20px; margin: 10px 0; }
-    form fieldset legend { font-size: 16px; font-weight: bold; padding: 0 10px; }
-    form input[type="text"], form input[type="email"], form input[type="password"], form textarea, form select {
-      padding: 8px; border: 1px solid #ddd; width: 100%; max-width: 400px;
+    .attributes_table th { text-align: left; padding: 10px 16px 10px 0; font-weight: 500; color: #6b7280; width: 200px; vertical-align: top; }
+    .attributes_table td { padding: 10px 0; }
+
+    /* Forms */
+    form fieldset { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 24px; margin-bottom: 20px; }
+    form fieldset legend { font-size: 16px; font-weight: 600; padding: 0 0 16px 0; margin-bottom: 16px; border-bottom: 1px solid #e5e7eb; width: 100%; }
+    form input[type="text"], form input[type="email"], form input[type="password"], form input[type="number"], form textarea, form select {
+      padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 6px; width: 100%; max-width: 400px; font-size: 14px;
     }
-    form .actions { padding: 15px 0; }
-    form .actions input[type="submit"] { margin-right: 10px; }
-    .sidebar_section { float: right; width: 250px; margin-left: 20px; }
-    .main_content { flex: 1; }
-    .index_content { display: flex; }
-    #utility_nav { display: flex; gap: 15px; }
-    .action_items { margin: 10px 0; }
-    .action_item a { margin-right: 10px; }
-    table tr td.actions a { margin-right: 5px; }
-    .scope_links a { margin-right: 15px; }
-    .scope_links a.current { font-weight: bold; }
-    .table_tools { margin-bottom: 15px; }
-    .index_table { overflow-x: auto; }
-    .dropdown_menu { position: relative; display: inline-block; }
-    .dropdown_menu_toggle { cursor: pointer; }
-    .dropdown_menu_list { display: none; position: absolute; background: #fff; border: 1px solid #ddd; z-index: 100; min-width: 150px; }
-    .batch_actions_selector { margin: 10px 0; }
+    form input:focus, form textarea:focus, form select:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,0.1); }
+    form .actions { padding: 20px 0; display: flex; gap: 12px; }
+    form .actions input[type="submit"] { padding: 10px 20px; background: #3b82f6; color: #fff; border: none; border-radius: 6px; font-size: 14px; font-weight: 500; cursor: pointer; }
+    form .actions input[type="submit"]:hover { background: #2563eb; }
+    form .actions a { padding: 10px 20px; background: #e5e7eb; color: #374151; border-radius: 6px; font-size: 14px; font-weight: 500; }
+
+    /* Pagination */
+    .pagination { padding: 20px 0; text-align: center; }
+    .pagination a, .pagination span { display: inline-block; padding: 6px 12px; margin: 0 2px; border-radius: 4px; font-size: 14px; }
+    .pagination .current { background: #3b82f6; color: #fff; }
+    .pagination a { background: #e5e7eb; color: #374151; }
+    .pagination a:hover { background: #d1d5db; text-decoration: none; }
+
+    /* Filters */
+    .filters_sidebar_section { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 20px; }
+    .filters_sidebar_section h3 { font-size: 14px; font-weight: 600; margin-bottom: 16px; }
+
+    /* Scope links */
+    .scope_links { margin-bottom: 16px; }
+    .scope_links a { display: inline-block; padding: 6px 12px; margin-right: 8px; background: #e5e7eb; border-radius: 9999px; font-size: 13px; color: #374151; }
+    .scope_links a.current { background: #3b82f6; color: #fff; }
+
+    /* Table tools */
+    .table_tools { margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; }
+    .table_tools .dropdown_menu { position: relative; display: inline-block; }
+
+    /* Batch actions */
+    .batch_actions_selector { margin: 16px 0; padding: 12px; background: #f9fafb; border-radius: 6px; }
+
+    /* Login page */
+    .login-container { max-width: 400px; margin: 80px auto; background: #fff; padding: 40px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+    .login-container h2 { font-size: 24px; font-weight: 600; margin-bottom: 24px; text-align: center; }
+    .login-container form { display: flex; flex-direction: column; gap: 16px; }
+    .login-container label { font-size: 14px; font-weight: 500; color: #374151; }
+    .login-container input[type="email"], .login-container input[type="password"] { width: 100%; max-width: none; }
+    .login-container input[type="submit"] { width: 100%; padding: 12px; background: #3b82f6; color: #fff; border: none; border-radius: 6px; font-size: 16px; font-weight: 500; cursor: pointer; }
+    .login-container input[type="submit"]:hover { background: #2563eb; }
+
+    /* Dashboard */
+    .dashboard-section { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 24px; margin-bottom: 24px; }
+    .dashboard-section h3 { font-size: 16px; font-weight: 600; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #e5e7eb; }
   </style>
-  <%= stylesheet_link_tag 'active_admin' %>
-  <%= javascript_include_tag 'active_admin' %>
 </head>
 <body class="active_admin">
   <div id="wrapper">
     <div id="header">
       <h1><%= link_to ActiveAdmin.application.site_title(self), admin_root_path %></h1>
       <div id="utility_nav">
-        <span><%= link_to "Admin", admin_root_path %></span>
+        <span><%= link_to "Dashboard", admin_root_path %></span>
         <span><%= link_to "Masters", admin_masters_path %></span>
         <span><%= link_to "Registry", admin_registry_objects_path %></span>
+        <span><%= link_to "Traces", admin_traces_path %></span>
         <span><%= link_to "Logout", destroy_admin_user_session_path, method: :delete %></span>
       </div>
     </div>

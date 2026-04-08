@@ -22,17 +22,17 @@ spec:
         - name: DATABASE_URL
           valueFrom:
             secretKeyRef:
-              name: {{ include "pasyakin-system.secretName" . }}
+              name: {{ include "pasyakin-system.fullname" . }}-secrets
               key: DATABASE_URL
         - name: SECRET_KEY_BASE
           valueFrom:
             secretKeyRef:
-              name: {{ include "pasyakin-system.secretName" . }}
+              name: {{ include "pasyakin-system.fullname" . }}-secrets
               key: SECRET_KEY_BASE
         - name: RAILS_MASTER_KEY
           valueFrom:
             secretKeyRef:
-              name: {{ include "pasyakin-system.secretName" . }}
+              name: {{ include "pasyakin-system.fullname" . }}-secrets
               key: RAILS_MASTER_KEY
       restartPolicy: Never
       imagePullSecrets:

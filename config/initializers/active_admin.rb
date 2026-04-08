@@ -5,7 +5,6 @@ ActiveAdmin.setup do |config|
   # == Asset Pipeline
   # Disable webpacker, use Propshaft
   config.use_webpacker = false
-  config.allow_comments = false
 
   # == Load Paths
   #

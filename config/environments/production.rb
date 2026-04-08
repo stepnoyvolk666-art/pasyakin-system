@@ -24,6 +24,10 @@ Rails.application.configure do
   # Store uploaded files on MinIO/S3 (see config/storage.yml for options).
   config.active_storage.service = :minio
 
+  # Disable background jobs for image analysis (no SolidQueue tables)
+  config.active_storage.queues.analysis = []
+  config.active_storage.queues.purge = []
+
   # Assume all access to the app is happening through a SSL-terminating reverse proxy.
   # config.assume_ssl = true
 

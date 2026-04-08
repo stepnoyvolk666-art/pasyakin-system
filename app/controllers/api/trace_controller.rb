@@ -2,7 +2,8 @@ module Api
   class TraceController < ApplicationController
     def show
       index = params[:index]
-      object = RegistryObject.find_by(registry_index: index)
+      # Только одобренные объекты
+      object = RegistryObject.approved.find_by(registry_index: index)
 
       respond_to do |format|
         if object
@@ -12,13 +13,13 @@ module Api
               object: object.name,
               master: object.master.name,
               registry: object.series,
-              date: object.created_at.strftime("%d %B %Y"),
-              certificate_pdf_url: trace_verify_url(index, format: :pdf)
+              date: (object.reviewed_at || object.created_at).strftime("%d %B %Y"),
+              registry_index: object.registry_index
             }
           end
           format.pdf do
-            trace = object.trace || object.create_trace(status: 'APPROVED')
-            pdf = CertificateGenerator.new(object, trace).generate_pdf.render
+            generator = CertificateGenerator.new(object)
+            pdf = generator.generate_pdf.render
             send_data pdf,
                       filename: "certificate-#{object.registry_index}.pdf",
                       type: "application/pdf",
@@ -32,7 +33,7 @@ module Api
             }, status: :not_found
           end
           format.pdf do
-            redirect_to trace_path, alert: "Object not found"
+            redirect_to trace_path, alert: "Object not found or not approved"
           end
         end
       end

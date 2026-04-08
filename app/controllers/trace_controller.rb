@@ -4,7 +4,8 @@ class TraceController < ApplicationController
 
   def verify
     @index = params[:index]
-    @object = RegistryObject.find_by(registry_index: @index)
+    # Только одобренные объекты
+    @object = RegistryObject.approved.find_by(registry_index: @index)
     @trace = @object&.trace
 
     respond_to do |format|
@@ -39,13 +40,13 @@ class TraceController < ApplicationController
   private
 
   def trace_response
-    if @object
+    if @object && @object.approved?
       {
         status: 'APPROVED',
         object: @object.name,
         master: @object.master.name,
         registry: @object.series,
-        date: @object.created_at.strftime('%d %B %Y'),
+        date: (@object.reviewed_at || @object.created_at).strftime('%d %B %Y'),
         unique_code: @object.formatted_unique_code,
         certificate_url: download_certificate_trace_path(@object.registry_index)
       }

@@ -37,29 +37,29 @@
     <!-- Found State -->
     <div class="trace-found" id="trace-found" style="display: none;">
       <div class="status-badge approved">APPROVED</div>
-      
+
       <div class="result-grid">
         <div class="result-row">
           <span class="result-label">OBJECT</span>
-          <span class="result-value">Chapel Bench</span>
+          <span class="result-value" id="result-object">—</span>
         </div>
         <div class="result-row">
           <span class="result-label">MASTER</span>
-          <span class="result-value">Giovanni Sbilletti</span>
+          <span class="result-value" id="result-master">—</span>
         </div>
         <div class="result-row">
           <span class="result-label">REGISTRY</span>
-          <span class="result-value">COLLECTA</span>
+          <span class="result-value" id="result-registry">—</span>
         </div>
         <div class="result-row">
           <span class="result-label">DATE</span>
-          <span class="result-value">19 April 2024</span>
+          <span class="result-value" id="result-date">—</span>
         </div>
       </div>
-      
+
       <div class="result-actions">
-        <a href="/registry/VIA.IT.II.210-0871" class="btn-outline">View Object</a>
-        <a href="/trace/VIA.IT.II.210-0871/certificate" class="btn-primary">Download Certificate</a>
+        <a href="#" class="btn-outline" id="result-view-link">View Object</a>
+        <a href="#" class="btn-primary" id="result-cert-link">Download Certificate</a>
       </div>
     </div>
     
@@ -123,26 +123,34 @@
         alert('Index must be at least 6 characters');
         return;
       }
-      
+
       // Show loading state
       traceSubmit.disabled = true;
       traceSubmit.innerHTML = 'VERIFYING...';
-      
+
       // API call
       fetch('/api/trace?index=' + encodeURIComponent(index))
-        .then(response => response.json())
+        .then(response => {
+          if (response.status === 404) return { status: 'NOT_FOUND' };
+          return response.json();
+        })
         .then(data => {
           traceResult.style.display = 'block';
           traceFound.style.display = 'none';
           traceNotFound.style.display = 'none';
           traceError.style.display = 'none';
-          
+
           if (data.status === 'APPROVED') {
             traceFound.style.display = 'block';
-          } else if (data.status === 'NOT_FOUND') {
-            traceNotFound.style.display = 'block';
+            // Update result fields
+            document.getElementById('result-object').textContent = data.object;
+            document.getElementById('result-master').textContent = data.master;
+            document.getElementById('result-registry').textContent = data.registry;
+            document.getElementById('result-date').textContent = data.date;
+            document.getElementById('result-view-link').href = '/registry/' + index;
+            document.getElementById('result-cert-link').href = '/trace/' + index + '/certificate';
           } else {
-            traceError.style.display = 'block';
+            traceNotFound.style.display = 'block';
           }
         })
         .catch(err => {

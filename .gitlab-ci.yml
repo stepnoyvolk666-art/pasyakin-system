@@ -79,7 +79,7 @@ migrate:
     - echo "${KUBE_CONFIG}" | base64 -d > ~/.kube/config
     - chmod 600 ~/.kube/config
   script:
-    - kubectl exec -n ${K8S_NAMESPACE} deployment/${HELM_RELEASE} -- /app/bin/rails db:prepare
+    - kubectl exec -n ${K8S_NAMESPACE} deployment/${HELM_RELEASE} -c ${HELM_RELEASE} -- sh -c 'cd /app && bin/rails db:prepare'
     - echo "Migration complete"
   dependencies:
     - deploy

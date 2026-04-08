@@ -25,7 +25,7 @@ class TraceController < ApplicationController
         if @object.certificate_pdf.blob&.service_name == 'local'
           @object.regenerate_certificate!
         end
-        redirect_to Rails.application.routes.url_helpers.rails_blob_url(@object.certificate_pdf, only_path: true), allow_other_host: true
+        redirect_to Rails.application.routes.url_helpers.rails_storage_proxy_url(@object.certificate_pdf, only_path: true), allow_other_host: true
       else
         # Fallback: генерируем на лету если ещё не сохранён
         generator = CertificateGenerator.new(@object)

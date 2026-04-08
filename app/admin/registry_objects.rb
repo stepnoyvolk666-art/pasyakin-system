@@ -71,7 +71,7 @@ ActiveAdmin.register RegistryObject do
         para "✅ Объект размещен в реестре"
         if resource.certificate_pdf.attached?
           para "Сертификат сгенерирован и хранится в S3/MinIO"
-          para link_to("📄 Скачать сертификат (из хранилища)", Rails.application.routes.url_helpers.rails_blob_url(resource.certificate_pdf, only_path: true), class: "button", target: "_blank")
+          para link_to("📄 Скачать сертификат (из хранилища)", Rails.application.routes.url_helpers.rails_storage_proxy_url(resource.certificate_pdf, only_path: true), class: "button", target: "_blank")
         else
           para link_to("📄 Скачать сертификат", download_certificate_trace_path(resource.registry_index), class: "button")
         end

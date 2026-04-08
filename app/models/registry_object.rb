@@ -45,7 +45,7 @@ class RegistryObject < ApplicationRecord
   # URL первого фото (для обратной совместимости)
   def photo_url
     if photo_files.attached?
-      Rails.application.routes.url_helpers.rails_blob_url(photo_files.first, only_path: true)
+      Rails.application.routes.url_helpers.rails_storage_proxy_url(photo_files.first, only_path: true)
     elsif photo.present?
       photo
     else
@@ -58,7 +58,7 @@ class RegistryObject < ApplicationRecord
     urls = []
     if photo_files.attached?
       photo_files.each do |file|
-        urls << Rails.application.routes.url_helpers.rails_blob_url(file, only_path: true)
+        urls << Rails.application.routes.url_helpers.rails_storage_proxy_url(file, only_path: true)
       end
     end
     urls

@@ -7,7 +7,7 @@ class Masters::SessionsController < ApplicationController
 
     if master&.valid_password?(params[:master][:password])
       session[:master_id] = master.id
-      # Admins go to admin dashboard, masters go to master dashboard
+      # Admins go to admin panel, masters go to master dashboard
       if master.admin?
         redirect_to admin_dashboard_path, notice: 'Welcome back, Administrator!'
       else

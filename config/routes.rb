@@ -40,15 +40,13 @@ Rails.application.routes.draw do
   end
 
   # Admin Dashboard
-  namespace :admin do
-    get "dashboard", to: "dashboard#index"
-    post "masters/create", to: "dashboard#create_master"
-    post "masters/:id/delete", to: "dashboard#delete_master"
-    post "objects/:id/approve", to: "dashboard#approve_object"
-    post "objects/:id/reject", to: "dashboard#reject_object"
-    post "objects/:id/reset", to: "dashboard#reset_object"
-    post "objects/:id/delete", to: "dashboard#delete_object"
-  end
+  get "admin/dashboard", to: "admin_panel#index"
+  post "admin/masters/create", to: "admin_panel#create_master"
+  post "admin/masters/:id/delete", to: "admin_panel#delete_master"
+  post "admin/objects/:id/approve", to: "admin_panel#approve_object"
+  post "admin/objects/:id/reject", to: "admin_panel#reject_object"
+  post "admin/objects/:id/reset", to: "admin_panel#reset_object"
+  post "admin/objects/:id/delete", to: "admin_panel#delete_object"
 
   # API for trace verification
   namespace :api do

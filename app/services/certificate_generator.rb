@@ -12,7 +12,7 @@ class CertificateGenerator
       # Certificate container
       fill_color 'f5f5f3'
       stroke_color 'cccccc'
-      stroke_width 1
+      line_width 1
 
       # Centered certificate box
       cert_width = 450

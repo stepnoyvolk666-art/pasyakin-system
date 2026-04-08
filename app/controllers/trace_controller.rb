@@ -19,8 +19,12 @@ class TraceController < ApplicationController
     @object = RegistryObject.includes(:master).find_by(registry_index: params[:index])
 
     if @object && @object.approved?
-      # Если сертификат уже сгенерирован и хранится в S3 — отдаём его
+      # Если сертификат есть и сохранён в minio — редиректим на него
       if @object.certificate_pdf.attached?
+        # Перегенерируем если старый сертификат на local сервисе
+        if @object.certificate_pdf.blob&.service_name == 'local'
+          @object.regenerate_certificate!
+        end
         redirect_to Rails.application.routes.url_helpers.rails_blob_url(@object.certificate_pdf, only_path: true), allow_other_host: true
       else
         # Fallback: генерируем на лету если ещё не сохранён

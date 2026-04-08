@@ -129,8 +129,18 @@ class RegistryObject < ApplicationRecord
       io: StringIO.new(pdf_data),
       filename: "certificate-#{registry_index}.pdf",
       content_type: 'application/pdf',
+      identify: false,
       service_name: :minio
     )
+  end
+
+  # Перегенерация сертификата для старых объектов
+  def regenerate_certificate!
+    # Удаляем старый сертификат независимо от сервиса
+    certificate_pdf.purge if certificate_pdf.attached?
+
+    # Генерируем новый с правильным сервисом
+    generate_and_store_certificate
   end
 
   private

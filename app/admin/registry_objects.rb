@@ -130,7 +130,7 @@ ActiveAdmin.register RegistryObject do
   end
 
   member_action :regenerate_certificate, method: :get do
-    resource.generate_and_store_certificate
+    resource.regenerate_certificate!
     redirect_to admin_registry_object_path(resource), notice: "Сертификат перегенерирован"
   end
 

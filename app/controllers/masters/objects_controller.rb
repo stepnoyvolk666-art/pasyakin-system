@@ -22,6 +22,11 @@ class Masters::ObjectsController < ApplicationController
   end
 
   def update
+    # Фильтруем пустые файлы из photo_files
+    if params[:registry_object][:photo_files].present?
+      params[:registry_object][:photo_files] = params[:registry_object][:photo_files].reject(&:blank?)
+    end
+
     if @object.update(object_params)
       redirect_to masters_dashboard_path, notice: 'Object updated successfully'
     else

@@ -124,11 +124,12 @@ class RegistryObject < ApplicationRecord
     # Удаляем старый если есть
     certificate_pdf.purge if certificate_pdf.attached?
 
-    # Прикрепляем новый PDF
+    # Прикрепляем новый PDF — явно указываем сервис minio
     certificate_pdf.attach(
       io: StringIO.new(pdf_data),
       filename: "certificate-#{registry_index}.pdf",
-      content_type: 'application/pdf'
+      content_type: 'application/pdf',
+      service_name: :minio
     )
   end
 

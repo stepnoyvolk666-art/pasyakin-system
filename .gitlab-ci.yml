@@ -51,18 +51,16 @@ build:
 deploy:
   stage: deploy
   image:
-    name: alpine/helm:3.20
+    name: alpine/kubectl:1.35
     entrypoint: [""]
   before_script:
-    - apk add --no-cache curl bash kubectl
     - mkdir -p ~/.kube
     - echo "${KUBE_CONFIG}" | base64 -d > ~/.kube/config
     - chmod 600 ~/.kube/config
     - kubectl config current-context
   script:
-    - kubectl delete deployment "${HELM_RELEASE}" -n "${K8S_NAMESPACE}" --ignore-not-found=true
-    - helm upgrade "${HELM_RELEASE}" "${HELM_CHART_PATH}" --namespace "${K8S_NAMESPACE}" --create-namespace --install --set image.tag="${IMAGE_TAG}" --set image.repository="${IMAGE_FULL_PATH}" --set secrets.secretKeyBase="${SECRET_KEY_BASE}" --set secrets.railsMasterKey="${RAILS_MASTER_KEY}" --set secrets.databasePassword="${POSTGRES_PASSWORD}" --set postgresql.auth.password="${POSTGRES_PASSWORD}" --set redis.auth.password="${REDIS_PASSWORD}" --wait --timeout 5m
-    - kubectl rollout status "deployment/${HELM_RELEASE}" -n "${K8S_NAMESPACE}" --timeout=300s
+    - kubectl set image deployment/${HELM_RELEASE} ${HELM_RELEASE}=${IMAGE_FULL_PATH}:${IMAGE_TAG} -n ${K8S_NAMESPACE}
+    - kubectl rollout status deployment/${HELM_RELEASE} -n ${K8S_NAMESPACE} --timeout=300s
   dependencies:
     - build
   environment:
@@ -74,16 +72,15 @@ deploy:
 migrate:
   stage: migrate
   image:
-    name: alpine/helm:3.20
+    name: alpine/kubectl:1.35
     entrypoint: [""]
   before_script:
-    - apk add --no-cache curl bash kubectl
     - mkdir -p ~/.kube
     - echo "${KUBE_CONFIG}" | base64 -d > ~/.kube/config
     - chmod 600 ~/.kube/config
   script:
-    - kubectl create job "db-migrate-${IMAGE_TAG}" --namespace "${K8S_NAMESPACE}" --image="${IMAGE_FULL_PATH}:${IMAGE_TAG}" --dry-run=client -o yaml -- /app/bin/rails db:prepare | kubectl apply -f -
-    - kubectl wait --for=condition=complete "job/db-migrate-${IMAGE_TAG}" -n "${K8S_NAMESPACE}" --timeout=300s
+    - kubectl exec -n ${K8S_NAMESPACE} deployment/${HELM_RELEASE} -- /app/bin/rails db:prepare
+    - echo "Migration complete"
   dependencies:
     - deploy
   rules:

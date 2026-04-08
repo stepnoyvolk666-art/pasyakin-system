@@ -1,32 +1,41 @@
+{{- if .Values.migrationJob.enabled }}
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: db-migrate-job
-  namespace: pasyakin-system
+  name: db-migrate-{{ .Release.Revision }}
+  namespace: {{ .Release.Namespace }}
+  annotations:
+    "helm.sh/hook": post-install,post-upgrade
+    "helm.sh/hook-weight": "1"
+    "helm.sh/hook-delete-policy": hook-succeeded
 spec:
   template:
     spec:
       containers:
       - name: db-migrate
-        image: youdo.cr.cloud.ru/pasyakin-system:2026.04.03-22
-        command: ["/app/bin/rails", "db:migrate"]
+        image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+        imagePullPolicy: {{ .Values.image.pullPolicy }}
+        command: ["/app/bin/rails", "db:prepare"]
         env:
         - name: RAILS_ENV
           value: "production"
         - name: DATABASE_URL
           valueFrom:
             secretKeyRef:
-              name: pasyakin-system-secrets
+              name: {{ include "pasyakin-system.secretName" . }}
               key: DATABASE_URL
         - name: SECRET_KEY_BASE
           valueFrom:
             secretKeyRef:
-              name: pasyakin-system-secrets
+              name: {{ include "pasyakin-system.secretName" . }}
               key: SECRET_KEY_BASE
         - name: RAILS_MASTER_KEY
           valueFrom:
             secretKeyRef:
-              name: pasyakin-system-secrets
+              name: {{ include "pasyakin-system.secretName" . }}
               key: RAILS_MASTER_KEY
       restartPolicy: Never
+      imagePullSecrets:
+        - name: {{ .Values.imagePullSecrets }}
   backoffLimit: 3
+{{- end }}

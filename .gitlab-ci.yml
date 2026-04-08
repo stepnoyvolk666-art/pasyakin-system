@@ -1,0 +1,172 @@
+stages:
+  - build
+  - push
+  - deploy
+  - migrate
+
+variables:
+  IMAGE_REGISTRY: "youdo.cr.cloud.ru"
+  IMAGE_NAME: "pasyakin-system"
+  IMAGE_FULL_PATH: "${IMAGE_REGISTRY}/${IMAGE_NAME}"
+  K8S_NAMESPACE: "pasyakin-system"
+  HELM_RELEASE: "pasyakin-system"
+  HELM_CHART_PATH: "./helm/pasyakin-system"
+  DOCKERFILE: "Dockerfile.prod"
+
+# Генерация тега: год-месяц-день-номер_билда
+# Пример: 2026-04-08-1
+.image_tag: &image_tag |
+  export IMAGE_TAG="$(date +%Y-%m-%d)-${CI_PIPELINE_ID}"
+  echo "IMAGE_TAG=${IMAGE_TAG}" >> build.env
+  echo "Полный образ: ${IMAGE_FULL_PATH}:${IMAGE_TAG}"
+
+# ==================== BUILD ====================
+build:
+  stage: build
+  image: docker:27
+  services:
+    - docker:27-dind
+  variables:
+    DOCKER_TLS_CERTDIR: "/certs"
+    DOCKER_HOST: "tcp://docker:2376"
+  before_script:
+    - docker login -u "${REGISTRY_USERNAME}" -p "${REGISTRY_PASSWORD}" "${IMAGE_REGISTRY}"
+  script:
+    - *image_tag
+    - |
+      docker build \
+        --platform linux/amd64 \
+        --build-arg RAILS_MASTER_KEY="${RAILS_MASTER_KEY}" \
+        --build-arg SECRET_KEY_BASE="${SECRET_KEY_BASE}" \
+        -f "${DOCKERFILE}" \
+        -t "${IMAGE_FULL_PATH}:${IMAGE_TAG}" \
+        -t "${IMAGE_FULL_PATH}:latest" \
+        .
+    - docker save -o /tmp/image.tar "${IMAGE_FULL_PATH}:${IMAGE_TAG}"
+  artifacts:
+    paths:
+      - build.env
+      - /tmp/image.tar
+    expire_in: 1 hour
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      changes:
+        - "**/*"
+        - "!README.md"
+        - "!*.md"
+
+# ==================== PUSH ====================
+push:
+  stage: push
+  image: docker:27
+  services:
+    - docker:27-dind
+  variables:
+    DOCKER_TLS_CERTDIR: "/certs"
+    DOCKER_HOST: "tcp://docker:2376"
+  before_script:
+    - docker login -u "${REGISTRY_USERNAME}" -p "${REGISTRY_PASSWORD}" "${IMAGE_REGISTRY}"
+  script:
+    - source build.env
+    - docker load -i /tmp/image.tar
+    - docker push "${IMAGE_FULL_PATH}:${IMAGE_TAG}"
+    - docker push "${IMAGE_FULL_PATH}:latest"
+    - echo "✅ Образ запушен: ${IMAGE_FULL_PATH}:${IMAGE_TAG}"
+  dependencies:
+    - build
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      changes:
+        - "**/*"
+        - "!README.md"
+        - "!*.md"
+
+# ==================== DEPLOY ====================
+deploy:
+  stage: deploy
+  image:
+    name: alpine/helm:3.14
+    entrypoint: [""]
+  before_script:
+    - apk add --no-cache curl bash kubectl
+    - mkdir -p ~/.kube
+    - echo "${KUBE_CONFIG}" | base64 -d > ~/.kube/config
+    - chmod 600 ~/.kube/config
+    - kubectl config current-context
+  script:
+    - source build.env
+    - |
+      helm upgrade "${HELM_RELEASE}" "${HELM_CHART_PATH}" \
+        --namespace "${K8S_NAMESPACE}" \
+        --create-namespace \
+        --install \
+        --set image.tag="${IMAGE_TAG}" \
+        --set image.repository="${IMAGE_FULL_PATH}" \
+        --set secrets.SECRET_KEY_BASE="${SECRET_KEY_BASE}" \
+        --set secrets.RAILS_MASTER_KEY="${RAILS_MASTER_KEY}" \
+        --set secrets.DATABASE_PASSWORD="${POSTGRES_PASSWORD}" \
+        --set postgresql.auth.password="${POSTGRES_PASSWORD}" \
+        --set redis.auth.password="${REDIS_PASSWORD}" \
+        --wait \
+        --timeout 5m
+    - |
+      echo "✅ Деплой завершён"
+      echo "Образ: ${IMAGE_FULL_PATH}:${IMAGE_TAG}"
+      echo "Релиз: ${HELM_RELEASE}"
+      echo "Namespace: ${K8S_NAMESPACE}"
+    - kubectl rollout status "deployment/${HELM_RELEASE}" -n "${K8S_NAMESPACE}" --timeout=300s
+  dependencies:
+    - push
+  environment:
+    name: production
+    url: https://pasyakin-system.stepnoy-volk.ru
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      changes:
+        - "**/*"
+        - "!README.md"
+        - "!*.md"
+
+# ==================== MIGRATE ====================
+migrate:
+  stage: migrate
+  image:
+    name: alpine/helm:3.14
+    entrypoint: [""]
+  before_script:
+    - apk add --no-cache curl bash kubectl
+    - mkdir -p ~/.kube
+    - echo "${KUBE_CONFIG}" | base64 -d > ~/.kube/config
+    - chmod 600 ~/.kube/config
+  script:
+    - source build.env
+    - |
+      kubectl create job "db-migrate-${IMAGE_TAG}" \
+        --namespace "${K8S_NAMESPACE}" \
+        --image="${IMAGE_FULL_PATH}:${IMAGE_TAG}" \
+        --dry-run=client -o yaml | \
+        kubectl apply -f -
+    - |
+      kubectl patch job "db-migrate-${IMAGE_TAG}" \
+        --namespace "${K8S_NAMESPACE}" \
+        --type='json' \
+        -p='[
+          {"op": "add", "path": "/spec/template/spec/containers/0/command", "value": ["bin/rails"]},
+          {"op": "add", "path": "/spec/template/spec/containers/0/args", "value": ["db:prepare"]},
+          {"op": "add", "path": "/spec/template/spec/containers/0/env", "value": [
+            {"name": "RAILS_ENV", "value": "production"},
+            {"name": "DATABASE_URL", "value": "postgresql://pasyakin:'${POSTGRES_PASSWORD}'@postgres:5432/pasyakin_system_production"},
+            {"name": "RAILS_MASTER_KEY", "value": "'${RAILS_MASTER_KEY}'"}
+          ]}
+        ]'
+    - kubectl wait --for=condition=complete "job/db-migrate-${IMAGE_TAG}" -n "${K8S_NAMESPACE}" --timeout=300s
+    - echo "✅ Миграция БД завершена"
+  dependencies:
+    - deploy
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      changes:
+        - "**/*"
+        - "!README.md"
+        - "!*.md"
+  allow_failure: true

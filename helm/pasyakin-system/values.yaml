@@ -113,3 +113,7 @@ minio:
     requests:
       cpu: 100m
       memory: 256Mi
+
+# Migration Job - выполняется после деплоя
+migrationJob:
+  enabled: true

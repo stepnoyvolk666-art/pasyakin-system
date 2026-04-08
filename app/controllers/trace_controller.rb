@@ -15,7 +15,7 @@ class TraceController < ApplicationController
 
   # Скачивание PDF сертификата
   def download_certificate
-    @object = RegistryObject.find_by(registry_index: params[:index])
+    @object = RegistryObject.includes(:master).find_by(registry_index: params[:index])
 
     if @object && @object.approved?
       # Если сертификат уже сгенерирован и хранится в S3 — отдаём его

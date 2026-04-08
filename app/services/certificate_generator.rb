@@ -44,7 +44,7 @@ class CertificateGenerator
       info_data = {
         "Registry Number" => @object.registry_index,
         "Object" => @object.name,
-        "Master" => "#{@object.master.name}\n#{@object.master.company || ''}",
+        "Master" => @object.master ? "#{@object.master.name}\n#{@object.master.company || ''}" : "Unknown",
         "Country of Origin" => @object.origin,
         "Material" => @object.material,
         "Year" => @object.year.to_s,

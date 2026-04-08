@@ -22,10 +22,11 @@ build:
     DOCKER_TLS_CERTDIR: "/certs"
     DOCKER_HOST: "tcp://docker:2376"
   before_script:
-    - echo "${REGISTRY_PASSWORD}" | docker login -u "${REGISTRY_USERNAME}" --password-stdin "${IMAGE_REGISTRY}"
     - export IMAGE_TAG="$(date +%Y-%m-%d)-${CI_PIPELINE_ID}"
     - echo "IMAGE_TAG=${IMAGE_TAG}" > build.env
     - echo "IMAGE_FULL_PATH=${IMAGE_FULL_PATH}" >> build.env
+    - echo "Logging in to registry..."
+    - echo "${REGISTRY_PASSWORD}" | docker login -u "${REGISTRY_USERNAME}" --password-stdin "${IMAGE_REGISTRY}"
   script:
     - docker pull "${IMAGE_FULL_PATH}:latest" || true
     - docker build --platform linux/amd64 --cache-from "${IMAGE_FULL_PATH}:latest" --build-arg RAILS_MASTER_KEY="${RAILS_MASTER_KEY}" --build-arg SECRET_KEY_BASE="${SECRET_KEY_BASE}" -f "${DOCKERFILE}" -t "${IMAGE_FULL_PATH}:${IMAGE_TAG}" -t "${IMAGE_FULL_PATH}:latest" .

@@ -8,6 +8,8 @@ class CertificateGenerator
   end
 
   def generate_pdf
+    obj = @object  # Сохраняем в локальную переменную для блока Prawn
+
     Prawn::Document.new(page_size: 'A4', margin: 50, background_color: 'e8e8e8') do
       # Certificate container
       fill_color 'f5f5f3'
@@ -54,15 +56,15 @@ class CertificateGenerator
         # Info rows
         move_down 15
         info_data = [
-          ["Registry Number", @object.registry_index],
-          ["Object", @object.name],
-          ["Master", "#{@object.master&.name || 'Unknown'}\n#{@object.master&.company || ''}"],
-          ["Country of Origin", @object.origin],
-          ["Material", @object.material],
-          ["Year", @object.year.to_s],
-          ["Series", @object.series],
+          ["Registry Number", obj.registry_index],
+          ["Object", obj.name],
+          ["Master", "#{obj.master&.name || 'Unknown'}\n#{obj.master&.company || ''}"],
+          ["Country of Origin", obj.origin],
+          ["Material", obj.material],
+          ["Year", obj.year.to_s],
+          ["Series", obj.series],
           ["Registry Status", "APPROVED"],
-          ["Date of Registration", (@object.reviewed_at || @object.created_at).strftime("%d %B %Y")]
+          ["Date of Registration", (obj.reviewed_at || obj.created_at).strftime("%d %B %Y")]
         ]
 
         info_data.each do |label, value|
@@ -82,7 +84,7 @@ class CertificateGenerator
         move_down 20
         text "Online Verification", align: :center, size: 11, color: '666666'
         move_down 5
-        text "pasyakinsystem.com/trace/#{@object.registry_index}", align: :center, size: 11, color: '999999'
+        text "pasyakinsystem.com/trace/#{obj.registry_index}", align: :center, size: 11, color: '999999'
 
         # Barcode
         move_down 15

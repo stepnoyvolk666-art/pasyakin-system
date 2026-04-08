@@ -1,6 +1,6 @@
 class Masters::ObjectsController < ApplicationController
   before_action :authenticate_master!
-  before_action :set_object, only: [:edit, :update]
+  before_action :set_object, only: [:edit, :update, :delete_photo]
 
   def new
     @object = RegistryObject.new
@@ -31,6 +31,17 @@ class Masters::ObjectsController < ApplicationController
       redirect_to masters_dashboard_path, notice: 'Object updated successfully'
     else
       render :edit, status: :unprocessable_entity
+    end
+  end
+
+  def delete_photo
+    blob = ActiveStorage::Blob.find(params[:id])
+    attachment = @object.photo_files.find { |a| a.blob_id == blob.id }
+    if attachment
+      attachment.purge
+      render json: { success: true }
+    else
+      render json: { success: false, error: 'Photo not found' }, status: :not_found
     end
   end
 

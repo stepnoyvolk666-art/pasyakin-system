@@ -83,6 +83,21 @@ ActiveAdmin.register RegistryObject do
       end
     end
 
+    panel "Фотографии" do
+      if resource.photo_files.attached?
+        div do
+          resource.photo_files.each do |file|
+            div style: "display:inline-block;margin:8px;position:relative;" do
+              image_tag Rails.application.routes.url_helpers.rails_storage_proxy_url(file, only_path: true), style: "width:150px;height:100px;object-fit:cover;border-radius:6px;"
+              para link_to("🗑 Удалить", delete_photo_admin_registry_object_path(resource, blob_id: file.blob_id), method: :post, style: "color:#ef4444;font-size:12px;")
+            end
+          end
+        end
+      else
+        para "Нет фотографий"
+      end
+    end
+
     panel "QR-код для верификации" do
       para "QR-код ссылается на: https://pasyakin-system.stepnoy-volk.ru/registry/#{resource.registry_index}"
     end
@@ -132,6 +147,17 @@ ActiveAdmin.register RegistryObject do
   member_action :regenerate_certificate, method: :get do
     resource.regenerate_certificate!
     redirect_to admin_registry_object_path(resource), notice: "Сертификат перегенерирован"
+  end
+
+  member_action :delete_photo, method: :post do
+    blob = ActiveStorage::Blob.find(params[:blob_id])
+    attachment = resource.photo_files.find { |a| a.blob_id == blob.id }
+    if attachment
+      attachment.purge
+      redirect_to admin_registry_object_path(resource), notice: "Фото удалено"
+    else
+      redirect_to admin_registry_object_path(resource), alert: "Фото не найдено"
+    end
   end
 
   action_item :approve, only: :show, if: -> { resource.pending_review? } do

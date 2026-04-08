@@ -1981,24 +1981,23 @@ select.form-input {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  background: rgba(0,0,0,0.5);
+  background: rgba(0,0,0,0.6);
   color: #fff;
   border: none;
   border-radius: 50%;
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  opacity: 0;
-  transition: opacity 0.2s;
   z-index: 10;
   padding: 0;
+  transition: background 0.2s;
 }
 
-.card-carousel:hover .card-carousel-btn {
-  opacity: 1;
+.card-carousel-btn:hover {
+  background: rgba(0,0,0,0.8);
 }
 
 .card-carousel-prev { left: 8px; }
@@ -2094,5 +2093,47 @@ select.form-input {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* Photo delete button in edit form */
+.photo-item {
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.current-photo-thumb {
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-delete-btn {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 24px;
+  height: 24px;
+  background: rgba(239, 68, 68, 0.9);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s;
+  padding: 0;
+}
+
+.photo-item:hover .photo-delete-btn {
+  opacity: 1;
+}
+
+.photo-delete-btn:hover {
+  background: rgba(220, 38, 38, 1);
 }
 

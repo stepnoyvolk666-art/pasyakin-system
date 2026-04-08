@@ -60,10 +60,18 @@
 
           <% if @object.has_photos? %>
             <div class="current-photos">
-              <p class="current-photo-label">Current photos (new uploads will be added):</p>
+              <p class="current-photo-label">Current photos:</p>
               <div class="photos-grid">
-                <% @object.photo_urls.each do |url| %>
-                  <%= image_tag url, alt: @object.name, class: 'current-photo-thumb' %>
+                <% @object.photo_files.each_with_index do |file, i| %>
+                  <div class="photo-item" id="photo-item-<%= file.id %>">
+                    <%= image_tag Rails.application.routes.url_helpers.rails_storage_proxy_url(file, only_path: true), alt: @object.name, class: 'current-photo-thumb' %>
+                    <button type="button" class="photo-delete-btn" data-photo-id="<%= file.id %>" title="Delete photo">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="4" y1="4" x2="12" y2="12"/>
+                        <line x1="12" y1="4" x2="4" y2="12"/>
+                      </svg>
+                    </button>
+                  </div>
                 <% end %>
               </div>
             </div>
@@ -95,5 +103,34 @@
         }
       });
     }
+
+    // Delete photo buttons
+    document.querySelectorAll('.photo-delete-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const photoId = this.dataset.photoId;
+        if (!confirm('Delete this photo?')) return;
+
+        fetch('/masters/objects/photo/' + photoId, {
+          method: 'DELETE',
+          headers: {
+            'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').content,
+            'Content-Type': 'application/json'
+          }
+        })
+        .then(response => response.json())
+        .then(data => {
+          if (data.success) {
+            const item = document.getElementById('photo-item-' + photoId);
+            if (item) item.remove();
+            // Check if no photos left
+            const grid = document.querySelector('.photos-grid');
+            if (grid && grid.children.length === 0) {
+              document.querySelector('.current-photos').innerHTML = '<p style="color:#94a3b8;font-size:13px;">No photos</p>';
+            }
+          }
+        })
+        .catch(err => alert('Error deleting photo'));
+      });
+    });
   });
 </script>

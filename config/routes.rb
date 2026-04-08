@@ -32,6 +32,7 @@ Rails.application.routes.draw do
     get "logout", to: "sessions#destroy"
     get "dashboard", to: "dashboard#index"
     resources :objects, only: [:new, :create, :edit, :update], constraints: { id: /[A-Za-z0-9.\-_]+/ }
+    delete "objects/photo/:id", to: "objects#delete_photo", as: :delete_object_photo
   end
 
   # Admin Dashboard

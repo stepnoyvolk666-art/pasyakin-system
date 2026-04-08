@@ -1951,84 +1951,13 @@ select.form-input {
    CAROUSEL STYLES
    ======================================== */
 
-/* Detail page carousel */
-.carousel {
-  position: relative;
-  overflow: hidden;
-  border-radius: 8px;
-}
-
-.carousel-track {
-  display: flex;
-  transition: transform 0.3s ease;
-}
-
-.carousel-slide {
-  min-width: 100%;
-  display: none;
-}
-
-.carousel-slide.active {
-  display: block;
-}
-
-.carousel-btn {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  background: rgba(0,0,0,0.5);
-  color: #fff;
-  border: none;
-  border-radius: 50%;
-  width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  opacity: 0;
-  transition: opacity 0.2s;
-  z-index: 10;
-}
-
-.carousel:hover .carousel-btn {
-  opacity: 1;
-}
-
-.carousel-prev { left: 12px; }
-.carousel-next { right: 12px; }
-
-.carousel-dots {
-  position: absolute;
-  bottom: 12px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 8px;
-  z-index: 10;
-}
-
-.carousel-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  border: 2px solid #fff;
-  background: rgba(255,255,255,0.4);
-  cursor: pointer;
-  padding: 0;
-  transition: background 0.2s;
-}
-
-.carousel-dot.active {
-  background: #fff;
-}
-
 /* Card carousel (registry grid) */
 .card-carousel {
   position: relative;
   width: 100%;
   height: 100%;
   overflow: hidden;
+  border-radius: 4px;
 }
 
 .card-carousel-track {
@@ -2048,9 +1977,36 @@ select.form-input {
   object-fit: cover;
 }
 
+.card-carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.5);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s;
+  z-index: 10;
+  padding: 0;
+}
+
+.card-carousel:hover .card-carousel-btn {
+  opacity: 1;
+}
+
+.card-carousel-prev { left: 8px; }
+.card-carousel-next { right: 8px; }
+
 .card-carousel-dots {
   position: absolute;
-  bottom: 10px;
+  bottom: 8px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
@@ -2073,31 +2029,70 @@ select.form-input {
   background: #fff;
 }
 
-/* Current photos grid in edit form */
-.current-photos {
-  margin-top: 16px;
+/* Photo Gallery (object detail page) */
+.photo-gallery {
+  width: 100%;
 }
 
-.current-photo-label {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: #666;
+.photo-gallery-main {
   margin-bottom: 12px;
 }
 
-.photos-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-  gap: 12px;
+.main-photo {
+  width: 100%;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #e8e8e8;
 }
 
-.current-photo-thumb {
+.main-photo img {
   width: 100%;
-  height: 100px;
+  height: 100%;
   object-fit: cover;
+  transition: opacity 0.2s;
+}
+
+.photo-gallery-thumbs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.photo-gallery-thumbs::-webkit-scrollbar {
+  height: 4px;
+}
+
+.photo-gallery-thumbs::-webkit-scrollbar-thumb {
+  background: #d0d0d0;
+  border-radius: 2px;
+}
+
+.photo-thumb {
+  flex-shrink: 0;
+  width: 80px;
+  height: 60px;
   border-radius: 6px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border-color 0.2s;
+  opacity: 0.7;
+}
+
+.photo-thumb:hover {
+  opacity: 1;
+}
+
+.photo-thumb.active {
+  border-color: #000;
+  opacity: 1;
+}
+
+.photo-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 

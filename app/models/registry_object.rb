@@ -53,11 +53,35 @@ class RegistryObject < ApplicationRecord
     end
   end
 
-  # Все URL фото
-  def photo_urls
+  # URL фото с ресайзом
+  def photo_url_variant(variant = :thumb)
+    return nil unless photo_files.attached?
+    file = photo_files.first
+    case variant
+    when :thumb
+      Rails.application.routes.url_helpers.rails_storage_proxy_url(file, only_path: true, variant: { resize_to_fill: [400, 300] })
+    when :medium
+      Rails.application.routes.url_helpers.rails_storage_proxy_url(file, only_path: true, variant: { resize_to_limit: [800, 600] })
+    when :large
+      Rails.application.routes.url_helpers.rails_storage_proxy_url(file, only_path: true, variant: { resize_to_limit: [1200, 900] })
+    else
+      Rails.application.routes.url_helpers.rails_storage_proxy_url(file, only_path: true)
+    end
+  end
+
+  # Все URL фото с ресайзом
+  def photo_urls(variant = :thumb)
     urls = []
-    if photo_files.attached?
-      photo_files.each do |file|
+    return urls unless photo_files.attached?
+    photo_files.each do |file|
+      case variant
+      when :thumb
+        urls << Rails.application.routes.url_helpers.rails_storage_proxy_url(file, only_path: true, variant: { resize_to_fill: [400, 300] })
+      when :medium
+        urls << Rails.application.routes.url_helpers.rails_storage_proxy_url(file, only_path: true, variant: { resize_to_limit: [800, 600] })
+      when :large
+        urls << Rails.application.routes.url_helpers.rails_storage_proxy_url(file, only_path: true, variant: { resize_to_limit: [1200, 900] })
+      else
         urls << Rails.application.routes.url_helpers.rails_storage_proxy_url(file, only_path: true)
       end
     end

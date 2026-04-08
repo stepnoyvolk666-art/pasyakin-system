@@ -38,15 +38,21 @@
             <% if object.has_photos? %>
               <div class="card-carousel" id="card-carousel-<%= object.id %>">
                 <div class="card-carousel-track">
-                  <% object.photo_urls.each do |url| %>
+                  <% object.photo_urls(:thumb).each do |url| %>
                     <div class="card-carousel-slide">
                       <%= image_tag url, alt: object.name, class: 'object-image' %>
                     </div>
                   <% end %>
                 </div>
-                <% if object.photo_urls.length > 1 %>
+                <% if object.photo_files.count > 1 %>
+                  <button class="card-carousel-btn card-carousel-prev" data-carousel="<%= object.id %>" aria-label="Previous">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 12L6 8l4-4"/></svg>
+                  </button>
+                  <button class="card-carousel-btn card-carousel-next" data-carousel="<%= object.id %>" aria-label="Next">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 4l4 4-4 4"/></svg>
+                  </button>
                   <div class="card-carousel-dots">
-                    <% object.photo_urls.each_with_index do |_, i| %>
+                    <% object.photo_files.each_with_index do |_, i| %>
                       <button class="card-dot <%= 'active' if i == 0 %>" data-carousel="<%= object.id %>" data-index="<%= i %>"></button>
                     <% end %>
                   </div>
@@ -118,6 +124,27 @@
             d.classList.toggle('active', i === index);
           });
         }
+      });
+    });
+
+    // Carousel prev/next buttons
+    document.querySelectorAll('.card-carousel-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const carouselId = this.dataset.carousel;
+        const isPrev = this.classList.contains('card-carousel-prev');
+        const track = document.querySelector(`#card-carousel-${carouselId} .card-carousel-track`);
+        const dots = document.querySelectorAll(`#card-carousel-${carouselId} .card-dot`);
+        if (!track || dots.length === 0) return;
+
+        let currentIndex = 0;
+        dots.forEach((d, i) => { if (d.classList.contains('active')) currentIndex = i; });
+
+        let newIndex = isPrev ? currentIndex - 1 : currentIndex + 1;
+        if (newIndex < 0) newIndex = dots.length - 1;
+        if (newIndex >= dots.length) newIndex = 0;
+
+        track.style.transform = `translateX(-${newIndex * 100}%)`;
+        dots.forEach((d, i) => d.classList.toggle('active', i === newIndex));
       });
     });
 

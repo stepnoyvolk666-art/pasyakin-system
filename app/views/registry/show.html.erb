@@ -2,9 +2,35 @@
 <section class="object-detail-header fade-in">
   <div class="object-detail-content">
     <div class="object-detail-left">
+      <!-- Photo Carousel -->
       <div class="object-detail-photo">
-        <% if @object.photo_url.present? %>
-          <%= image_tag @object.photo_url, alt: @object.name, class: 'object-detail-image' %>
+        <% if @object.has_photos? %>
+          <div class="carousel" id="object-carousel">
+            <div class="carousel-track" id="carousel-track">
+              <% @object.photo_urls.each_with_index do |url, i| %>
+                <div class="carousel-slide <%= 'active' if i == 0 %>">
+                  <%= image_tag url, alt: @object.name, class: 'object-detail-image' %>
+                </div>
+              <% end %>
+            </div>
+            <% if @object.photo_urls.length > 1 %>
+              <button class="carousel-btn carousel-prev" id="carousel-prev" aria-label="Previous">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M15 18l-6-6 6-6"/>
+                </svg>
+              </button>
+              <button class="carousel-btn carousel-next" id="carousel-next" aria-label="Next">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 18l6-6-6-6"/>
+                </svg>
+              </button>
+              <div class="carousel-dots" id="carousel-dots">
+                <% @object.photo_urls.each_with_index do |_, i| %>
+                  <button class="carousel-dot <%= 'active' if i == 0 %>" data-index="<%= i %>" aria-label="Go to slide <%= i + 1 %>"></button>
+                <% end %>
+              </div>
+            <% end %>
+          </div>
         <% else %>
           <div class="photo-large-placeholder">
             <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
@@ -108,3 +134,42 @@
     </a>
   </div>
 </section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const track = document.getElementById('carousel-track');
+    const prevBtn = document.getElementById('carousel-prev');
+    const nextBtn = document.getElementById('carousel-next');
+    const dots = document.querySelectorAll('.carousel-dot');
+    if (!track || !prevBtn || !nextBtn) return;
+
+    let currentIndex = 0;
+    const slides = track.querySelectorAll('.carousel-slide');
+    const totalSlides = slides.length;
+
+    function goToSlide(index) {
+      if (index < 0) index = totalSlides - 1;
+      if (index >= totalSlides) index = 0;
+      currentIndex = index;
+      track.style.transform = `translateX(-${currentIndex * 100}%)`;
+      slides.forEach((s, i) => s.classList.toggle('active', i === currentIndex));
+      dots.forEach((d, i) => d.classList.toggle('active', i === currentIndex));
+    }
+
+    prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
+    nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => goToSlide(parseInt(dot.dataset.index)));
+    });
+
+    // Touch/swipe support
+    let startX = 0;
+    track.addEventListener('touchstart', e => { startX = e.touches[0].clientX; });
+    track.addEventListener('touchend', e => {
+      const diff = startX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 50) {
+        diff > 0 ? goToSlide(currentIndex + 1) : goToSlide(currentIndex - 1);
+      }
+    });
+  });
+</script>

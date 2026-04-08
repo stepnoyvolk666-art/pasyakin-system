@@ -44,23 +44,28 @@
         </div>
 
         <div class="form-group">
-          <%= f.label :photo_file, 'Photo', class: 'form-label' %>
+          <%= f.label :photo_files, 'Photos', class: 'form-label' %>
           <div class="file-upload-wrapper">
-            <%= f.file_field :photo_file, class: 'file-input', accept: 'image/*', id: 'photo_file_input_edit' %>
-            <label class="file-upload-label" for="photo_file_input_edit">
+            <%= f.file_field :photo_files, class: 'file-input', accept: 'image/*', id: 'photo_files_input_edit', multiple: true %>
+            <label class="file-upload-label" for="photo_files_input_edit">
               <svg class="file-upload-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                 <polyline points="17 8 12 3 7 8"/>
                 <line x1="12" y1="3" x2="12" y2="15"/>
               </svg>
-              <span class="file-upload-text">Choose file or drag here</span>
-              <span class="file-upload-hint">PNG, JPG up to 10MB</span>
+              <span class="file-upload-text">Choose files or drag here</span>
+              <span class="file-upload-hint">Multiple PNG, JPG up to 10MB each</span>
             </label>
           </div>
-          <% if @object.photo_url.present? %>
-            <div class="current-photo">
-              <p class="current-photo-label">Current photo:</p>
-              <%= image_tag @object.photo_url, alt: @object.name, class: 'current-photo-image' %>
+
+          <% if @object.has_photos? %>
+            <div class="current-photos">
+              <p class="current-photo-label">Current photos (new uploads will be added):</p>
+              <div class="photos-grid">
+                <% @object.photo_urls.each do |url| %>
+                  <%= image_tag url, alt: @object.name, class: 'current-photo-thumb' %>
+                <% end %>
+              </div>
             </div>
           <% end %>
           <p class="file-name-display" id="file_name_display_edit"></p>
@@ -77,13 +82,14 @@
 
 <script>
   document.addEventListener('DOMContentLoaded', function() {
-    const fileInput = document.getElementById('photo_file_input_edit');
+    const fileInput = document.getElementById('photo_files_input_edit');
     const fileNameDisplay = document.getElementById('file_name_display_edit');
-    
+
     if (fileInput) {
       fileInput.addEventListener('change', function() {
         if (this.files && this.files.length > 0) {
-          fileNameDisplay.textContent = 'Selected: ' + this.files[0].name;
+          const names = Array.from(this.files).map(f => f.name);
+          fileNameDisplay.textContent = 'Selected: ' + names.join(', ');
         } else {
           fileNameDisplay.textContent = '';
         }

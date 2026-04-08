@@ -3,7 +3,7 @@ class RegistryObject < ApplicationRecord
   has_one :trace, dependent: :destroy
 
   # Active Storage для загрузки фото в MinIO
-  has_one_attached :photo_file
+  has_many_attached :photo_files
   has_one_attached :certificate_pdf
 
   validates :name, presence: true
@@ -34,7 +34,7 @@ class RegistryObject < ApplicationRecord
   end
 
   def self.ransackable_associations(auth_object = nil)
-    ["master", "trace", "reviewed_by_master"]
+    ["master", "trace", "reviewed_by_master", "photo_files_attachments"]
   end
 
   # Форматированный уникальный код с префиксом
@@ -42,15 +42,30 @@ class RegistryObject < ApplicationRecord
     unique_code ? "PSY-#{unique_code}" : nil
   end
 
-  # URL фото (либо из photo_file, либо из photo URL)
+  # URL первого фото (для обратной совместимости)
   def photo_url
-    if photo_file.attached?
-      Rails.application.routes.url_helpers.rails_blob_url(photo_file, only_path: true)
+    if photo_files.attached?
+      Rails.application.routes.url_helpers.rails_blob_url(photo_files.first, only_path: true)
     elsif photo.present?
       photo
     else
       nil
     end
+  end
+
+  # Все URL фото
+  def photo_urls
+    urls = []
+    if photo_files.attached?
+      photo_files.each do |file|
+        urls << Rails.application.routes.url_helpers.rails_blob_url(file, only_path: true)
+      end
+    end
+    urls
+  end
+
+  def has_photos?
+    photo_files.attached? || photo.present?
   end
 
   # Методы для модерации

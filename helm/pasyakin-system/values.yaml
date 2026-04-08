@@ -104,7 +104,7 @@ minio:
     existingSecret: ""
   defaultBuckets: "pasyakin-system"
   persistence:
-    enabled: false  # Для preview, для production включить
+    enabled: true  # Persistent storage — фото не теряются
     size: 10Gi
   resources:
     limits:

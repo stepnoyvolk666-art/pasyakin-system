@@ -35,8 +35,23 @@
       <% @objects.each do |object| %>
         <div class="registry-object-card" data-series="<%= object.series %>">
           <div class="object-photo">
-            <% if object.photo_url.present? %>
-              <%= image_tag object.photo_url, alt: object.name, class: 'object-image' %>
+            <% if object.has_photos? %>
+              <div class="card-carousel" id="card-carousel-<%= object.id %>">
+                <div class="card-carousel-track">
+                  <% object.photo_urls.each do |url| %>
+                    <div class="card-carousel-slide">
+                      <%= image_tag url, alt: object.name, class: 'object-image' %>
+                    </div>
+                  <% end %>
+                </div>
+                <% if object.photo_urls.length > 1 %>
+                  <div class="card-carousel-dots">
+                    <% object.photo_urls.each_with_index do |_, i| %>
+                      <button class="card-dot <%= 'active' if i == 0 %>" data-carousel="<%= object.id %>" data-index="<%= i %>"></button>
+                    <% end %>
+                  </div>
+                <% end %>
+              </div>
             <% else %>
               <div class="photo-placeholder">
                 <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
@@ -88,3 +103,49 @@
     </div>
   <% end %>
 </section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Card carousels
+    document.querySelectorAll('.card-dot').forEach(dot => {
+      dot.addEventListener('click', function() {
+        const carouselId = this.dataset.carousel;
+        const index = parseInt(this.dataset.index);
+        const track = document.querySelector(`#card-carousel-${carouselId} .card-carousel-track`);
+        if (track) {
+          track.style.transform = `translateX(-${index * 100}%)`;
+          document.querySelectorAll(`#card-carousel-${carouselId} .card-dot`).forEach((d, i) => {
+            d.classList.toggle('active', i === index);
+          });
+        }
+      });
+    });
+
+    // Search and filter
+    const searchInput = document.querySelector('.search-input');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.registry-object-card');
+
+    function filterCards() {
+      const searchTerm = searchInput ? searchInput.value.toLowerCase() : '';
+      const activeFilter = document.querySelector('.filter-btn.active')?.dataset.filter || 'all';
+
+      cards.forEach(card => {
+        const series = card.dataset.series;
+        const text = card.textContent.toLowerCase();
+        const matchesSearch = !searchTerm || text.includes(searchTerm);
+        const matchesFilter = activeFilter === 'all' || series === activeFilter;
+        card.style.display = matchesSearch && matchesFilter ? '' : 'none';
+      });
+    }
+
+    if (searchInput) searchInput.addEventListener('input', filterCards);
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', function() {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        filterCards();
+      });
+    });
+  });
+</script>

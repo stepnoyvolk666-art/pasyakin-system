@@ -21,6 +21,18 @@ build:
     DOCKER_TLS_CERTDIR: "/certs"
     DOCKER_HOST: "tcp://docker:2376"
   before_script:
+    - echo "=== Checking CI/CD Variables ==="
+    - |
+      MISSING=""
+      if [ -z "$REGISTRY_USERNAME" ]; then echo "MISSING: REGISTRY_USERNAME"; MISSING="$MISSING REGISTRY_USERNAME"; fi
+      if [ -z "$REGISTRY_PASSWORD" ]; then echo "MISSING: REGISTRY_PASSWORD"; MISSING="$MISSING REGISTRY_PASSWORD"; fi
+      if [ -z "$RAILS_MASTER_KEY" ]; then echo "MISSING: RAILS_MASTER_KEY"; MISSING="$MISSING RAILS_MASTER_KEY"; fi
+      if [ -z "$SECRET_KEY_BASE" ]; then echo "MISSING: SECRET_KEY_BASE"; MISSING="$MISSING SECRET_KEY_BASE"; fi
+      if [ -z "$KUBE_CONFIG" ]; then echo "MISSING: KUBE_CONFIG"; MISSING="$MISSING KUBE_CONFIG"; fi
+      if [ -z "$POSTGRES_PASSWORD" ]; then echo "MISSING: POSTGRES_PASSWORD"; MISSING="$MISSING POSTGRES_PASSWORD"; fi
+      if [ -z "$REDIS_PASSWORD" ]; then echo "MISSING: REDIS_PASSWORD"; MISSING="$MISSING REDIS_PASSWORD"; fi
+      if [ -n "$MISSING" ]; then echo "ERROR: Missing variables:$MISSING"; exit 1; fi
+      echo "All variables present!"
     - export IMAGE_TAG="$(date +%Y-%m-%d)-${CI_PIPELINE_ID}"
     - echo "IMAGE_TAG=${IMAGE_TAG}" > build.env
     - echo "IMAGE_FULL_PATH=${IMAGE_FULL_PATH}" >> build.env

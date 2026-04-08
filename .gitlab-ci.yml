@@ -22,10 +22,10 @@ build:
     DOCKER_TLS_CERTDIR: "/certs"
     DOCKER_HOST: "tcp://docker:2376"
   before_script:
-    - docker login -u "${REGISTRY_USERNAME}" -p "${REGISTRY_PASSWORD}" "${IMAGE_REGISTRY}"
+    - echo "${REGISTRY_PASSWORD}" | docker login -u "${REGISTRY_USERNAME}" --password-stdin "${IMAGE_REGISTRY}"
   script:
     - export IMAGE_TAG="$(date +%Y-%m-%d)-${CI_PIPELINE_ID}"
-    - echo "IMAGE_TAG=${IMAGE_TAG}" >> build.env
+    - echo "IMAGE_TAG=${IMAGE_TAG}" > build.env
     - echo "IMAGE_FULL_PATH=${IMAGE_FULL_PATH}" >> build.env
     - docker build --platform linux/amd64 --build-arg RAILS_MASTER_KEY="${RAILS_MASTER_KEY}" --build-arg SECRET_KEY_BASE="${SECRET_KEY_BASE}" -f "${DOCKERFILE}" -t "${IMAGE_FULL_PATH}:${IMAGE_TAG}" -t "${IMAGE_FULL_PATH}:latest" .
     - docker save -o /tmp/image.tar "${IMAGE_FULL_PATH}:${IMAGE_TAG}"
@@ -47,7 +47,7 @@ push:
     DOCKER_TLS_CERTDIR: "/certs"
     DOCKER_HOST: "tcp://docker:2376"
   before_script:
-    - docker login -u "${REGISTRY_USERNAME}" -p "${REGISTRY_PASSWORD}" "${IMAGE_REGISTRY}"
+    - echo "${REGISTRY_PASSWORD}" | docker login -u "${REGISTRY_USERNAME}" --password-stdin "${IMAGE_REGISTRY}"
   script:
     - docker load -i /tmp/image.tar
     - docker push "${IMAGE_FULL_PATH}:${IMAGE_TAG}"

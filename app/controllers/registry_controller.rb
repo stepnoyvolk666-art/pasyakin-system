@@ -1,6 +1,6 @@
 class RegistryController < ApplicationController
   def index
-    @objects = RegistryObject.includes(:master).approved.order(created_at: :desc)
+    @objects = RegistryObject.includes(:master).approved.order(created_at: :desc).page(params[:page]).per(12)
   end
 
   def show

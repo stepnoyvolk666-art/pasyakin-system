@@ -67,11 +67,24 @@
   <% end %>
   
   <!-- Pagination -->
-  <div class="registry-pagination">
-    <button class="page-btn active">1</button>
-    <button class="page-btn">2</button>
-    <button class="page-btn">3</button>
-    <span class="page-dots">...</span>
-    <button class="page-btn">12</button>
-  </div>
+  <% if @objects.total_pages > 1 %>
+    <div class="registry-pagination">
+      <% if @objects.current_page > 1 %>
+        <%= link_to '← Prev', registry_path(page: @objects.current_page - 1), class: 'page-btn' %>
+      <% end %>
+
+      <% @objects.total_pages.times do |i| %>
+        <% page_num = i + 1 %>
+        <% if page_num == 1 || page_num == @objects.total_pages || (page_num - @objects.current_page).abs <= 2 %>
+          <%= link_to page_num.to_s, registry_path(page: page_num), class: "page-btn #{'active' if page_num == @objects.current_page}" %>
+        <% elsif (page_num - @objects.current_page).abs == 3 %>
+          <span class="page-dots">...</span>
+        <% end %>
+      <% end %>
+
+      <% if @objects.current_page < @objects.total_pages %>
+        <%= link_to 'Next →', registry_path(page: @objects.current_page + 1), class: 'page-btn' %>
+      <% end %>
+    </div>
+  <% end %>
 </section>

@@ -72,21 +72,21 @@ Environment variables helper
   value: {{ $value | quote }}
 {{- end }}
 {{- end }}
-{{- if .Values.secrets.minioAccessKeyId }}
+{{- if or .Values.secrets.minioAccessKeyId .Values.minio.enabled }}
 - name: MINIO_ACCESS_KEY_ID
   valueFrom:
     secretKeyRef:
       name: {{ include "pasyakin-system.fullname" . }}-secrets
       key: MINIO_ACCESS_KEY_ID
 {{- end }}
-{{- if .Values.secrets.minioSecretAccessKey }}
+{{- if or .Values.secrets.minioSecretAccessKey .Values.minio.enabled }}
 - name: MINIO_SECRET_ACCESS_KEY
   valueFrom:
     secretKeyRef:
       name: {{ include "pasyakin-system.fullname" . }}-secrets
       key: MINIO_SECRET_ACCESS_KEY
 {{- end }}
-{{- if .Values.secrets.minioEndpoint }}
+{{- if or .Values.secrets.minioEndpoint .Values.minio.enabled }}
 - name: MINIO_ENDPOINT
   valueFrom:
     secretKeyRef:

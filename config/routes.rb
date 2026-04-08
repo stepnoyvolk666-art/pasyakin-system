@@ -27,11 +27,6 @@ Rails.application.routes.draw do
 
   # Masters
   namespace :masters do
-    get "objects/new"
-    get "objects/create"
-    get "objects/edit"
-    get "objects/update"
-    get "dashboard/index"
     get "login", to: "sessions#new"
     post "login", to: "sessions#create"
     get "logout", to: "sessions#destroy"
@@ -56,4 +51,7 @@ Rails.application.routes.draw do
 
   # Health check
   get "up" => "rails/health#show", as: :rails_health_check
+
+  # Active Storage routes (for direct uploads)
+  mount ActiveStorage::Engine => "/rails/active_storage"
 end

@@ -64,8 +64,8 @@ ActiveAdmin.register RegistryObject do
       if resource.pending_review?
         div do
           para "Объект ожидает модерации"
-          para link_to("✅ Одобрить и разместить в реестре", approve_admin_registry_object_path(resource), method: :post, class: "button")
-          para link_to("❌ Отклонить с комментарием", reject_admin_registry_object_path(resource), method: :post, class: "button")
+          para link_to("✅ Одобрить и разместить в реестре", approve_admin_registry_object_path(resource), class: "button")
+          para link_to("❌ Отклонить", reject_admin_registry_object_path(resource), class: "button")
         end
       elsif resource.approved?
         para "✅ Объект размещен в реестре"
@@ -75,12 +75,11 @@ ActiveAdmin.register RegistryObject do
         else
           para link_to("📄 Скачать сертификат", download_certificate_trace_path(resource.registry_index), class: "button")
         end
-        # Кнопка перегенерации
-        para link_to("🔄 Перегенерировать сертификат", regenerate_certificate_admin_registry_object_path(resource), method: :post, class: "button")
+        para link_to("🔄 Перегенерировать сертификат", regenerate_certificate_admin_registry_object_path(resource), class: "button")
       elsif resource.rejected?
         para "❌ Объект отклонен"
         para "Комментарий администратора: #{resource.admin_comment}" if resource.admin_comment.present?
-        para link_to("Вернуть на модерацию", reset_moderation_admin_registry_object_path(resource), method: :post, class: "button")
+        para link_to("Вернуть на модерацию", reset_moderation_admin_registry_object_path(resource), class: "button")
       end
     end
 
@@ -113,44 +112,42 @@ ActiveAdmin.register RegistryObject do
   end
 
   # Действия модерации
-  member_action :approve, method: :post do
-    # Находим admin master или используем первого админа
+  member_action :approve, method: :get do
     admin_user = Master.admin.first || Master.first
     resource.approve!(admin_user)
     redirect_to admin_registry_object_path(resource), notice: "Объект одобрен и размещен в реестре"
   end
 
-  member_action :reject, method: :post do
-    comment = params[:admin_comment] || "Объект отклонен администратором"
+  member_action :reject, method: :get do
     admin_user = Master.admin.first || Master.first
-    resource.reject!(admin_user, comment)
+    resource.reject!(admin_user, "Отклонено администратором")
     redirect_to admin_registry_object_path(resource), notice: "Объект отклонен"
   end
 
-  member_action :reset_moderation, method: :post do
+  member_action :reset_moderation, method: :get do
     resource.pending_review!
     redirect_to admin_registry_object_path(resource), notice: "Модерация сброшена"
   end
 
-  member_action :regenerate_certificate, method: :post do
+  member_action :regenerate_certificate, method: :get do
     resource.generate_and_store_certificate
     redirect_to admin_registry_object_path(resource), notice: "Сертификат перегенерирован"
   end
 
   action_item :approve, only: :show, if: -> { resource.pending_review? } do
-    link_to "✅ Одобрить", approve_admin_registry_object_path(resource), method: :post
+    link_to "✅ Одобрить", approve_admin_registry_object_path(resource)
   end
 
   action_item :reject, only: :show, if: -> { resource.pending_review? } do
-    link_to "❌ Отклонить", reject_admin_registry_object_path(resource), method: :post
+    link_to "❌ Отклонить", reject_admin_registry_object_path(resource)
   end
 
   action_item :reset, only: :show, if: -> { resource.rejected? } do
-    link_to "🔄 Сбросить модерацию", reset_moderation_admin_registry_object_path(resource), method: :post
+    link_to "🔄 Сбросить модерацию", reset_moderation_admin_registry_object_path(resource)
   end
 
   action_item :regenerate_cert, only: :show, if: -> { resource.approved? } do
-    link_to "🔄 Перегенерировать сертификат", regenerate_certificate_admin_registry_object_path(resource), method: :post
+    link_to "🔄 Перегенерировать сертификат", regenerate_certificate_admin_registry_object_path(resource)
   end
 
   # Кнопка действия "Скачать сертификат"

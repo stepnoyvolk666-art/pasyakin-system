@@ -16,7 +16,7 @@
       <% end %>
 
       <form class="login-form" action="<%= masters_login_path %>" method="POST">
-        <%= csrf_meta_tags %>
+        <input type="hidden" name="authenticity_token" value="<%= form_authenticity_token %>">
 
         <div class="form-group">
           <label for="master_email" class="form-label">Email</label>

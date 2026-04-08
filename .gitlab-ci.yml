@@ -59,8 +59,9 @@ push:
 
 deploy:
   stage: deploy
-  image: alpine/helm:3.14
-  entrypoint: [""]
+  image:
+    name: alpine/helm:3.14
+    entrypoint: [""]
   before_script:
     - apk add --no-cache curl bash kubectl
     - mkdir -p ~/.kube
@@ -80,8 +81,9 @@ deploy:
 
 migrate:
   stage: migrate
-  image: alpine/helm:3.14
-  entrypoint: [""]
+  image:
+    name: alpine/helm:3.14
+    entrypoint: [""]
   before_script:
     - apk add --no-cache curl bash kubectl
     - mkdir -p ~/.kube

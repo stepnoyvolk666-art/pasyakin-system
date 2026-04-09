@@ -1,4 +1,13 @@
 Rails.application.routes.draw do
+  # Admin Dashboard — BEFORE ActiveAdmin to avoid route conflicts
+  get "admin/dashboard", to: "admin_panel#index"
+  post "admin/masters/create", to: "admin_panel#create_master"
+  post "admin/masters/:id/delete", to: "admin_panel#delete_master"
+  post "admin/objects/:id/approve", to: "admin_panel#approve_object"
+  post "admin/objects/:id/reject", to: "admin_panel#reject_object"
+  post "admin/objects/:id/reset", to: "admin_panel#reset_object"
+  post "admin/objects/:id/delete", to: "admin_panel#delete_object"
+
   devise_for :admin_users, ActiveAdmin::Devise.config
   ActiveAdmin.routes(self)
   
@@ -34,15 +43,6 @@ Rails.application.routes.draw do
     resources :objects, only: [:new, :create, :edit, :update], constraints: { id: /[A-Za-z0-9.\-_]+/ }
     delete "objects/photo/:id", to: "objects#delete_photo", as: :delete_object_photo
   end
-
-  # Admin Dashboard
-  get "admin/dashboard", to: "admin_panel#index"
-  post "admin/masters/create", to: "admin_panel#create_master"
-  post "admin/masters/:id/delete", to: "admin_panel#delete_master"
-  post "admin/objects/:id/approve", to: "admin_panel#approve_object"
-  post "admin/objects/:id/reject", to: "admin_panel#reject_object"
-  post "admin/objects/:id/reset", to: "admin_panel#reset_object"
-  post "admin/objects/:id/delete", to: "admin_panel#delete_object"
 
   # API for trace verification
   namespace :api do

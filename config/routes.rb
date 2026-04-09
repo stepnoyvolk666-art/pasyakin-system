@@ -1,5 +1,6 @@
 Rails.application.routes.draw do
   # Admin Dashboard — BEFORE ActiveAdmin to avoid route conflicts
+  get "admin", to: redirect("/admin/dashboard")
   get "admin/dashboard", to: "admin_panel#index", as: :admin_dashboard
   post "admin/masters/create", to: "admin_panel#create_master", as: :admin_masters_create
   post "admin/masters/:id/delete", to: "admin_panel#delete_master", as: :admin_masters_delete

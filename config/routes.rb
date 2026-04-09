@@ -1,12 +1,12 @@
 Rails.application.routes.draw do
   # Admin Dashboard — BEFORE ActiveAdmin to avoid route conflicts
-  get "admin/dashboard", to: "admin_panel#index"
-  post "admin/masters/create", to: "admin_panel#create_master"
-  post "admin/masters/:id/delete", to: "admin_panel#delete_master"
-  post "admin/objects/:id/approve", to: "admin_panel#approve_object"
-  post "admin/objects/:id/reject", to: "admin_panel#reject_object"
-  post "admin/objects/:id/reset", to: "admin_panel#reset_object"
-  post "admin/objects/:id/delete", to: "admin_panel#delete_object"
+  get "admin/dashboard", to: "admin_panel#index", as: :admin_dashboard
+  post "admin/masters/create", to: "admin_panel#create_master", as: :admin_masters_create
+  post "admin/masters/:id/delete", to: "admin_panel#delete_master", as: :admin_masters_delete
+  post "admin/objects/:id/approve", to: "admin_panel#approve_object", as: :approve_admin_object
+  post "admin/objects/:id/reject", to: "admin_panel#reject_object", as: :reject_admin_object
+  post "admin/objects/:id/reset", to: "admin_panel#reset_object", as: :reset_admin_object
+  post "admin/objects/:id/delete", to: "admin_panel#delete_object", as: :delete_admin_object
 
   devise_for :admin_users, ActiveAdmin::Devise.config
   ActiveAdmin.routes(self)

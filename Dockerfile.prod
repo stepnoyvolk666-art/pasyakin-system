@@ -37,7 +37,7 @@ ARG RAILS_MASTER_KEY
 ARG SECRET_KEY_BASE
 
 # Install additional build dependencies
-RUN apk add --no-cache postgresql-client
+RUN apk add --no-cache postgresql-client npm
 
 # Copy application code
 COPY . .

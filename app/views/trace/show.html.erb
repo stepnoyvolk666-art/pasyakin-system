@@ -90,14 +90,16 @@
 </section>
 
 <script>
-  document.addEventListener('DOMContentLoaded', function() {
+  function initTracePage() {
     const traceInput = document.getElementById('trace-index');
     const traceSubmit = document.getElementById('trace-submit');
     const traceResult = document.getElementById('trace-result');
     const traceFound = document.getElementById('trace-found');
     const traceNotFound = document.getElementById('trace-not-found');
     const traceError = document.getElementById('trace-error');
-    
+
+    if (!traceInput || !traceSubmit) return;
+
     // Get index from URL if present
     const urlParams = new URLSearchParams(window.location.search);
     const indexFromUrl = urlParams.get('index');
@@ -105,19 +107,19 @@
       traceInput.value = indexFromUrl;
       verifyTrace(indexFromUrl);
     }
-    
+
     traceSubmit.addEventListener('click', function() {
       const index = traceInput.value.trim();
       verifyTrace(index);
     });
-    
+
     traceInput.addEventListener('keypress', function(e) {
       if (e.key === 'Enter') {
         const index = traceInput.value.trim();
         verifyTrace(index);
       }
     });
-    
+
     function verifyTrace(index) {
       if (index.length < 6) {
         alert('Index must be at least 6 characters');
@@ -143,12 +145,19 @@
           if (data.status === 'APPROVED') {
             traceFound.style.display = 'block';
             // Update result fields
-            document.getElementById('result-object').textContent = data.object;
-            document.getElementById('result-master').textContent = data.master;
-            document.getElementById('result-registry').textContent = data.registry;
-            document.getElementById('result-date').textContent = data.date;
-            document.getElementById('result-view-link').href = '/registry/' + index;
-            document.getElementById('result-cert-link').href = '/trace/' + index + '/certificate';
+            const objEl = document.getElementById('result-object');
+            const masterEl = document.getElementById('result-master');
+            const registryEl = document.getElementById('result-registry');
+            const dateEl = document.getElementById('result-date');
+            const viewLink = document.getElementById('result-view-link');
+            const certLink = document.getElementById('result-cert-link');
+
+            if (objEl) objEl.textContent = data.object || '—';
+            if (masterEl) masterEl.textContent = data.master || '—';
+            if (registryEl) registryEl.textContent = data.registry || '—';
+            if (dateEl) dateEl.textContent = data.date || '—';
+            if (viewLink) viewLink.href = '/registry/' + index;
+            if (certLink) certLink.href = '/trace/' + index + '/certificate';
           } else {
             traceNotFound.style.display = 'block';
           }
@@ -164,5 +173,9 @@
           traceSubmit.innerHTML = 'VERIFY <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10 L16 10 M16 10 L13 7 M16 10 L13 13" stroke="#FFF" stroke-width="1.5"/></svg>';
         });
     }
-  });
+  }
+
+  // Turbo + fallback
+  document.addEventListener('turbo:load', initTracePage);
+  document.addEventListener('DOMContentLoaded', initTracePage);
 </script>

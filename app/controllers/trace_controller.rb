@@ -19,23 +19,14 @@ class TraceController < ApplicationController
     @object = RegistryObject.includes(:master).find_by(registry_index: params[:index])
 
     if @object && @object.approved?
-      # Если сертификат есть и сохранён в minio — редиректим на него
-      if @object.certificate_pdf.attached?
-        # Перегенерируем если старый сертификат на local сервисе
-        if @object.certificate_pdf.blob&.service_name == 'local'
-          @object.regenerate_certificate!
-        end
-        redirect_to Rails.application.routes.url_helpers.rails_storage_proxy_url(@object.certificate_pdf, only_path: true), allow_other_host: true
-      else
-        # Fallback: генерируем на лету если ещё не сохранён
-        generator = CertificateGenerator.new(@object)
-        pdf_data = generator.generate_pdf.render
+      # Генерируем PDF on-demand
+      generator = CertificateGenerator.new(@object)
+      pdf_data = generator.generate_pdf.render
 
-        send_data pdf_data,
-                  filename: "certificate-#{@object.registry_index}.pdf",
-                  type: "application/pdf",
-                  disposition: "inline"
-      end
+      send_data pdf_data,
+                filename: "certificate-#{@object.registry_index}.pdf",
+                type: "application/pdf",
+                disposition: "inline"
     else
       redirect_to trace_path, alert: "Объект не найден или не одобрен"
     end

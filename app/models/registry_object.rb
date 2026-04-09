@@ -106,8 +106,8 @@ class RegistryObject < ApplicationRecord
       else
         create_trace(status: 'APPROVED', verified_at: Time.current)
       end
-      # Генерируем и сохраняем PDF сертификат
-      generate_and_store_certificate
+      # Не генерируем PDF автоматически — Prawn не поддерживает кириллицу без внешних шрифтов
+      # PDF генерируется on-demand при скачивании
     end
   end
 

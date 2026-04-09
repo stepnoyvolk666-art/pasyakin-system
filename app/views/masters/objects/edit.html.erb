@@ -89,7 +89,39 @@
 </section>
 
 <script>
-  document.addEventListener('DOMContentLoaded', function() {
+  function initPhotoDelete() {
+    document.querySelectorAll('.photo-delete-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const photoId = this.dataset.photoId;
+        if (!confirm('Delete this photo?')) return;
+
+        fetch('/masters/objects/photo/' + photoId, {
+          method: 'DELETE',
+          headers: {
+            'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').content,
+            'Accept': 'application/json'
+          }
+        })
+        .then(response => {
+          if (response.ok) return response.json();
+          throw new Error('Failed to delete');
+        })
+        .then(data => {
+          if (data.success) {
+            const item = document.getElementById('photo-item-' + photoId);
+            if (item) item.remove();
+            const grid = document.querySelector('.photos-grid');
+            if (grid && grid.children.length === 0) {
+              document.querySelector('.current-photos').innerHTML = '<p style="color:#94a3b8;font-size:13px;">No photos</p>';
+            }
+          }
+        })
+        .catch(err => alert('Error deleting photo'));
+      });
+    });
+  }
+
+  function initFileInput() {
     const fileInput = document.getElementById('photo_files_input_edit');
     const fileNameDisplay = document.getElementById('file_name_display_edit');
 
@@ -103,34 +135,15 @@
         }
       });
     }
+  }
 
-    // Delete photo buttons
-    document.querySelectorAll('.photo-delete-btn').forEach(btn => {
-      btn.addEventListener('click', function() {
-        const photoId = this.dataset.photoId;
-        if (!confirm('Delete this photo?')) return;
-
-        fetch('/masters/objects/photo/' + photoId, {
-          method: 'DELETE',
-          headers: {
-            'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').content,
-            'Content-Type': 'application/json'
-          }
-        })
-        .then(response => response.json())
-        .then(data => {
-          if (data.success) {
-            const item = document.getElementById('photo-item-' + photoId);
-            if (item) item.remove();
-            // Check if no photos left
-            const grid = document.querySelector('.photos-grid');
-            if (grid && grid.children.length === 0) {
-              document.querySelector('.current-photos').innerHTML = '<p style="color:#94a3b8;font-size:13px;">No photos</p>';
-            }
-          }
-        })
-        .catch(err => alert('Error deleting photo'));
-      });
-    });
+  // Use turbo:load for Turbo compatibility + DOMContentLoaded fallback
+  document.addEventListener('turbo:load', function() {
+    initPhotoDelete();
+    initFileInput();
+  });
+  document.addEventListener('DOMContentLoaded', function() {
+    initPhotoDelete();
+    initFileInput();
   });
 </script>

@@ -111,8 +111,8 @@
 </section>
 
 <script>
-  document.addEventListener('DOMContentLoaded', function() {
-    // Card carousels
+  function initRegistryPage() {
+    // Card carousels - dots
     document.querySelectorAll('.card-dot').forEach(dot => {
       dot.addEventListener('click', function() {
         const carouselId = this.dataset.carousel;
@@ -174,5 +174,9 @@
         filterCards();
       });
     });
-  });
+  }
+
+  // Turbo + fallback
+  document.addEventListener('turbo:load', initRegistryPage);
+  document.addEventListener('DOMContentLoaded', initRegistryPage);
 </script>

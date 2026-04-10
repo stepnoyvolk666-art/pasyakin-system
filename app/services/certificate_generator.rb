@@ -4,7 +4,7 @@ class CertificateGenerator
   require 'prawn'
   require 'prawn-svg'
 
-  LOGO_SVG = File.read(Rails.root.join('..', 'LOGO.svg'))
+  LOGO_SVG = File.read(Rails.root.join('public', 'logo.svg'))
 
   def initialize(registry_object)
     @object = registry_object

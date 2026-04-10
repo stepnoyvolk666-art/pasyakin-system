@@ -4,12 +4,7 @@ class CertificateGenerator
   require 'prawn'
   require 'prawn-svg'
 
-  LOGO_SVG = <<~SVG
-    <svg viewBox="0 0 339 324" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M71 166.419L136 231.419M259.5 92.5L119.095 231" stroke="#919190" stroke-width="25"/>
-      <text x="104" y="287" font-family="Helvetica" font-size="14" fill="#919190">PASYAKIN</text>
-    </svg>
-  SVG
+  LOGO_SVG = File.read(Rails.root.join('..', 'LOGO.svg'))
 
   def initialize(registry_object)
     @object = registry_object
@@ -19,51 +14,42 @@ class CertificateGenerator
     obj = @object
 
     Prawn::Document.new(page_size: 'A4', margin: 0) do
-      # Background
-      fill_color 'e8e8e8'
+      # Full page background
+      fill_color 'f5f5f3'
       fill_rectangle [0, cursor], bounds.width, bounds.height
 
-      # Certificate container
-      cert_width = 500
-      cert_x = (bounds.width - cert_width) / 2
-      cert_y = cursor - 40
-      cert_height = 680
-
-      fill_color 'f5f5f3'
-      fill_rounded_rectangle [cert_x, cert_y], cert_width, cert_height, 0
-
-      # Content area
-      bounding_box([cert_x + 50, cert_y - 30], width: cert_width - 100, height: cert_height - 60) do
+      # Content area with padding
+      bounding_box([50, cursor - 40], width: bounds.width - 100, height: bounds.height - 80) do
         # Header
-        move_down 20
+        move_down 10
         text "PASYAKIN SYSTEM", align: :center, size: 18, style: :bold, color: '6b6b6b', letter_spacing: 2
-        move_down 5
+        move_down 4
         text "House of Masters", align: :center, size: 14, color: '999999', letter_spacing: 1
 
-        move_down 20
+        move_down 15
         stroke_color 'cccccc'
         stroke_horizontal_rule
 
         # Title
-        move_down 20
+        move_down 15
         text "REGISTRY CERTIFICATE", align: :center, size: 22, style: :bold, color: '555555', letter_spacing: 3
-        move_down 5
+        move_down 4
         text "OF AUTHENTICITY", align: :center, size: 16, color: '555555', letter_spacing: 2
 
-        move_down 15
+        move_down 12
         stroke_horizontal_rule
 
         # Description
-        move_down 15
+        move_down 12
         text "This document certifies that the object listed below is officially", align: :center, size: 12, color: '999999'
         move_down 2
         text "recorded in the PASYAKIN SYSTEM registry.", align: :center, size: 12, color: '999999'
 
-        move_down 15
+        move_down 12
         stroke_horizontal_rule
 
         # Info rows
-        move_down 15
+        move_down 12
         info_data = [
           ["Registry Number", obj.registry_index],
           ["Object", obj.name],
@@ -77,44 +63,53 @@ class CertificateGenerator
         ]
 
         info_data.each do |label, value|
-          # Label
           text "#{label}:", size: 11, style: :normal, color: '666666', letter_spacing: 1
           move_down 2
-          # Value
           text value.to_s, size: 14, style: :bold, color: '333333'
-          move_down 6
+          move_down 5
           stroke_color 'dddddd'
           stroke_horizontal_rule
-          move_down 4
+          move_down 3
           stroke_color 'cccccc'
         end
 
         # Verification section
-        move_down 20
+        move_down 12
         text "Online Verification", align: :center, size: 11, color: '666666', letter_spacing: 1
-        move_down 5
+        move_down 4
         text "pasyakinsystem.com/trace/#{obj.registry_index}", align: :center, size: 11, color: '999999'
 
         # Barcode
-        move_down 15
+        move_down 10
         50.times do |i|
           x = i * 4
           stroke_color '999999'
-          stroke_vertical_line cursor, cursor - 8, at: x
+          stroke_vertical_line cursor, cursor - 6, at: x
         end
 
         # Signature
-        move_down 40
+        move_down 25
         text "_________________________", align: :center, size: 12, color: 'cccccc'
-        move_down 10
+        move_down 8
         text "PASYAKIN SYSTEM", align: :center, size: 13, color: '666666'
-        move_down 5
+        move_down 4
         text "Strategic Advisor · Compliance & Risk", align: :center, size: 11, color: '999999'
 
-        # Footer
-        move_down 30
+        # Footer line
+        move_down 20
         stroke_color 'cccccc'
         stroke_horizontal_rule
+
+        # Logo at bottom
+        move_down 10
+        begin
+          svg LOGO_SVG, width: 120, at: [bounds.width / 2 - 60, cursor - 60]
+        rescue
+          # Fallback if SVG fails
+          text "PASYAKIN SYSTEM", align: :center, size: 14, color: '919190'
+        end
+
+        # Footer text
         move_down 10
         text "© #{Time.current.year} PASYAKIN SYSTEM. All rights reserved.", align: :center, size: 9, color: 'bbbbbb', letter_spacing: 0.5
       end

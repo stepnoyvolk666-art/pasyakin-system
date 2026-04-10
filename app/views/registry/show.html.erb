@@ -96,15 +96,14 @@
 <!-- QR Code Section -->
 <section class="object-qr-section fade-in">
   <div class="qr-container">
-    <div class="qr-code-placeholder">
-      <svg width="200" height="200" viewBox="0 0 200 200" fill="none">
-        <rect width="200" height="200" fill="#FFFFFF" stroke="#D0D0D0"/>
-        <rect x="20" y="20" width="40" height="40" fill="#000000"/>
-        <rect x="140" y="20" width="40" height="40" fill="#000000"/>
-        <rect x="20" y="140" width="40" height="40" fill="#000000"/>
-        <rect x="80" y="80" width="40" height="40" fill="#000000"/>
-        <rect x="140" y="140" width="40" height="40" fill="#000000"/>
-      </svg>
+    <div class="qr-code">
+      <%
+        require 'rqrcode'
+        qr_url = "https://pasyakin-system.stepnoy-volk.ru/trace/#{@object.registry_index}"
+        qr = RQRCode::QRCode.new(qr_url)
+        qr_svg = qr.as_svg(module_size: 6, shape_rendering: 'crispEdges', color: '000', fill: 'fff')
+      %>
+      <%= raw qr_svg %>
     </div>
     <p class="qr-note">Scan to verify authenticity</p>
   </div>

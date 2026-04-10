@@ -2192,3 +2192,37 @@ select.form-input {
   font-size: 14px;
 }
 
+/* ========================================
+   QR CODE SECTION
+   ======================================== */
+
+.object-qr-section {
+  padding: 40px 0;
+}
+
+.qr-container {
+  max-width: 400px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.qr-code {
+  display: inline-block;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+}
+
+.qr-code svg {
+  display: block;
+  width: 180px;
+  height: 180px;
+}
+
+.qr-note {
+  margin-top: 16px;
+  font-size: 13px;
+  color: #999;
+}
+

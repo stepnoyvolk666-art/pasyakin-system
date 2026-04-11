@@ -6,6 +6,7 @@ class CertificateGenerator
   require 'rqrcode'
 
   LOGO_SVG = File.read(Rails.root.join('public', 'logo.svg'))
+  FONT_DIR = Rails.root.join('app', 'assets', 'fonts').to_s
 
   def initialize(registry_object)
     @object = registry_object
@@ -15,6 +16,15 @@ class CertificateGenerator
     obj = @object
 
     Prawn::Document.new(page_size: 'A4', margin: 0) do
+      # Register Cyrillic-supporting font
+      font_families.update(
+        'DejaVu' => {
+          normal: "#{FONT_DIR}/DejaVuSans.ttf",
+          bold: "#{FONT_DIR}/DejaVuSans-Bold.ttf"
+        }
+      )
+      font 'DejaVu'
+
       # Full page background
       fill_color 'f5f5f3'
       fill_rectangle [0, cursor], bounds.width, bounds.height
@@ -83,9 +93,14 @@ class CertificateGenerator
         ]
 
         info_data.each do |label, value|
-          formatted_text = "<color='#666666'><font size='9'>#{label}:</font></color> <color='#333333'><b><font size='11'>#{value}</font></b></color>"
-          text formatted_text, size: 11, inline_format: true
-          move_down 4
+          # Label in gray, value in bold black — same line
+          label_text = "#{label}: "
+          label_width = width_of(label_text, size: 9)
+          
+          text_box label_text, at: [0, cursor], size: 9, color: '666666', width: label_width + 5, height: 14
+          text_box value.to_s, at: [label_width + 5, cursor], size: 11, style: :bold, color: '333333', width: content_width - label_width - 5, height: 14
+          
+          move_down 16
           stroke_color 'dddddd'
           stroke_horizontal_rule
           move_down 2

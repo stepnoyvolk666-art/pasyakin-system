@@ -37,32 +37,28 @@ class CertificateGenerator
 
         logo_w = 40
         gap = 12
+        header_h = 30
         text_area_w = content_width - logo_w - gap
-        start_x = 0
 
-        # Current Y for header elements
-        header_top = cursor
-
-        # Logo — rendered at exact position
-        begin
-          float do
-            bounding_box([start_x, header_top], width: logo_w, height: 30) do
-              svg LOGO_SVG, width: logo_w, at: [0, 0]
-            end
+        # One bounding box for the entire header row
+        # Inside: [0, 0] = bottom, [0, header_h] = top
+        # SVG at: [0, 0] with height: header_h → fills from bottom to top
+        # Text box at: [logo_w + gap, 0] with height: header_h → text draws from top down
+        bounding_box([0, 0], width: content_width, height: header_h) do
+          # Logo fills the full height of the box
+          begin
+            svg LOGO_SVG, width: logo_w, height: header_h, at: [0, 0]
+          rescue
+            # ignore
           end
-        rescue
-          # ignore
-        end
 
-        # Text beside logo — same top Y, same height
-        float do
-          bounding_box([start_x + logo_w + gap, header_top], width: text_area_w, height: 30) do
+          # Text beside logo, same box height
+          bounding_box([logo_w + gap, 0], width: text_area_w, height: header_h) do
             text "PASYAKIN SYSTEM", size: 14, style: :bold, color: '6b6b6b'
             text "House of Masters", size: 10, color: '999999'
           end
         end
 
-        # Move cursor past header after both floated elements
         move_down 35
         stroke_color 'cccccc'
         stroke_horizontal_rule

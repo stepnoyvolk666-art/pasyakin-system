@@ -113,13 +113,16 @@ class CertificateGenerator
         move_down 2
         text "pasyakinsystem.com/trace/#{obj.registry_index}", align: :center, size: 9, color: '999999'
 
-        # Barcode
+        # Barcode - centered
         move_down 6
+        barcode_width = 200
+        barcode_start_x = (content_width - barcode_width) / 2
         50.times do |i|
-          x = i * 4
+          x = barcode_start_x + i * 4
           stroke_color '999999'
           stroke_vertical_line cursor, cursor - 5, at: x
         end
+        move_down 10
 
         # Signature
         move_down 15

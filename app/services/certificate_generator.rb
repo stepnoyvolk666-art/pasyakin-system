@@ -35,28 +35,31 @@ class CertificateGenerator
       content_y = cursor - 20
 
       bounding_box([content_x, content_y], width: content_width, height: bounds.height - 40) do
-        # Header: Logo + Text side by side
+        # Header: Logo + Text centered together
         move_down 15
 
-        # Logo on left, text on right
-        logo_width = 60
-        text_x = logo_width + 15
+        # Calculate centering offset for logo + text block
+        logo_width = 50
+        text_block_width = 200
+        total_width = logo_width + 15 + text_block_width
+        header_start_x = (content_width - total_width) / 2
 
+        # Logo
         begin
-          svg LOGO_SVG, width: logo_width, at: [0, cursor - 30]
+          svg LOGO_SVG, width: logo_width, at: [header_start_x, cursor - 25]
         rescue
-          # Fallback
           text "LOGO", size: 10, color: '919190'
         end
 
-        bounding_box([text_x, cursor], width: content_width - text_x, height: 50) do
-          move_down 5
+        # Text next to logo
+        bounding_box([header_start_x + logo_width + 15, cursor], width: text_block_width, height: 40) do
+          move_down 2
           text "PASYAKIN SYSTEM", size: 16, style: :bold, color: '6b6b6b', letter_spacing: 2
           move_down 2
           text "House of Masters", size: 12, color: '999999', letter_spacing: 1
         end
 
-        move_down 45
+        move_down 40
         stroke_color 'cccccc'
         stroke_horizontal_rule
 

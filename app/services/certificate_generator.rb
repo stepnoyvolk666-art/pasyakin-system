@@ -14,9 +14,7 @@ class CertificateGenerator
 
   def generate_pdf
     obj = @object
-    base_url = Rails.application.routes.default_url_options[:host] || ENV.fetch('APP_BASE_URL', 'https://pasyakin-system.stepnoy-volk.ru')
-    protocol = Rails.application.routes.default_url_options[:protocol] || 'https'
-    full_url = "#{protocol}://#{base_url}"
+    base_url = ENV.fetch('APP_BASE_URL', 'https://pasyakin-system.stepnoy-volk.ru')
 
     Prawn::Document.new(page_size: 'A4', margin: 0) do
       font_families.update(
@@ -112,7 +110,7 @@ class CertificateGenerator
         move_down 8
         text "Online Verification", align: :center, size: 8, color: '666666', letter_spacing: 1
         move_down 2
-        text "#{full_url}/trace/#{obj.registry_index}", align: :center, size: 8, color: '999999'
+        text "#{base_url}/trace/#{obj.registry_index}", align: :center, size: 8, color: '999999'
 
         # === BARCODE ===
         move_down 6
@@ -140,7 +138,7 @@ class CertificateGenerator
 
         # === QR CODE ===
         move_down 8
-        qr_url = "#{full_url}/registry/#{obj.registry_index}"
+        qr_url = "#{base_url}/registry/#{obj.registry_index}"
         qr = RQRCode::QRCode.new(qr_url)
         qr_svg = qr.as_svg(module_size: 3, shape_rendering: 'crispEdges', color: '000', fill: 'fff')
         begin

@@ -68,7 +68,7 @@ class CertificateGenerator
         move_down 8
         stroke_horizontal_rule
 
-        # Info rows - compact
+        # Info rows - compact, single line per field
         move_down 8
         info_data = [
           ["Registry Number", obj.registry_index],
@@ -83,13 +83,22 @@ class CertificateGenerator
         ]
 
         info_data.each do |label, value|
-          text "#{label}:", size: 9, style: :normal, color: '666666', letter_spacing: 1
-          move_down 1
-          text value.to_s, size: 12, style: :bold, color: '333333'
-          move_down 3
+          # Label and value on same line
+          label_width = 150
+          value_width = content_width - label_width - 10
+
+          bounding_box([0, cursor], width: label_width, height: 20) do
+            text "#{label}:", size: 9, style: :normal, color: '666666', letter_spacing: 1
+          end
+
+          bounding_box([label_width + 10, cursor], width: value_width, height: 20) do
+            text value.to_s, size: 11, style: :bold, color: '333333'
+          end
+
+          move_down 16
           stroke_color 'dddddd'
           stroke_horizontal_rule
-          move_down 1
+          move_down 2
           stroke_color 'cccccc'
         end
 

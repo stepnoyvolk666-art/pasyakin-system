@@ -14,6 +14,7 @@ class CertificateGenerator
 
   def generate_pdf
     obj = @object
+    base_url = Rails.application.routes.default_url_options[:host] || ENV.fetch('APP_BASE_URL', 'https://pasyakin-system.stepnoy-volk.ru')
 
     Prawn::Document.new(page_size: 'A4', margin: 0) do
       # Register Cyrillic-supporting font
@@ -35,28 +36,30 @@ class CertificateGenerator
       content_y = cursor - 20
 
       bounding_box([content_x, content_y], width: content_width, height: bounds.height - 40) do
-        # Header: Logo + Text centered together
+        # Header: Logo + Text centered together on same baseline
         move_down 15
 
         # Calculate centering offset for logo + text block
-        logo_width = 50
-        text_block_width = 200
+        logo_width = 45
+        text_block_width = 220
         total_width = logo_width + 15 + text_block_width
         header_start_x = (content_width - total_width) / 2
 
-        # Logo
-        begin
-          svg LOGO_SVG, width: logo_width, at: [header_start_x, cursor - 25]
-        rescue
-          text "LOGO", size: 10, color: '919190'
-        end
+        # Logo and text in same bounding box for alignment
+        bounding_box([header_start_x, cursor], width: total_width, height: 40) do
+          # Logo
+          begin
+            svg LOGO_SVG, width: logo_width, at: [0, 0]
+          rescue
+            text "LOGO", size: 10, color: '919190'
+          end
 
-        # Text next to logo
-        bounding_box([header_start_x + logo_width + 15, cursor], width: text_block_width, height: 40) do
-          move_down 2
-          text "PASYAKIN SYSTEM", size: 16, style: :bold, color: '6b6b6b', letter_spacing: 2
-          move_down 2
-          text "House of Masters", size: 12, color: '999999', letter_spacing: 1
+          # Text next to logo, same vertical level
+          bounding_box([logo_width + 10, 5], width: text_block_width, height: 35) do
+            text "PASYAKIN SYSTEM", size: 15, style: :bold, color: '6b6b6b', letter_spacing: 2
+            move_down 1
+            text "House of Masters", size: 11, color: '999999', letter_spacing: 1
+          end
         end
 
         move_down 40
@@ -99,10 +102,10 @@ class CertificateGenerator
           # Label in gray, value in bold black — same line
           label_text = "#{label}: "
           label_width = width_of(label_text, size: 9)
-          
+
           text_box label_text, at: [0, cursor], size: 9, color: '666666', width: label_width + 5, height: 14
           text_box value.to_s, at: [label_width + 5, cursor], size: 11, style: :bold, color: '333333', width: content_width - label_width - 5, height: 14
-          
+
           move_down 16
           stroke_color 'dddddd'
           stroke_horizontal_rule
@@ -114,7 +117,7 @@ class CertificateGenerator
         move_down 8
         text "Online Verification", align: :center, size: 9, color: '666666', letter_spacing: 1
         move_down 2
-        text "pasyakinsystem.com/trace/#{obj.registry_index}", align: :center, size: 9, color: '999999'
+        text "#{base_url}/trace/#{obj.registry_index}", align: :center, size: 9, color: '999999'
 
         # Barcode - centered
         move_down 6
@@ -142,7 +145,7 @@ class CertificateGenerator
 
         # QR Code - centered
         move_down 8
-        qr_url = "https://pasyakin-system.stepnoy-volk.ru/registry/#{obj.registry_index}"
+        qr_url = "#{base_url}/registry/#{obj.registry_index}"
         qr = RQRCode::QRCode.new(qr_url)
         qr_svg = qr.as_svg(module_size: 3, shape_rendering: 'crispEdges', color: '000', fill: 'fff')
         begin

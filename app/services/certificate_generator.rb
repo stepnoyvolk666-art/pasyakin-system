@@ -19,51 +19,61 @@ class CertificateGenerator
       fill_color 'f5f5f3'
       fill_rectangle [0, cursor], bounds.width, bounds.height
 
-      # Content area
+      # Content area - centered, compact
       content_width = 500
       content_x = (bounds.width - content_width) / 2
-      content_y = cursor - 30
+      content_y = cursor - 20
 
-      bounding_box([content_x, content_y], width: content_width, height: bounds.height - 60) do
-        # Header with logo
+      bounding_box([content_x, content_y], width: content_width, height: bounds.height - 40) do
+        # Header: Logo + Text side by side
         move_down 15
+
+        # Logo on left, text on right
+        logo_width = 60
+        text_x = logo_width + 15
+
         begin
-          svg LOGO_SVG, width: 80, at: [content_width / 2 - 40, cursor - 40]
+          svg LOGO_SVG, width: logo_width, at: [0, cursor - 30]
         rescue
           # Fallback
-          text "PASYAKIN SYSTEM", align: :center, size: 18, style: :bold, color: '6b6b6b'
+          text "LOGO", size: 10, color: '919190'
         end
-        move_down 30
-        text "House of Masters", align: :center, size: 14, color: '999999', letter_spacing: 1
 
-        move_down 12
+        bounding_box([text_x, cursor], width: content_width - text_x, height: 50) do
+          move_down 5
+          text "PASYAKIN SYSTEM", size: 16, style: :bold, color: '6b6b6b', letter_spacing: 2
+          move_down 2
+          text "House of Masters", size: 12, color: '999999', letter_spacing: 1
+        end
+
+        move_down 45
         stroke_color 'cccccc'
         stroke_horizontal_rule
 
         # Title
-        move_down 12
-        text "REGISTRY CERTIFICATE", align: :center, size: 20, style: :bold, color: '555555', letter_spacing: 3
-        move_down 3
-        text "OF AUTHENTICITY", align: :center, size: 14, color: '555555', letter_spacing: 2
-
         move_down 10
+        text "REGISTRY CERTIFICATE", align: :center, size: 18, style: :bold, color: '555555', letter_spacing: 3
+        move_down 2
+        text "OF AUTHENTICITY", align: :center, size: 13, color: '555555', letter_spacing: 2
+
+        move_down 8
         stroke_horizontal_rule
 
         # Description
-        move_down 10
-        text "This document certifies that the object listed below is officially", align: :center, size: 11, color: '999999'
-        move_down 2
-        text "recorded in the PASYAKIN SYSTEM registry.", align: :center, size: 11, color: '999999'
+        move_down 8
+        text "This document certifies that the object listed below is officially", align: :center, size: 10, color: '999999'
+        move_down 1
+        text "recorded in the PASYAKIN SYSTEM registry.", align: :center, size: 10, color: '999999'
 
-        move_down 10
+        move_down 8
         stroke_horizontal_rule
 
-        # Info rows
-        move_down 10
+        # Info rows - compact
+        move_down 8
         info_data = [
           ["Registry Number", obj.registry_index],
           ["Object", obj.name],
-          ["Master", "#{obj.master&.name || 'Unknown'}\n#{obj.master&.company || ''}"],
+          ["Master", "#{obj.master&.name || 'Unknown'} / #{obj.master&.company || ''}"],
           ["Country of Origin", obj.origin],
           ["Material", obj.material],
           ["Year", obj.year.to_s],
@@ -73,58 +83,57 @@ class CertificateGenerator
         ]
 
         info_data.each do |label, value|
-          text "#{label}:", size: 10, style: :normal, color: '666666', letter_spacing: 1
-          move_down 2
-          text value.to_s, size: 13, style: :bold, color: '333333'
-          move_down 4
+          text "#{label}:", size: 9, style: :normal, color: '666666', letter_spacing: 1
+          move_down 1
+          text value.to_s, size: 12, style: :bold, color: '333333'
+          move_down 3
           stroke_color 'dddddd'
           stroke_horizontal_rule
-          move_down 2
+          move_down 1
           stroke_color 'cccccc'
         end
 
         # Verification section
-        move_down 10
-        text "Online Verification", align: :center, size: 10, color: '666666', letter_spacing: 1
-        move_down 3
-        text "pasyakinsystem.com/trace/#{obj.registry_index}", align: :center, size: 10, color: '999999'
+        move_down 8
+        text "Online Verification", align: :center, size: 9, color: '666666', letter_spacing: 1
+        move_down 2
+        text "pasyakinsystem.com/trace/#{obj.registry_index}", align: :center, size: 9, color: '999999'
 
         # Barcode
-        move_down 8
+        move_down 6
         50.times do |i|
           x = i * 4
           stroke_color '999999'
-          stroke_vertical_line cursor, cursor - 6, at: x
+          stroke_vertical_line cursor, cursor - 5, at: x
         end
 
         # Signature
-        move_down 20
-        text "_________________________", align: :center, size: 11, color: 'cccccc'
-        move_down 6
-        text "PASYAKIN SYSTEM", align: :center, size: 12, color: '666666'
-        move_down 3
-        text "Strategic Advisor · Compliance & Risk", align: :center, size: 10, color: '999999'
+        move_down 15
+        text "_________________________", align: :center, size: 10, color: 'cccccc'
+        move_down 4
+        text "PASYAKIN SYSTEM", align: :center, size: 11, color: '666666'
+        move_down 2
+        text "Strategic Advisor · Compliance & Risk", align: :center, size: 9, color: '999999'
 
         # Footer line
-        move_down 15
+        move_down 12
         stroke_color 'cccccc'
         stroke_horizontal_rule
 
-        # QR Code
-        move_down 10
+        # QR Code - centered
+        move_down 8
         qr_url = "https://pasyakin-system.stepnoy-volk.ru/registry/#{obj.registry_index}"
         qr = RQRCode::QRCode.new(qr_url)
-        qr_svg = qr.as_svg(module_size: 4, shape_rendering: 'crispEdges', color: '000', fill: 'fff')
+        qr_svg = qr.as_svg(module_size: 3, shape_rendering: 'crispEdges', color: '000', fill: 'fff')
         begin
-          svg qr_svg, width: 80, at: [content_width / 2 - 40, cursor - 40]
+          svg qr_svg, width: 70, at: [content_width / 2 - 35, cursor - 35]
         rescue
-          # Fallback if QR SVG fails
-          text "QR: #{qr_url}", align: :center, size: 8, color: '999999'
+          text "QR: #{qr_url}", align: :center, size: 7, color: '999999'
         end
 
         # Footer text
-        move_down 10
-        text "© #{Time.current.year} PASYAKIN SYSTEM. All rights reserved.", align: :center, size: 8, color: 'bbbbbb', letter_spacing: 0.5
+        move_down 8
+        text "© #{Time.current.year} PASYAKIN SYSTEM. All rights reserved.", align: :center, size: 7, color: 'bbbbbb', letter_spacing: 0.5
       end
     end
   end

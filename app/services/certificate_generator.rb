@@ -40,24 +40,28 @@ class CertificateGenerator
         header_h = 30
         text_area_w = content_width - logo_w - gap
 
-        # One bounding box for the entire header row
-        # Inside: [0, 0] = bottom, [0, header_h] = top
-        # SVG at: [0, 0] with height: header_h → fills from bottom to top
-        # Text box at: [logo_w + gap, 0] with height: header_h → text draws from top down
-        bounding_box([0, 0], width: content_width, height: header_h) do
-          # Logo fills the full height of the box
+        # Get the current Y (top of the header area)
+        top_y = cursor
+
+        # SVG: at: [x, y] means BOTTOM-LEFT corner
+        # So to align top of SVG with top_y, we set y = top_y - header_h
+        canvas do
           begin
-            svg LOGO_SVG, width: logo_w, height: header_h, at: [0, 0]
+            svg LOGO_SVG, width: logo_w, at: [content_x, top_y - header_h]
           rescue
             # ignore
           end
-
-          # Text beside logo, same box height
-          bounding_box([logo_w + gap, 0], width: text_area_w, height: header_h) do
-            text "PASYAKIN SYSTEM", size: 14, style: :bold, color: '6b6b6b'
-            text "House of Masters", size: 10, color: '999999'
-          end
         end
+
+        # Text box: at: [x, y] means TOP-LEFT corner
+        # So we set y = top_y to align with the top
+        text_box "PASYAKIN SYSTEM", at: [content_x + logo_w + gap, top_y],
+          width: text_area_w, height: header_h,
+          size: 14, style: :bold, color: '6b6b6b'
+
+        text_box "House of Masters", at: [content_x + logo_w + gap, top_y - 14],
+          width: text_area_w, height: header_h,
+          size: 10, color: '999999'
 
         move_down 35
         stroke_color 'cccccc'

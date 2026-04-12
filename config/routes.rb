@@ -4,6 +4,8 @@ Rails.application.routes.draw do
   get "admin/dashboard", to: "admin_panel#index", as: :admin_dashboard
   post "admin/masters/create", to: "admin_panel#create_master", as: :admin_masters_create
   post "admin/masters/:id/delete", to: "admin_panel#delete_master", as: :admin_masters_delete
+  post "admin/admins/create", to: "admin_panel#create_admin", as: :admin_create
+  post "admin/admins/:id/delete", to: "admin_panel#delete_admin", as: :admin_delete
   post "admin/objects/:id/approve", to: "admin_panel#approve_object", as: :approve_admin_object
   post "admin/objects/:id/reject", to: "admin_panel#reject_object", as: :reject_admin_object
   post "admin/objects/:id/reset", to: "admin_panel#reset_object", as: :reset_admin_object

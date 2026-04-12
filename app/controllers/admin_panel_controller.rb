@@ -42,6 +42,47 @@ class AdminPanelController < ApplicationController
     end
   end
 
+  # Управление админами
+  def create_admin
+    admin = Master.new(
+      name: params[:admin][:name],
+      email: params[:admin][:email],
+      company: params[:admin][:company] || 'PASYAKIN SYSTEM',
+      password: params[:admin][:password],
+      password_confirmation: params[:admin][:password_confirmation],
+      role: 'admin'
+    )
+
+    if admin.save
+      redirect_to admin_dashboard_path, notice: "Admin #{admin.name} created successfully"
+    else
+      redirect_to admin_dashboard_path, alert: "Error creating admin: #{admin.errors.full_messages.join(', ')}"
+    end
+  end
+
+  def delete_admin
+    admin = Master.find(params[:id])
+
+    # Проверка: нельзя удалить последнего админа
+    admin_count = Master.admin.count
+    if admin_count <= 1
+      redirect_to admin_dashboard_path, alert: "Cannot delete the last admin. At least one admin must exist."
+      return
+    end
+
+    # Нельзя удалить самого себя
+    if admin.id == current_admin_master.id
+      redirect_to admin_dashboard_path, alert: "Cannot delete your own admin account."
+      return
+    end
+
+    if admin.destroy
+      redirect_to admin_dashboard_path, notice: "Admin #{admin.name} deleted"
+    else
+      redirect_to admin_dashboard_path, alert: "Error deleting admin"
+    end
+  end
+
   # Модерация объектов
   def approve_object
     object = RegistryObject.find(params[:id])

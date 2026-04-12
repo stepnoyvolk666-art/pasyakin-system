@@ -125,6 +125,72 @@
   <% end %>
 </div>
 
+<!-- Admins Management -->
+<div class="card">
+  <h3 class="card-title">Admin Management</h3>
+
+  <!-- Create Admin Form -->
+  <details style="margin-bottom:20px;">
+    <summary style="cursor:pointer;font-size:14px;font-weight:500;color:#475569;">+ Create New Admin</summary>
+    <%= form_with url: admin_create_path, method: :post, style: "margin-top:16px;" do %>
+      <div class="form-grid">
+        <div class="form-field">
+          <label>Name</label>
+          <input type="text" name="admin[name]" required placeholder="Admin name">
+        </div>
+        <div class="form-field">
+          <label>Email</label>
+          <input type="email" name="admin[email]" required placeholder="admin@example.com">
+        </div>
+        <div class="form-field">
+          <label>Password</label>
+          <input type="password" name="admin[password]" required placeholder="Min 6 chars" minlength="6">
+        </div>
+        <div class="form-field">
+          <label>Confirm Password</label>
+          <input type="password" name="admin[password_confirmation]" required placeholder="Repeat password" minlength="6">
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary" style="background:#6366f1;">Create Admin</button>
+    <% end %>
+  </details>
+
+  <!-- Admins Table -->
+  <% admins = Master.admin.order(created_at: :desc) %>
+  <% if admins.any? %>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Created</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% admins.each do |admin| %>
+          <tr>
+            <td><strong><%= admin.name %></strong> <% if admin.id == current_admin_master.id %><span style="font-size:11px;color:#6366f1;">(you)</span><% end %></td>
+            <td><%= admin.email %></td>
+            <td><%= admin.created_at.strftime('%d %b %Y') %></td>
+            <td>
+              <% if admins.count > 1 && admin.id != current_admin_master.id %>
+                <%= form_with url: admin_delete_path(admin.id), method: :post do %>
+                  <button type="submit" class="btn btn-danger" style="padding:6px 12px;font-size:12px;" onclick="return confirm('Delete admin <%= admin.name %>?')">Delete</button>
+                <% end %>
+              <% elsif admin.id == current_admin_master.id %>
+                <span style="font-size:12px;color:#94a3b8;">Current user</span>
+              <% else %>
+                <span style="font-size:12px;color:#94a3b8;">Last admin</span>
+              <% end %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% end %>
+</div>
+
 <!-- Recent Objects -->
 <div class="card">
   <h3 class="card-title">Recent Objects</h3>

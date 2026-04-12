@@ -59,7 +59,13 @@ deploy:
     - chmod 600 ~/.kube/config
     - kubectl config current-context
   script:
+    # Scale down first to free CPU on single-node cluster
+    - kubectl scale deployment/${HELM_RELEASE} -n ${K8S_NAMESPACE} --replicas=0
+    - kubectl rollout status deployment/${HELM_RELEASE} -n ${K8S_NAMESPACE} --timeout=120s || true
+    # Update image
     - kubectl set image deployment/${HELM_RELEASE} ${HELM_RELEASE}=${IMAGE_FULL_PATH}:${IMAGE_TAG} -n ${K8S_NAMESPACE}
+    # Scale back up
+    - kubectl scale deployment/${HELM_RELEASE} -n ${K8S_NAMESPACE} --replicas=1
     - kubectl rollout status deployment/${HELM_RELEASE} -n ${K8S_NAMESPACE} --timeout=300s
   dependencies:
     - build

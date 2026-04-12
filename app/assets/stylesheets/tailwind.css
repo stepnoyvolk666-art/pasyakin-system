@@ -224,6 +224,24 @@ h3 { font-size: clamp(1.5rem, 3vw, 2rem); }
   opacity: 1;
 }
 
+.nav-admin {
+  padding: 8px 16px;
+  border: 1px solid #6366f1;
+  color: #6366f1;
+  transition: all 200ms ease;
+}
+
+.nav-admin:hover {
+  background: #6366f1;
+  color: #fff;
+  opacity: 1;
+}
+
+.mobile-nav-admin {
+  color: #6366f1;
+  font-weight: 500;
+}
+
 /* ========================================
    MASTERS LOGIN PAGE - EXACT DESIGN
    ======================================== */

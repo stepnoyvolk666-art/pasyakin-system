@@ -20,6 +20,9 @@
       <span class="nav-divider">|</span>
       <% if current_master %>
         <a href="<%= masters_dashboard_path %>" class="nav-link nav-login"><%= current_master.name %></a>
+        <% if current_master.admin? %>
+          <a href="/admin/dashboard" class="nav-link nav-admin">ADMIN</a>
+        <% end %>
         <a href="<%= masters_logout_path %>" class="nav-link">LOGOUT</a>
       <% else %>
         <a href="<%= masters_login_path %>" class="nav-link nav-login">MASTERS LOGIN</a>
@@ -57,6 +60,9 @@
         <a href="<%= trace_path %>" class="mobile-nav-link">TRACE</a>
         <% if current_master %>
           <a href="<%= masters_dashboard_path %>" class="mobile-nav-link">DASHBOARD</a>
+          <% if current_master.admin? %>
+            <a href="/admin/dashboard" class="mobile-nav-link mobile-nav-admin">ADMIN PANEL</a>
+          <% end %>
           <a href="<%= masters_logout_path %>" class="mobile-nav-link">LOGOUT</a>
         <% else %>
           <a href="<%= masters_login_path %>" class="mobile-nav-link">MASTERS LOGIN</a>

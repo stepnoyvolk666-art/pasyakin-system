@@ -134,7 +134,11 @@
       <div class="topbar">
         <h2>Admin Dashboard</h2>
         <div class="topbar-user">
-          <span><%= current_admin_master&.name || 'Administrator' %></span>
+          <% if current_admin_master&.admin? %>
+            <a href="/admin/dashboard" style="background:none;padding:0;color:#6366f1;font-weight:500;"><%= current_admin_master.name || 'Administrator' %></a>
+          <% else %>
+            <span><%= current_admin_master&.name || 'Administrator' %></span>
+          <% end %>
           <a href="/masters/logout">Sign Out</a>
         </div>
       </div>

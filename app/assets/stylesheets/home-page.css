@@ -1,12 +1,11 @@
 /* ========================================
    PASYAKIN SYSTEM - HOME PAGE
-   EXACT FIGMA MATCH
    ======================================== */
 
 /* Hero Section */
 .hero-section {
-  padding: 140px 40px 60px;
-  background: #F5F5F5;
+  padding: 100px 82px 60px;
+  background: #F1F1F1;
   max-width: 1440px;
   margin: 0 auto;
 }
@@ -17,20 +16,20 @@
 }
 
 .hero-main-title {
+  font-family: 'Luxerie', sans-serif;
   font-size: 64px;
-  font-weight: 300;
-  letter-spacing: 3.2px;
-  text-transform: uppercase;
-  color: #000000;
-  margin-bottom: 16px;
-  line-height: 1.2;
+  font-weight: 400;
+  letter-spacing: 3.84px;
+  color: #000;
+  margin-bottom: 12px;
+  line-height: normal;
 }
 
 .hero-subtitle {
-  font-size: 18px;
-  font-weight: 300;
-  letter-spacing: 0.9px;
-  color: #666666;
+  font-family: 'Maven Pro', sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  color: #474646;
   margin: 0;
 }
 
@@ -38,10 +37,9 @@
 .four-cards {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 1px;
-  background: #D0D0D0;
-  border: 1px solid #D0D0D0;
-  max-width: 1200px;
+  gap: 0;
+  border: 1px solid #D2D2D3;
+  max-width: 1278px;
   margin: 0 auto 60px;
 }
 
@@ -50,32 +48,37 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 48px 32px;
-  background: #FFFFFF;
+  padding: 18px 39px 23px;
+  background: #F1F1F1;
   text-decoration: none;
-  transition: background 300ms ease;
-  min-height: 180px;
-  border: 1px solid #E0E0E0;
+  transition: background 200ms ease;
+  border-right: 1px solid #D2D2D3;
+}
+
+.card-four:last-child {
+  border-right: none;
 }
 
 .card-four:hover {
-  background: #E8E8E8;
+  background: #E5E3E3;
 }
 
 .card-title {
-  font-size: 28px;
-  font-weight: 300;
-  letter-spacing: 4.2px;
+  font-family: 'Maven Pro', sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
   text-transform: uppercase;
-  color: #000000;
-  margin: 0 0 12px 0;
+  color: #474646;
+  margin: 0 0 6px;
 }
 
 .card-subtitle {
-  font-size: 12px;
-  font-weight: 300;
-  letter-spacing: 1.8px;
-  color: #999999;
+  font-family: 'Maven Pro', sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  color: #919190;
   text-transform: uppercase;
   text-align: center;
   margin: 0;
@@ -89,40 +92,55 @@
 }
 
 .hero-description p {
+  font-family: 'Maven Pro', sans-serif;
   font-size: 18px;
-  font-weight: 300;
-  color: #666666;
-  margin-bottom: 16px;
-  line-height: 1.7;
+  font-weight: 400;
+  color: #474646;
+  margin-bottom: 12px;
+  line-height: 1.6;
 }
 
 .strukture-title {
-  font-size: 20px;
-  font-weight: 300;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: #000000;
-  margin-top: 48px;
+  font-family: 'Maven Pro', sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  color: #000;
+  margin-top: 32px;
 }
 
 /* Section Headings */
 .section-heading {
+  font-family: 'Luxerie', sans-serif;
   font-size: 40px;
-  font-weight: 300;
-  letter-spacing: 6px;
-  text-transform: uppercase;
-  color: #000000;
-  margin-bottom: 16px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid #D0D0D0;
+  font-weight: 400;
+  color: #000;
+  margin: 0 0 8px;
+  line-height: normal;
 }
 
 .section-intro {
-  font-size: 18px;
-  font-weight: 300;
-  color: #666666;
+  font-family: 'Maven Pro', sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  color: #474646;
   margin-bottom: 48px;
-  line-height: 1.7;
+  line-height: 1.6;
+}
+
+.intro-brand {
+  font-family: 'Luxerie', sans-serif;
+  font-size: 32px;
+  font-weight: 400;
+  color: #474646;
+}
+
+/* Section divider line */
+.section-divider {
+  width: 100%;
+  height: 1px;
+  background: #989CA0;
+  margin-bottom: 40px;
 }
 
 /* Sections */
@@ -132,34 +150,36 @@
 .access-section,
 .about-section,
 .contact-section {
-  padding: 80px 40px;
-  background: #F5F5F5;
-  border-top: 1px solid #D0D0D0;
+  padding: 60px 82px;
+  background: #F1F1F1;
+  border-top: 1px solid #989CA0;
+  max-width: 1440px;
+  margin: 0 auto;
 }
 
 /* Structure Grid */
 .structure-grid {
   display: grid;
-  grid-template-columns: 280px 1fr;
+  grid-template-columns: 260px 1fr;
   gap: 60px;
-  max-width: 1200px;
-  margin: 48px auto;
+  max-width: 1278px;
+  margin: 32px auto 48px;
   align-items: start;
 }
 
 .structure-title-block h3 {
-  font-size: 32px;
-  font-weight: 300;
-  letter-spacing: 9.6px;
-  text-transform: uppercase;
-  color: #000000;
+  font-family: 'Luxerie', sans-serif;
+  font-size: 36px;
+  font-weight: 400;
+  color: #000;
   margin: 0;
+  letter-spacing: 2px;
 }
 
 .structure-diagram {
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 28px;
   position: relative;
   padding-left: 20px;
 }
@@ -168,16 +188,16 @@
   content: '';
   position: absolute;
   left: 0;
-  top: 24px;
-  bottom: 24px;
+  top: 12px;
+  bottom: 12px;
   width: 1px;
-  background: #D0D0D0;
+  background: #D2D2D3;
 }
 
 .structure-item {
   display: flex;
   align-items: baseline;
-  gap: 12px;
+  gap: 10px;
   position: relative;
 }
 
@@ -187,368 +207,437 @@
   top: 50%;
   width: 20px;
   height: 1px;
-  background: #D0D0D0;
+  background: #D2D2D3;
 }
 
 .structure-label {
+  font-family: 'Maven Pro', sans-serif;
   font-weight: 400;
-  color: #000000;
+  color: #000;
   font-size: 18px;
   white-space: nowrap;
 }
 
 .structure-sep {
-  color: #000000;
-  font-weight: 300;
+  color: #000;
+  font-weight: 400;
 }
 
 .structure-desc {
-  font-weight: 300;
-  color: #666666;
-  font-size: 16px;
-  line-height: 1.6;
+  font-family: 'Maven Pro', sans-serif;
+  font-weight: 400;
+  color: #474646;
+  font-size: 18px;
+  line-height: 1.5;
 }
 
 /* Dark Box */
 .dark-box {
-  background: #1A1A1A;
-  color: rgba(255, 255, 255, 0.7);
-  padding: 60px 40px;
+  background: #252525;
+  padding: 52px 40px;
   text-align: center;
-  margin: 60px auto;
-  max-width: 1200px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin: 48px auto 0;
+  max-width: 1278px;
+  position: relative;
+}
+
+.dark-box::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 0.5px solid #919190;
+  pointer-events: none;
 }
 
 .dark-box p {
-  color: rgba(255, 255, 255, 0.7);
-  margin-bottom: 16px;
-  font-size: 16px;
+  margin-bottom: 12px;
+  font-family: 'Maven Pro', sans-serif;
 }
 
-.dark-box-title {
-  font-size: 14px;
-  letter-spacing: 2.1px;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.5);
-  margin-bottom: 24px;
+.dark-box-label {
+  font-size: 18px;
+  font-weight: 400;
+  color: #919190;
 }
 
 .dark-box-emphasis {
-  color: rgba(255, 255, 255, 0.9);
-  font-weight: 300;
-  letter-spacing: 0.8px;
-  margin-top: 16px;
+  font-size: 20px;
+  font-weight: 500;
+  color: #D4D4D4;
+  margin-top: 8px;
 }
 
 /* Method Grid */
 .method-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1px;
-  background: #D0D0D0;
-  border: 1px solid #D0D0D0;
-  max-width: 1200px;
-  margin: 48px auto;
+  gap: 0;
+  border: 1px solid #D2D2D3;
+  max-width: 1278px;
+  margin: 0 auto 48px;
 }
 
 .method-card {
   padding: 60px 40px;
   text-align: left;
-  background: #FFFFFF;
   position: relative;
+  border-right: 1px solid #D2D2D3;
 }
 
-.method-card.dark {
-  background: #1A1A1A;
+.method-card:last-child {
+  border-right: none;
 }
 
-.method-card.dark .method-title,
-.method-card.dark .method-text {
+.method-card--dark {
+  background: #252525;
+}
+
+.method-card--light {
+  background: #F1F1F1;
+}
+
+.method-card--dark .method-title,
+.method-card--dark .method-text {
   color: rgba(255, 255, 255, 0.9);
 }
 
-.method-card.dark .method-number {
+.method-card--dark .method-number {
   color: rgba(255, 255, 255, 0.5);
 }
 
 .method-number {
   display: block;
-  font-size: 32px;
-  font-weight: 300;
-  color: #999999;
-  margin-bottom: 24px;
+  font-family: 'Maven Pro', sans-serif;
+  font-size: 28px;
+  font-weight: 400;
+  color: #919190;
+  margin-bottom: 20px;
   text-align: right;
 }
 
 .method-title {
-  font-size: 32px;
-  font-weight: 300;
-  letter-spacing: 1.6px;
-  margin-bottom: 24px;
-  color: #000000;
+  font-family: 'Luxerie', sans-serif;
+  font-size: 40px;
+  font-weight: 400;
+  margin-bottom: 20px;
+  color: #000;
+  line-height: normal;
 }
 
 .method-text {
+  font-family: 'Maven Pro', sans-serif;
   font-size: 16px;
-  font-weight: 300;
-  line-height: 1.7;
-  color: #666666;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #474646;
 }
 
 /* Wide Box */
 .wide-box {
-  border: 1px solid #D0D0D0;
-  padding: 48px 40px;
+  border: 1px solid #D2D2D3;
+  padding: 36px 40px;
   text-align: center;
-  margin: 48px auto;
-  max-width: 1200px;
-  background: #FFFFFF;
+  margin: 0 auto;
+  max-width: 1278px;
+  background: #F1F1F1;
 }
 
 .wide-box p {
+  font-family: 'Maven Pro', sans-serif;
   font-size: 18px;
-  font-weight: 300;
-  color: #666666;
+  font-weight: 400;
+  color: #474646;
   margin: 0;
-  line-height: 1.7;
+  line-height: 1.6;
 }
 
 /* System Flow */
 .system-flow {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 24px;
-  margin: 48px auto;
-  max-width: 900px;
+  justify-content: flex-start;
+  gap: 0;
+  margin: 0 auto 32px;
+  max-width: 1278px;
 }
 
 .flow-box {
-  border: 1px solid #D0D0D0;
-  padding: 40px 32px;
+  border: 0.5px solid #474646;
+  padding: 31px 40px;
   text-align: center;
   min-width: 200px;
-  background: #FFFFFF;
+  background: #F1F1F1;
 }
 
 .flow-box p {
-  font-size: 16px;
-  font-weight: 300;
-  color: #666666;
-  line-height: 1.7;
+  font-family: 'Maven Pro', sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  color: #474646;
+  line-height: 1.74;
   margin: 0;
 }
 
 .flow-arrow-box {
   display: flex;
   align-items: center;
+  padding: 0 8px;
 }
 
 .flow-arrow {
   display: block;
+  overflow: visible;
 }
 
 .system-note {
   text-align: center;
+  font-family: 'Maven Pro', sans-serif;
   font-size: 18px;
-  font-weight: 300;
-  color: #666666;
-  margin: 48px 0;
+  font-weight: 400;
+  color: #474646;
+  margin: 32px auto 48px;
+  max-width: 1278px;
 }
 
 /* System Grid */
 .system-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 32px;
-  max-width: 1200px;
-  margin: 48px auto;
+  gap: 0;
+  max-width: 1278px;
+  margin: 0 auto 48px;
 }
 
 .system-card {
-  background: #E8E8E8;
-  padding: 48px;
-  border: 1px solid #D0D0D0;
+  background: #E5E3E3;
+  padding: 42px 120px 53px;
+}
+
+.system-card:first-child {
+  border-right: 1px solid #D2D2D3;
 }
 
 .system-card h3 {
-  font-size: 24px;
-  font-weight: 300;
-  letter-spacing: 2.4px;
-  text-transform: uppercase;
-  color: #000000;
+  font-family: 'Luxerie', sans-serif;
+  font-size: 36px;
+  font-weight: 400;
+  color: #000;
   margin-bottom: 24px;
+  line-height: normal;
 }
 
 .system-card p {
-  font-size: 16px;
-  font-weight: 300;
-  color: #666666;
-  line-height: 1.7;
+  font-family: 'Maven Pro', sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  color: #474646;
+  line-height: 1.8;
   margin-bottom: 16px;
+  text-align: justify;
 }
 
 .via-list {
   list-style: none;
   padding: 0;
-  margin: 32px 0 0 0;
+  margin: 16px 0 0;
 }
 
 .via-list li {
-  font-size: 15px;
-  font-weight: 300;
-  color: #666666;
-  padding-left: 24px;
+  font-family: 'Maven Pro', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #474646;
+  padding-left: 20px;
   position: relative;
-  margin-bottom: 12px;
+  margin-bottom: 6px;
 }
 
 .via-list li::before {
-  content: '•';
+  content: '●';
   position: absolute;
-  left: 8px;
-  color: #000000;
+  left: 0;
+  font-size: 10px;
+  top: 3px;
+  color: #474646;
 }
 
 .house-note {
-  font-size: 14px;
-  font-style: italic;
-  color: #999999;
+  font-family: 'Maven Pro', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #474646;
   margin-top: 24px;
+  text-align: justify;
 }
 
 /* Access Grid */
 .access-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1px;
-  background: #D0D0D0;
-  border: 1px solid #D0D0D0;
-  max-width: 900px;
-  margin: 32px auto;
+  gap: 0;
+  border: 0.5px solid #D3D2D3;
+  max-width: 1278px;
+  margin: 32px auto 32px;
 }
 
 .access-list-yes,
 .access-list-no {
-  background: #FFFFFF;
-  padding: 48px 40px;
+  background: #F1F1F1;
+  padding: 61px 46px 60px;
+}
+
+.access-list-yes {
+  border-right: 0.5px solid #D3D2D3;
 }
 
 .access-list-yes p,
 .access-list-no p {
-  font-size: 16px;
-  font-weight: 300;
-  color: #666666;
-  margin-bottom: 16px;
-  line-height: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Maven Pro', sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  color: #474646;
+  margin-bottom: 34px;
+  line-height: normal;
 }
 
-.check-mark,
-.cross-mark {
-  margin-right: 8px;
+.access-list-yes p:last-child,
+.access-list-no p:last-child {
+  margin-bottom: 0;
 }
 
 .check-mark {
-  color: #000000;
+  color: #474646;
+  flex-shrink: 0;
 }
 
 .cross-mark {
-  color: #999999;
+  color: #474646;
+  flex-shrink: 0;
 }
 
 .access-note {
   text-align: center;
-  font-size: 16px;
-  font-weight: 300;
-  color: #000000;
-  letter-spacing: 0.8px;
-  margin-top: 48px;
+  font-family: 'Maven Pro', sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  color: #000;
+  margin: 32px auto 0;
+  max-width: 1278px;
+}
+
+.access-note .intro-brand {
+  font-size: 32px;
+  color: #000;
 }
 
 /* About Grid */
 .about-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 64px;
-  max-width: 1200px;
-  margin: 48px auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 99px;
+  max-width: 1278px;
+  margin: 40px auto 24px;
 }
 
 .about-main {
-  border-right: 1px solid #D0D0D0;
-  padding-right: 64px;
+  flex: 0 0 513px;
+}
+
+.about-divider {
+  width: 1px;
+  background: #D3D2D3;
+  align-self: stretch;
+  flex-shrink: 0;
 }
 
 .about-name {
-  font-size: 48px;
-  font-weight: 300;
-  letter-spacing: 2.4px;
-  color: #000000;
-  margin-bottom: 24px;
-  text-transform: none;
+  font-family: 'Luxerie', sans-serif;
+  font-size: 64px;
+  font-weight: 400;
+  letter-spacing: 3.84px;
+  color: #252525;
+  margin-bottom: 16px;
+  line-height: normal;
 }
 
 .about-desc {
-  font-size: 16px;
-  font-weight: 300;
-  color: #666666;
-  line-height: 1.7;
+  font-family: 'Maven Pro', sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  color: #474646;
+  line-height: 1.6;
+  text-align: justify;
 }
 
 .about-list {
+  flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 28px;
 }
 
 .about-item {
-  border: 1px solid #D0D0D0;
-  padding: 32px 40px;
-  font-size: 16px;
-  font-weight: 300;
-  color: #000000;
+  border: 0.5px solid #919190;
+  padding: 25px 20px;
+  font-family: 'Maven Pro', sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  color: #252525;
   text-align: center;
-  background: #FFFFFF;
+  background: #F1F1F1;
   transition: background 200ms ease;
 }
 
 .about-item:hover {
-  background: #E8E8E8;
+  background: #E5E3E3;
+}
+
+.about-core {
+  max-width: 1278px;
+  margin: 0 auto;
+  text-align: center;
+  font-family: 'Maven Pro', sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  color: #474646;
+  line-height: 1.6;
 }
 
 /* Contact Section */
 .contact-intro {
+  font-family: 'Maven Pro', sans-serif;
   font-size: 18px;
-  font-weight: 300;
-  color: #666666;
-  line-height: 1.7;
-  margin-bottom: 48px;
+  font-weight: 400;
+  color: #474646;
+  line-height: 1.6;
+  margin-bottom: 32px;
   max-width: 900px;
 }
 
 .contact-email {
   display: inline-block;
-  font-size: 20px;
-  font-weight: 300;
-  color: #000000;
+  font-family: 'Maven Pro', sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  color: #000;
   text-decoration: none;
-  border-bottom: 1px solid #D0D0D0;
-  padding-bottom: 8px;
-  transition: all 200ms ease;
+  transition: opacity 200ms ease;
 }
 
 .contact-email:hover {
-  border-color: #000000;
-  opacity: 0.7;
+  opacity: 0.6;
 }
 
 .contact-note {
   display: block;
-  margin-top: 48px;
-  font-size: 15px;
-  font-weight: 300;
-  color: #666666;
+  margin-top: 24px;
+  font-family: 'Maven Pro', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #474646;
 }
 
 /* Fade In Animation */
@@ -558,7 +647,7 @@
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(20px); }
+  from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
@@ -567,138 +656,184 @@
    ======================================== */
 
 @media (max-width: 1024px) {
-  .four-cards {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  
-  .structure-grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-  
-  .structure-diagram {
-    padding-left: 0;
-  }
-  
-  .structure-diagram::before {
-    display: none;
-  }
-  
-  .structure-item {
-    flex-direction: column;
-    gap: 8px;
-  }
-  
-  .structure-line {
-    display: none;
-  }
-  
-  .method-grid {
-    grid-template-columns: 1fr;
-  }
-  
-  .system-grid {
-    grid-template-columns: 1fr;
-  }
-  
-  .system-flow {
-    flex-direction: column;
-  }
-  
-  .flow-arrow-box {
-    transform: rotate(90deg);
-  }
-  
-  .about-grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-  
-  .about-main {
-    border-right: none;
-    border-bottom: 1px solid #D0D0D0;
-    padding-right: 0;
-    padding-bottom: 32px;
-  }
-  
-  .access-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 768px) {
-  .hero-section {
-    padding: 60px 24px 48px;
-  }
-  
-  .hero-main-title {
-    font-size: 40px;
-    letter-spacing: 2px;
-  }
-  
-  .four-cards {
-    grid-template-columns: 1fr;
-  }
-  
-  .card-four {
-    padding: 40px 24px;
-    min-height: 140px;
-  }
-  
-  .card-title {
-    font-size: 24px;
-  }
-  
-  .section-heading {
-    font-size: 32px;
-    letter-spacing: 4.8px;
-  }
-  
+  .hero-section,
   .probatum-section,
   .method-section,
   .system-section,
   .access-section,
   .about-section,
   .contact-section {
-    padding: 60px 24px;
+    padding-left: 40px;
+    padding-right: 40px;
   }
-  
-  .dark-box {
+
+  .four-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .card-four:nth-child(2) {
+    border-right: none;
+  }
+
+  .structure-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .structure-diagram {
+    padding-left: 0;
+  }
+
+  .structure-diagram::before {
+    display: none;
+  }
+
+  .structure-item {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .structure-line {
+    display: none;
+  }
+
+  .method-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .method-card {
+    border-right: none;
+    border-bottom: 1px solid #D2D2D3;
+  }
+
+  .method-card:last-child {
+    border-bottom: none;
+  }
+
+  .system-flow {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .system-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .system-card:first-child {
+    border-right: none;
+    border-bottom: 1px solid #D2D2D3;
+  }
+
+  .about-grid {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .about-main {
+    flex: none;
+    width: 100%;
+  }
+
+  .about-divider {
+    width: 100%;
+    height: 1px;
+  }
+
+  .access-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .access-list-yes {
+    border-right: none;
+    border-bottom: 0.5px solid #D3D2D3;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 80px 24px 48px;
+  }
+
+  .hero-main-title {
+    font-size: 40px;
+    letter-spacing: 2px;
+  }
+
+  .hero-subtitle {
+    font-size: 18px;
+  }
+
+  .four-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .card-four {
+    border-right: none;
+    border-bottom: 1px solid #D2D2D3;
+  }
+
+  .card-four:last-child {
+    border-bottom: none;
+  }
+
+  .section-heading {
+    font-size: 32px;
+  }
+
+  .intro-brand {
+    font-size: 26px;
+  }
+
+  .probatum-section,
+  .method-section,
+  .system-section,
+  .access-section,
+  .about-section,
+  .contact-section {
     padding: 48px 24px;
   }
-  
+
+  .dark-box {
+    padding: 40px 24px;
+  }
+
+  .dark-box::before {
+    inset: 6px;
+  }
+
   .method-card {
     padding: 48px 24px;
   }
-  
+
   .method-title {
-    font-size: 24px;
-  }
-  
-  .method-number {
-    font-size: 24px;
-  }
-  
-  .flow-box {
-    padding: 32px 24px;
-    min-width: 160px;
-  }
-  
-  .system-card {
-    padding: 40px 24px;
-  }
-  
-  .about-name {
     font-size: 32px;
   }
-  
-  .about-item {
-    padding: 24px;
+
+  .system-card {
+    padding: 40px 32px;
   }
-  
+
+  .about-name {
+    font-size: 40px;
+  }
+
+  .about-item {
+    font-size: 18px;
+    padding: 20px 16px;
+  }
+
   .access-list-yes,
   .access-list-no {
     padding: 40px 24px;
+  }
+
+  .flow-box {
+    min-width: 140px;
+    padding: 24px 20px;
+  }
+
+  .flow-box p {
+    font-size: 18px;
   }
 }
 
@@ -706,21 +841,16 @@
   .hero-main-title {
     font-size: 32px;
   }
-  
-  .card-title {
-    font-size: 20px;
-  }
-  
+
   .section-heading {
-    font-size: 24px;
+    font-size: 26px;
   }
-  
+
   .method-title {
-    font-size: 20px;
+    font-size: 28px;
   }
-  
-  .flow-box {
-    min-width: 140px;
-    padding: 24px 16px;
+
+  .about-name {
+    font-size: 32px;
   }
 }

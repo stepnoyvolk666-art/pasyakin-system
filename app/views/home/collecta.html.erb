@@ -1,53 +1,55 @@
-<!-- COLLECTA Page - EXACT FIGMA MATCH -->
 <section class="collecta-page fade-in">
   <div class="collecta-container">
-    
+
     <!-- Header Section -->
     <div class="collecta-header">
       <h1 class="collecta-title">COLLECTA</h1>
       <div class="collecta-description">
         <p class="collecta-subtitle"><%= t('collecta.subtitle') %></p>
-        <p class="collecta-text"><%= t('collecta.description') %></p>
+        <p class="collecta-body-text"><%= t('collecta.description') %></p>
       </div>
     </div>
 
     <!-- Not Statements -->
-    <div class="collecta-not-section">
-      <div class="not-item"><%= t('collecta.not_gallery') %></div>
-      <div class="not-item"><%= t('collecta.not_presentation') %></div>
-      <div class="not-item"><%= t('collecta.not_catalogue') %></div>
+    <div class="collecta-negation-section">
+      <div class="negation-item negation-item--left"><%= t('collecta.not_gallery') %></div>
+      <div class="negation-item negation-item--center"><%= t('collecta.not_presentation') %></div>
+      <div class="negation-item negation-item--right"><%= t('collecta.not_catalogue') %></div>
     </div>
 
-    <!-- Description Section -->
-    <div class="collecta-desc-section">
-      <p class="collecta-desc-text"><%= t('collecta.registry_text') %></p>
-      <p class="collecta-desc-text"><%= t('collecta.documented_text') %></p>
+    <!-- Registry Description Section -->
+    <div class="collecta-registry-section">
+      <p class="registry-primary-text"><%= t('collecta.registry_text') %></p>
+      <p class="registry-secondary-text"><%= t('collecta.documented_text') %></p>
     </div>
 
     <!-- Indexing Section -->
     <div class="collecta-indexing">
-      <h2 class="indexing-title"><%= t('collecta.indexing_title') %></h2>
+      <div class="indexing-heading">
+        <h2 class="indexing-title"><%= t('collecta.indexing_title') %></h2>
+        <div class="indexing-title-divider"></div>
+      </div>
       <p class="indexing-subtitle"><%= t('collecta.indexing_subtitle') %></p>
-      
+
       <div class="indexing-grid">
-        <div class="indexing-item">
-          <h3 class="indexing-item-title"><%= t('collecta.serial_number') %></h3>
-          <p class="indexing-item-text"><%= t('collecta.serial_number_desc') %></p>
+        <div class="indexing-item indexing-item--serial">
+          <h3 class="indexing-item-label"><%= t('collecta.serial_number') %></h3>
+          <p class="indexing-item-desc"><%= t('collecta.serial_number_desc') %></p>
         </div>
-        
-        <div class="indexing-item">
-          <h3 class="indexing-item-title"><%= t('collecta.registry_entry') %></h3>
-          <p class="indexing-item-text"><%= t('collecta.registry_entry_desc') %></p>
+
+        <div class="indexing-item indexing-item--registry">
+          <h3 class="indexing-item-label"><%= t('collecta.registry_entry') %></h3>
+          <p class="indexing-item-desc indexing-item-desc--medium"><%= t('collecta.registry_entry_desc') %></p>
         </div>
-        
-        <div class="indexing-item">
-          <h3 class="indexing-item-title"><%= t('collecta.connection_via') %></h3>
-          <p class="indexing-item-text"><%= t('collecta.connection_via_desc') %></p>
+
+        <div class="indexing-item indexing-item--via">
+          <h3 class="indexing-item-label"><%= t('collecta.connection_via') %></h3>
+          <p class="indexing-item-desc"><%= t('collecta.connection_via_desc') %></p>
         </div>
-        
-        <div class="indexing-item">
-          <h3 class="indexing-item-title"><%= t('collecta.history_origin') %></h3>
-          <p class="indexing-item-text"><%= t('collecta.history_origin_desc') %></p>
+
+        <div class="indexing-item indexing-item--history">
+          <h3 class="indexing-item-label"><%= t('collecta.history_origin') %></h3>
+          <p class="indexing-item-desc indexing-item-desc--medium"><%= t('collecta.history_origin_desc') %></p>
         </div>
       </div>
     </div>

@@ -1,93 +1,143 @@
 <!-- TRACE Verification Page -->
 <section class="trace-header-section fade-in">
   <div class="trace-header-content">
-    <h1 class="trace-main-title">TRACE</h1>
-    <p class="trace-subtitle">Certificate verification system</p>
-  </div>
-</section>
-
-<!-- TRACE Input Section -->
-<section class="trace-input-section fade-in">
-  <div class="trace-input-container">
-    <p class="trace-intro">Enter the registry index to verify the certificate</p>
-    
-    <div class="trace-form">
-      <div class="input-wrapper">
-        <input type="text" id="trace-index" class="trace-input" 
-               placeholder="VIA.IT.II.210-0871" 
-               minlength="6" 
-               pattern="[A-Za-z0-9.\-_]+"
-               maxlength="50">
-        <button class="trace-submit" id="trace-submit">
-          VERIFY
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-            <path d="M4 10 L16 10 M16 10 L13 7 M16 10 L13 13" stroke="#FFF" stroke-width="1.5"/>
-          </svg>
-        </button>
-      </div>
-      <p class="input-hint">Minimum 6 characters. Latin letters and digits only.</p>
+    <div class="logo-container">
+      <%= image_tag 'logos/logo.svg', style: 'width: 50px; height: 49px;' %>
+      <span class="brand-name">PASYAKIN SYSTEM</span>
+    </div>
+    <div class="via-brands">
+      <span>VIA</span>
+      <span>ARTE</span>
+      <span>COLLECTA</span>
+      <span>PROBATUM</span>
+      <span class="highlight">CONTACT</span>
     </div>
   </div>
+  <div class="header-divider">
+    <span class="divider-line"></span>
+    <span class="brand-name trace">TRACE</span>
+  </div>
+  <div class="lang-switcher">
+    <span class="active">RU</span>
+    <span>EN</span>
+  </div>
 </section>
 
-<!-- TRACE Result Section (Hidden by default) -->
-<section class="trace-result-section fade-in" id="trace-result" style="display: none;">
-  <div class="trace-result-container">
-    
-    <!-- Found State -->
-    <div class="trace-found" id="trace-found" style="display: none;">
-      <div class="status-badge approved">APPROVED</div>
+<div class="page-content">
+  <h1 class="main-title">TRACE</h1>
+  <p class="subtitle">Verification interface</p>
+  
+  <p class="description">Verify a registry entry within the PASYAKIN system.</p>
 
-      <div class="result-grid">
-        <div class="result-row">
-          <span class="result-label">OBJECT</span>
-          <span class="result-value" id="result-object">—</span>
-        </div>
-        <div class="result-row">
-          <span class="result-label">MASTER</span>
-          <span class="result-value" id="result-master">—</span>
-        </div>
-        <div class="result-row">
-          <span class="result-label">REGISTRY</span>
-          <span class="result-value" id="result-registry">—</span>
-        </div>
-        <div class="result-row">
-          <span class="result-label">DATE</span>
-          <span class="result-value" id="result-date">—</span>
-        </div>
-      </div>
+  <!-- TRACE Input Section -->
+  <section class="trace-input-section fade-in">
+    <div class="trace-input-container">
+      <p class="trace-intro">Enter the registry index to verify the certificate</p>
 
-      <div class="result-actions">
-        <a href="#" class="btn-outline" id="result-view-link">View Object</a>
-        <a href="#" class="btn-primary" id="result-cert-link">Download Certificate</a>
+      <div class="trace-form">
+        <div class="input-wrapper">
+          <input type="text" id="trace-index" class="trace-input"
+                 placeholder="VIA.IT.II.210-0871"
+                 minlength="6"
+                 pattern="[A-Za-z0-9.\-_]+"
+                 maxlength="50">
+          <button class="trace-submit" id="trace-submit">
+            VERIFY
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M4 10 L16 10 M16 10 L13 7 M16 10 L13 13" stroke="#FFF" stroke-width="1.5"/>
+            </svg>
+          </button>
+        </div>
+        <p class="input-hint">Minimum 6 characters. Latin letters and digits only.</p>
       </div>
     </div>
-    
-    <!-- Not Found State -->
-    <div class="trace-not-found" id="trace-not-found" style="display: none;">
-      <div class="status-badge not-found">NOT FOUND</div>
-      <p class="not-found-text">ЗАПИСЬ НЕ НАЙДЕНА</p>
-      <p class="not-found-subtext">Предоставленный индекс не зарегистрирован.</p>
-    </div>
-    
-    <!-- Error State -->
-    <div class="trace-error" id="trace-error" style="display: none;">
-      <div class="status-badge error">ERROR</div>
-      <p class="error-text">Connection error</p>
-      <p class="error-subtext">Please try again later</p>
-    </div>
-    
-  </div>
-</section>
+  </section>
 
-<!-- TRACE Info Section -->
-<section class="trace-info-section fade-in">
-  <div class="trace-info-container">
-    <h2 class="info-title">ABOUT TRACE</h2>
-    <p class="info-text">TRACE is a verification system that confirms the existence of a record in the PASYAKIN SYSTEM registry.</p>
-    <p class="info-text">Each registered object receives a unique index that can be used to verify its authenticity.</p>
-  </div>
-</section>
+  <!-- Example Indices -->
+  <section class="trace-examples-section fade-in">
+    <p class="examples-label">Example indices:</p>
+    <div class="examples-container">
+      <div class="example-chip inactive" data-index="VIA.IT.II.210-0871">
+        VIA.IT.II.210-0871
+      </div>
+      <div class="example-chip inactive" data-index="ARTE.FIO-3906">
+        ARTE.FIO-3906
+      </div>
+      <div class="example-chip active" data-index="COLLECTA.USC-0005">
+        COLLECTA.USC-0005
+      </div>
+    </div>
+  </section>
+
+  <!-- TRACE Result Section (Hidden by default) -->
+  <section class="trace-result-section fade-in" id="trace-result" style="display: none;">
+    <div class="trace-result-container">
+
+      <!-- Found State -->
+      <div class="trace-found" id="trace-found" style="display: none;">
+        <h2 class="result-title">TRACE RESULT</h2>
+        <p class="result-message">Registry entry verified</p>
+        <p class="result-status">ENTRY FOUND</p>
+
+        <!-- Results Table -->
+        <div class="results-table-container">
+          <table class="results-table">
+            <tbody>
+              <tr>
+                <td class="table-label">INDEX</td>
+                <td class="table-value" id="result-index">—</td>
+              </tr>
+              <tr>
+                <td class="table-label">OBJECT</td>
+                <td class="table-value" id="result-object">—</td>
+              </tr>
+              <tr>
+                <td class="table-label">MASTER</td>
+                <td class="table-value" id="result-master">—</td>
+              </tr>
+              <tr>
+                <td class="table-label">REGISTRY</td>
+                <td class="table-value" id="result-registry">—</td>
+              </tr>
+              <tr>
+                <td class="table-label">DATE</td>
+                <td class="table-value" id="result-date">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="result-actions">
+          <a href="#" class="btn-outline" id="result-view-link">View Object</a>
+          <a href="#" class="btn-primary" id="result-cert-link">Download Certificate</a>
+        </div>
+      </div>
+
+      <!-- Not Found State -->
+      <div class="trace-not-found" id="trace-not-found" style="display: none;">
+        <p class="not-found-title">ЗАПИСЬ НЕ НАЙДЕНА</p>
+        <p class="not-found-text">Предоставленный индекс не зарегистрирован.</p>
+      </div>
+
+      <!-- Error State -->
+      <div class="trace-error" id="trace-error" style="display: none;">
+        <p class="error-title">ERROR</p>
+        <p class="error-text">Connection error</p>
+        <p class="error-subtext">Please try again later</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TRACE Info Section -->
+  <section class="trace-info-section fade-in">
+    <div class="trace-info-container">
+      <h2 class="info-title">ABOUT TRACE</h2>
+      <p class="info-text">TRACE verifies the existence of a registry entry.</p>
+      <p class="info-text">It does not display the object itself.</p>
+    </div>
+  </section>
+</div>
 
 <script>
   function initTracePage() {
@@ -108,6 +158,17 @@
       verifyTrace(indexFromUrl);
     }
 
+    // Click on example chips
+    document.querySelectorAll('.example-chip').forEach(chip => {
+      chip.addEventListener('click', function() {
+        const index = this.getAttribute('data-index');
+        if (index) {
+          traceInput.value = index;
+          verifyTrace(index);
+        }
+      });
+    });
+
     traceSubmit.addEventListener('click', function() {
       const index = traceInput.value.trim();
       verifyTrace(index);
@@ -125,6 +186,12 @@
         alert('Index must be at least 6 characters');
         return;
       }
+
+      // Hide result section first
+      traceResult.style.display = 'none';
+      traceFound.style.display = 'none';
+      traceNotFound.style.display = 'none';
+      traceError.style.display = 'none';
 
       // Show loading state
       traceSubmit.disabled = true;
@@ -145,6 +212,7 @@
           if (data.status === 'APPROVED') {
             traceFound.style.display = 'block';
             // Update result fields
+            const indexEl = document.getElementById('result-index');
             const objEl = document.getElementById('result-object');
             const masterEl = document.getElementById('result-master');
             const registryEl = document.getElementById('result-registry');
@@ -156,6 +224,7 @@
             if (masterEl) masterEl.textContent = data.master || '—';
             if (registryEl) registryEl.textContent = data.registry || '—';
             if (dateEl) dateEl.textContent = data.date || '—';
+            if (indexEl) indexEl.textContent = data.unique_code || '—';
             if (viewLink) viewLink.href = '/registry/' + index;
             if (certLink) certLink.href = '/trace/' + index + '/certificate';
           } else {

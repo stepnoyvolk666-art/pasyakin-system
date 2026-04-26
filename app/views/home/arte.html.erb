@@ -44,79 +44,6 @@
             font-weight: 400;
         }
 
-        /* ── Header ── */
-        .header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 60px;
-            height: 60px;
-            border-bottom: 1px solid #ddd;
-            background: #F1F1F1;
-        }
-
-        .header-logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-        }
-
-        .logo-icon {
-            width: 32px;
-            height: 32px;
-        }
-
-        .logo-name {
-            font-family: 'Maven Pro', sans-serif;
-            font-size: 14px;
-            font-weight: 400;
-            color: #333;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-
-        .header-nav {
-            display: flex;
-            align-items: center;
-            gap: 36px;
-        }
-
-        .nav-link {
-            font-family: 'Maven Pro', sans-serif;
-            font-size: 13px;
-            font-weight: 400;
-            color: #666;
-            text-decoration: none;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-        }
-
-        .nav-link:hover { color: #333; }
-        .nav-link.active { color: #333; }
-
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 24px;
-        }
-
-        .header-actions a {
-            font-family: 'Maven Pro', sans-serif;
-            font-size: 13px;
-            color: #666;
-            text-decoration: none;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-        }
-
-        .lang-switch {
-            font-family: 'Maven Pro', sans-serif;
-            font-size: 13px;
-            color: #999;
-            letter-spacing: 0.5px;
-        }
-
         /* ── Hero ── */
         .hero {
             max-width: 941px;
@@ -286,19 +213,6 @@
         }
 
         @media (max-width: 768px) {
-            .header {
-                flex-direction: column;
-                gap: 15px;
-                padding: 15px 20px;
-                height: auto;
-            }
-
-            .header-nav {
-                gap: 15px;
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-
             .hero-heading {
                 flex-direction: column;
                 gap: 10px;
@@ -330,28 +244,6 @@
     </style>
 </head>
 <body>
-
-    <!-- Header -->
-    <header class="header">
-        <a href="#" class="header-logo">
-            <svg class="logo-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="16" cy="16" r="15" stroke="#919190" stroke-width="1" stroke-dasharray="2 2"/>
-                <path d="M10 16L14 20L22 12" stroke="#919190" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <span class="logo-name">PASYAKIN SYSTEM</span>
-        </a>
-        <nav class="header-nav">
-            <a href="#" class="nav-link">VIA</a>
-            <a href="#" class="nav-link active">ARTE</a>
-            <a href="#" class="nav-link">COLLECTA</a>
-            <a href="#" class="nav-link">PROBATUM</a>
-            <a href="#" class="nav-link">CONTACT</a>
-        </nav>
-        <div class="header-actions">
-            <a href="#">| TRACE</a>
-            <span class="lang-switch">RU | EN</span>
-        </div>
-    </header>
 
     <!-- Hero -->
     <section class="hero">

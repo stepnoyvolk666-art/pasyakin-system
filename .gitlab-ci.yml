@@ -4,7 +4,7 @@ stages:
   - migrate
 
 variables:
-  IMAGE_REGISTRY: "youdo.cr.cloud.ru"
+  IMAGE_REGISTRY: "https://youdo.cr.cloud.ru"
   IMAGE_NAME: "pasyakin-system"
   IMAGE_FULL_PATH: "${IMAGE_REGISTRY}/${IMAGE_NAME}"
   K8S_NAMESPACE: "pasyakin-system"

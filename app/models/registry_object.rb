@@ -46,8 +46,6 @@ class RegistryObject < ApplicationRecord
   def photo_url
     if photo_files.attached?
       Rails.application.routes.url_helpers.rails_storage_proxy_url(photo_files.first, only_path: true)
-    elsif photo.present?
-      photo
     else
       nil
     end
@@ -89,7 +87,7 @@ class RegistryObject < ApplicationRecord
   end
 
   def has_photos?
-    photo_files.attached? || photo.present?
+    photo_files.attached?
   end
 
   # Методы для модерации

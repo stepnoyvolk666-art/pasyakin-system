@@ -1,28 +1,83 @@
-<!-- Registry Object Detail Page -->
-<section class="object-detail-header fade-in">
-  <div class="object-detail-content">
-    <div class="object-detail-left">
-      <!-- Photo Gallery -->
-      <div class="object-detail-photo">
+<!-- Registry Object Detail Page - Figma Design -->
+<div class="registry-show-page">
+  <!-- Header Section -->
+  <div class="registry-header">
+    <div class="registry-header-content">
+      <div class="registry-logo-section">
+        <img src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/dG9IaIEeMr/2oz7oaje_expires_30_days.png" alt="Logo" class="registry-logo">
+        <div class="registry-brand">
+          <span class="brand-text">PASYAKIN SYSTEM</span>
+        </div>
+      </div>
+      <div class="registry-subtitle">
+        <span class="subtitle-text">House of Masters</span>
+      </div>
+      <div class="registry-title-section">
+        <div class="title-divider-top"></div>
+        <div class="title-content">
+          <h1 class="registry-title">OBJECT PASSPORT</h1>
+          <span class="registry-subtitle-text">Registry record</span>
+        </div>
+        <div class="title-divider-bottom"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Registry Info Section -->
+  <div class="registry-info-section">
+    <div class="registry-info-content">
+      <div class="info-row">
+        <div class="info-divider"></div>
+        <div class="info-item">
+          <span class="info-label">Registry INDEX</span>
+          <span class="info-value"><%= @object.registry_index %></span>
+        </div>
+        <div class="info-divider"></div>
+      </div>
+      
+      <div class="info-row">
+        <div class="info-divider"></div>
+        <div class="info-item">
+          <span class="info-label">System Level</span>
+          <span class="info-value"><%= @object.system_tag %></span>
+        </div>
+        <div class="info-divider"></div>
+      </div>
+      
+      <div class="info-row">
+        <div class="info-divider"></div>
+        <div class="info-item">
+          <span class="info-label">Registry</span>
+          <span class="info-value">COLLECTA</span>
+        </div>
+        <div class="info-divider"></div>
+      </div>
+      
+      <div class="info-row">
+        <div class="info-divider"></div>
+        <div class="info-item">
+          <span class="info-label">Registration Date</span>
+          <span class="info-value"><%= @object.registry_date.presence || @object.created_at.strftime("%d %B %Y") %></span>
+        </div>
+        <div class="info-divider"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Object Section -->
+  <div class="object-section">
+    <div class="object-content">
+      <div class="section-header">
+        <div class="header-divider-left"></div>
+        <span class="section-title">OBJECT</span>
+        <div class="header-divider-right"></div>
+      </div>
+      <div class="object-detail">
+        <h2 class="object-name"><%= @object.name %></h2>
         <% if @object.has_photos? %>
-          <div class="photo-gallery">
-            <div class="photo-gallery-main">
-              <div class="main-photo" id="main-photo">
-                <%= image_tag @object.photo_urls(:large).first, alt: @object.name, id: 'main-photo-img' %>
-              </div>
-            </div>
-            <% if @object.photo_files.count > 1 %>
-              <div class="photo-gallery-thumbs">
-                <% @object.photo_urls(:thumb).each_with_index do |url, i| %>
-                  <div class="photo-thumb <%= 'active' if i == 0 %>" data-index="<%= i %>" data-full="<%= @object.photo_urls(:large)[i] %>">
-                    <%= image_tag url, alt: "#{@object.name} #{i + 1}" %>
-                  </div>
-                <% end %>
-              </div>
-            <% end %>
-          </div>
+          <img src="<%= @object.photo_url %>" alt="<%= @object.name %>" class="object-photo">
         <% else %>
-          <div class="photo-large-placeholder">
+          <div class="photo-placeholder">
             <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
               <rect width="80" height="80" fill="#E8E8E8"/>
               <circle cx="40" cy="30" r="10" fill="#D0D0D0"/>
@@ -32,113 +87,482 @@
         <% end %>
       </div>
     </div>
+  </div>
 
-    <div class="object-detail-right">
-      <h1 class="object-detail-name"><%= @object.name %></h1>
-      <p class="object-detail-index"><%= @object.registry_index %></p>
-
-      <div class="object-detail-grid">
-        <div class="detail-row">
-          <span class="detail-label">OBJECT</span>
-          <span class="detail-value"><%= @object.name %></span>
+  <!-- Master Section -->
+  <div class="master-section">
+    <div class="master-content">
+      <div class="section-header">
+        <div class="header-divider-left"></div>
+        <span class="section-title">MASTER</span>
+        <div class="header-divider-right"></div>
+      </div>
+      
+      <% if @object.master.present? %>
+        <div class="master-name">
+          <span class="master-name-text"><%= @object.master.name %></span>
         </div>
-        <% if @object.master.present? %>
-        <div class="detail-row">
-          <span class="detail-label">MASTER</span>
-          <span class="detail-value"><%= @object.master.name %></span>
-        </div>
-        <% end %>
+      <% end %>
+      
+      <div class="master-details">
         <div class="detail-row">
           <span class="detail-label">FORM</span>
-          <span class="detail-value"><%= @object.series %></span>
+          <span class="detail-value"><%= @object.form.presence || '—' %></span>
         </div>
         <div class="detail-row">
-          <span class="detail-label">ORIGIN</span>
-          <span class="detail-value"><%= @object.origin %></span>
+          <span class="detail-label">Material</span>
+          <span class="detail-value"><%= @object.material.presence || '—' %></span>
         </div>
         <div class="detail-row">
-          <span class="detail-label">MATERIAL</span>
-          <span class="detail-value"><%= @object.material %></span>
+          <span class="detail-label">Manufacturing method</span>
+          <span class="detail-value"><%= @object.description.presence || '—' %></span>
         </div>
         <div class="detail-row">
-          <span class="detail-label">YEAR</span>
-          <span class="detail-value"><%= @object.year %></span>
+          <span class="detail-label">Series</span>
+          <span class="detail-value"><%= @object.series.presence || '—' %></span>
         </div>
-        <div class="detail-row">
-          <span class="detail-label">SERIES</span>
-          <span class="detail-value"><%= @object.series %></span>
-        </div>
-        <div class="detail-row">
-          <span class="detail-label">REGISTRY DATA</span>
-          <span class="detail-value"><%= @object.created_at.strftime("%d %B %Y") %></span>
-        </div>
-        <% if @object.unique_code.present? %>
-        <div class="detail-row">
-          <span class="detail-label">UNIQUE CODE</span>
-          <span class="detail-value"><%= @object.formatted_unique_code %></span>
-        </div>
-        <% end %>
       </div>
-
-      <% if @object.trace.present? %>
-      <div class="trace-verification-block">
-        <h3 class="trace-title">TRACE VERIFICATION</h3>
-        <div class="trace-status">
-          <span class="status-badge <%= @object.trace.status.downcase %>"><%= @object.trace.status %></span>
-        </div>
-        <a href="/trace/<%= @object.registry_index %>" class="verify-link">Verify Certificate →</a>
-      </div>
-      <% end %>
     </div>
   </div>
-</section>
 
-<!-- QR Code Section -->
-<section class="object-qr-section fade-in">
-  <div class="qr-container">
-    <div class="qr-code">
-      <%
-        require 'rqrcode'
-        qr_url = "https://pasyakin-system.stepnoy-volk.ru/trace/#{@object.registry_index}"
-        qr = RQRCode::QRCode.new(qr_url)
-        qr_svg = qr.as_svg(module_size: 6, shape_rendering: 'crispEdges', color: '000', fill: 'fff')
-      %>
-      <%= raw qr_svg %>
+  <!-- Origin Section -->
+  <div class="origin-section">
+    <div class="origin-content">
+      <div class="section-header">
+        <div class="header-divider-left"></div>
+        <span class="section-title">ORIGIN</span>
+        <div class="header-divider-right"></div>
+      </div>
+      
+      <div class="origin-details">
+        <div class="origin-item">
+          <span class="origin-label">Country</span>
+          <span class="origin-value"><%= @object.origin.presence || '—' %></span>
+        </div>
+        <div class="origin-item">
+          <span class="origin-label">City</span>
+          <span class="origin-value"><%= @object.master&.location.presence || '—' %></span>
+        </div>
+        <div class="origin-item">
+          <span class="origin-label">Workshop</span>
+          <span class="origin-value"><%= @object.master&.workshop_name.presence || '—' %></span>
+        </div>
+      </div>
     </div>
-    <p class="qr-note">Scan to verify authenticity</p>
   </div>
-</section>
 
-<!-- Certificate Download -->
-<section class="certificate-section fade-in">
-  <div class="certificate-container">
-    <h2 class="certificate-title">CERTIFICATE</h2>
-    <p class="certificate-note">Download official registry certificate</p>
-    <a href="/trace/<%= @object.registry_index %>/certificate" class="download-btn">
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-        <path d="M10 3 L10 12 M10 12 L7 9 M10 12 L13 9" stroke="#000" stroke-width="1.5"/>
-        <rect x="4" y="14" width="12" height="3" fill="#000"/>
-      </svg>
-      Download PDF Certificate
-    </a>
+  <!-- Registry Data Section -->
+  <div class="registry-data-section">
+    <div class="registry-data-content">
+      <div class="registry-data-header">
+        <span class="registry-data-title">REGISTRY DATA</span>
+        <span class="registry-data-date"><%= @object.registry_date.presence || @object.created_at.strftime("%d %B %Y") %></span>
+      </div>
+    </div>
   </div>
-</section>
 
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-    // Photo gallery thumbnails
-    const thumbs = document.querySelectorAll('.photo-thumb');
-    const mainPhotoImg = document.getElementById('main-photo-img');
-    
-    thumbs.forEach(thumb => {
-      thumb.addEventListener('click', function() {
-        const fullUrl = this.dataset.full;
-        if (fullUrl && mainPhotoImg) {
-          mainPhotoImg.src = fullUrl;
-          thumbs.forEach(t => t.classList.remove('active'));
-          this.classList.add('active');
-        }
-      });
-    });
-  });
-</script>
+  <!-- TRACE Verification Section -->
+  <div class="trace-section">
+    <div class="trace-content">
+      <div class="trace-info">
+        <span class="trace-label">TRACE</span>
+        <span class="trace-sublabel">verification:</span>
+        <a href="/trace/<%= @object.registry_index %>" class="trace-link">
+          pasyakinsystem.com/trace/<%= @object.registry_index %>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Registry Show Page - Figma Design */
+  .registry-show-page {
+    background: #ffffff;
+    font-family: 'Maven Pro', 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  /* Header Section */
+  .registry-header {
+    background: #f1f1f1;
+    padding: 46px 0;
+    display: flex;
+    align-items: center;
+  }
+
+  .registry-header-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 467px;
+    margin: 0 auto;
+  }
+
+  .registry-logo-section {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    gap: 12px;
+  }
+
+  .registry-logo {
+    width: 42px;
+    height: 42px;
+    object-fit: fill;
+  }
+
+  .registry-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0 2px;
+  }
+
+  .brand-text {
+    color: #656565;
+    font-size: 24px;
+  }
+
+  .registry-subtitle {
+    margin-bottom: 33px;
+  }
+
+  .subtitle-text {
+    color: #666565;
+    font-size: 18px;
+  }
+
+  .registry-title-section {
+    margin-bottom: 19px;
+  }
+
+  .title-divider-top {
+    width: 100%;
+    height: 1px;
+    background: #656565;
+    margin-bottom: 9px;
+  }
+
+  .title-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+
+  .registry-title {
+    color: #656565;
+    font-size: 32px;
+    font-weight: 400;
+    margin: 0;
+  }
+
+  .registry-subtitle-text {
+    color: #656565;
+    font-size: 14px;
+  }
+
+  .title-divider-bottom {
+    width: 100%;
+    height: 1px;
+    background: #656565;
+  }
+
+  /* Registry Info Section */
+  .registry-info-section {
+    padding: 0 169px;
+    margin-bottom: 7px;
+  }
+
+  .registry-info-content {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .info-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 5px;
+    gap: 44px;
+  }
+
+  .info-divider {
+    flex: 1;
+    height: 1px;
+    background: #CFD2D5;
+  }
+
+  .info-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .info-label {
+    color: #000000;
+    font-size: 14px;
+  }
+
+  .info-value {
+    color: #1E1E1E;
+    font-size: 20px;
+    font-weight: 500;
+  }
+
+  /* Object Section */
+  .object-section {
+    padding: 0 169px;
+    margin-bottom: 7px;
+  }
+
+  .object-content {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 13px;
+  }
+
+  .header-divider-left {
+    flex: 1;
+    height: 1px;
+    background: #666565;
+    margin-right: 17px;
+  }
+
+  .section-title {
+    color: #666565;
+    font-size: 16px;
+    margin-right: 17px;
+  }
+
+  .header-divider-right {
+    flex: 1;
+    height: 1px;
+    background: #666565;
+  }
+
+  .object-detail {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .object-name {
+    color: #000000;
+    font-size: 24px;
+    font-weight: 400;
+    margin: 12px 0 0 0;
+    flex: 1;
+  }
+
+  .object-photo {
+    width: 165px;
+    height: 170px;
+    object-fit: fill;
+  }
+
+  .photo-placeholder {
+    width: 165px;
+    height: 170px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f5f5f5;
+  }
+
+  /* Master Section */
+  .master-section {
+    padding: 0 169px;
+    margin-bottom: 7px;
+  }
+
+  .master-content {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .master-name {
+    margin-bottom: 11px;
+  }
+
+  .master-name-text {
+    color: #000000;
+    font-size: 16px;
+  }
+
+  .master-details {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .detail-row {
+    display: flex;
+    align-items: center;
+    gap: 46px;
+  }
+
+  .detail-label {
+    color: #000000;
+    font-size: 14px;
+    width: 100px;
+  }
+
+  .detail-value {
+    color: #000000;
+    font-size: 14px;
+  }
+
+  /* Origin Section */
+  .origin-section {
+    padding: 0 169px;
+    margin-bottom: 11px;
+  }
+
+  .origin-content {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .origin-details {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .origin-item {
+    display: flex;
+    align-items: center;
+    gap: 43px;
+  }
+
+  .origin-label {
+    color: #000000;
+    font-size: 14px;
+  }
+
+  .origin-value {
+    color: #000000;
+    font-size: 14px;
+  }
+
+  /* Registry Data Section */
+  .registry-data-section {
+    padding: 0 169px;
+    margin-bottom: 11px;
+  }
+
+  .registry-data-content {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .registry-data-header {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .registry-data-title {
+    color: #000000;
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+
+  .registry-data-date {
+    color: #000000;
+    font-size: 16px;
+  }
+
+  /* TRACE Section */
+  .trace-section {
+    padding: 0 169px;
+  }
+
+  .trace-content {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .trace-info {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .trace-label {
+    color: #000000;
+    font-size: 16px;
+  }
+
+  .trace-sublabel {
+    color: #000000;
+    font-size: 12px;
+  }
+
+  .trace-link {
+    color: #656565;
+    font-size: 12px;
+    text-decoration: none;
+  }
+
+  .trace-link:hover {
+    text-decoration: underline;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .registry-header-content,
+    .registry-info-section,
+    .object-section,
+    .master-section,
+    .origin-section,
+    .registry-data-section,
+    .trace-section {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    .registry-header-content {
+      max-width: 100%;
+    }
+
+    .registry-logo-section {
+      margin-left: 0;
+    }
+
+    .registry-title-section {
+      margin-bottom: 10px;
+    }
+
+    .registry-title {
+      font-size: 24px;
+    }
+
+    .info-row,
+    .master-details,
+    .origin-details,
+    .detail-row {
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .object-detail {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .object-name {
+      margin-left: 0;
+      text-align: center;
+    }
+
+    .section-header {
+      margin-bottom: 10px;
+    }
+  }
+</style>

@@ -84,8 +84,8 @@ class CertificateGenerator
         move_down 8
 
         master_name = obj.master&.name || 'Unknown'
-        master_company = obj.master&.company || ''
-        master_display = master_company.empty? ? master_name : "#{master_name} / #{master_company}"
+        master_workshop = obj.master&.workshop_name.presence || obj.master&.location.presence || ''
+        master_display = master_workshop.empty? ? master_name : "#{master_name} / #{master_workshop}"
         reg_date = obj.reviewed_at || obj.created_at
         date_str = reg_date ? reg_date.strftime("%d %B %Y") : 'N/A'
 

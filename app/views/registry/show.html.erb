@@ -4,21 +4,24 @@
   <div class="registry-header">
     <div class="registry-header-content">
       <div class="registry-logo-section">
-        <img src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/dG9IaIEeMr/2oz7oaje_expires_30_days.png" alt="Logo" class="registry-logo">
+        <img src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/dG9IaIEeMr/7m19sc0w_expires_30_days.png" alt="Logo" class="registry-logo">
         <div class="registry-brand">
           <span class="brand-text">PASYAKIN SYSTEM</span>
         </div>
+        <div class="registry-logo-spacer"></div>
       </div>
       <div class="registry-subtitle">
         <span class="subtitle-text">House of Masters</span>
       </div>
       <div class="registry-title-section">
-        <div class="title-divider-top"></div>
         <div class="title-content">
-          <h1 class="registry-title">OBJECT PASSPORT</h1>
-          <span class="registry-subtitle-text">Registry record</span>
+          <div class="title-divider-top"></div>
+          <div class="title-main">
+            <h1 class="registry-title">OBJECT PASSPORT</h1>
+            <span class="registry-subtitle-text">Registry record</span>
+          </div>
+          <div class="title-divider-bottom"></div>
         </div>
-        <div class="title-divider-bottom"></div>
       </div>
     </div>
   </div>
@@ -31,33 +34,34 @@
         <div class="info-item">
           <span class="info-label">Registry INDEX</span>
           <span class="info-value"><%= @object.registry_index %></span>
+          <div class="info-spacer"></div>
         </div>
         <div class="info-divider"></div>
       </div>
-      
       <div class="info-row">
         <div class="info-divider"></div>
         <div class="info-item">
           <span class="info-label">System Level</span>
-          <span class="info-value"><%= @object.system_tag %></span>
+          <span class="info-value"><%= @object.system_tag.presence || '—' %></span>
         </div>
+        <div class="info-spacer-right"></div>
         <div class="info-divider"></div>
       </div>
-      
       <div class="info-row">
         <div class="info-divider"></div>
         <div class="info-item">
-          <span class="info-label">Registry</span>
+          <span class="info-label">Registory</span>
           <span class="info-value">COLLECTA</span>
         </div>
+        <div class="info-spacer-right"></div>
         <div class="info-divider"></div>
       </div>
-      
       <div class="info-row">
         <div class="info-divider"></div>
         <div class="info-item">
           <span class="info-label">Registration Date</span>
-          <span class="info-value"><%= @object.registry_date.presence || @object.created_at.strftime("%d %B %Y") %></span>
+          <span class="info-value"><%= (@object.reviewed_at || @object.created_at).strftime("%d %B %Y") %></span>
+          <div class="info-spacer-right"></div>
         </div>
         <div class="info-divider"></div>
       </div>
@@ -73,19 +77,20 @@
         <div class="header-divider-right"></div>
       </div>
       <div class="object-detail">
-        <h2 class="object-name"><%= @object.name %></h2>
+        <span class="object-name"><%= @object.name %></span>
         <% if @object.has_photos? %>
           <img src="<%= @object.photo_url %>" alt="<%= @object.name %>" class="object-photo">
         <% else %>
           <div class="photo-placeholder">
-            <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
-              <rect width="80" height="80" fill="#E8E8E8"/>
-              <circle cx="40" cy="30" r="10" fill="#D0D0D0"/>
-              <path d="M20 60 C20 50 30 43 40 43 C50 43 60 50 60 60" fill="#D0D0D0"/>
+            <svg width="165" height="170" viewBox="0 0 165 170" fill="none">
+              <rect width="165" height="170" fill="#E8E8E8"/>
+              <circle cx="82.5" cy="65" r="20" fill="#D0D0D0"/>
+              <path d="M32.5 135 C32.5 115 62.5 100 82.5 100 C102.5 100 132.5 115 132.5 135" fill="#D0D0D0"/>
             </svg>
           </div>
         <% end %>
       </div>
+      <div class="object-divider"></div>
     </div>
   </div>
 
@@ -97,71 +102,59 @@
         <span class="section-title">MASTER</span>
         <div class="header-divider-right"></div>
       </div>
-      
       <% if @object.master.present? %>
         <div class="master-name">
           <span class="master-name-text"><%= @object.master.name %></span>
         </div>
       <% end %>
-      
-      <div class="master-details">
-        <div class="detail-row">
-          <span class="detail-label">FORM</span>
-          <span class="detail-value"><%= @object.form.presence || '—' %></span>
-        </div>
-        <div class="detail-row">
-          <span class="detail-label">Material</span>
-          <span class="detail-value"><%= @object.material.presence || '—' %></span>
-        </div>
-        <div class="detail-row">
-          <span class="detail-label">Manufacturing method</span>
-          <span class="detail-value"><%= @object.description.presence || '—' %></span>
-        </div>
-        <div class="detail-row">
-          <span class="detail-label">Series</span>
-          <span class="detail-value"><%= @object.series.presence || '—' %></span>
-        </div>
+      <div class="master-divider"></div>
+      <div class="master-row">
+        <span class="master-label">FORM</span>
+        <span class="master-label">Material</span>
       </div>
+      <div class="master-row">
+        <span class="master-label">Manufacturing method</span>
+        <span class="master-value"><%= @object.description.presence || '—' %></span>
+      </div>
+      <div class="master-row">
+        <span class="master-label">Series</span>
+        <span class="master-value"><%= @object.series.presence || '—' %></span>
+      </div>
+      <div class="master-divider"></div>
     </div>
   </div>
 
   <!-- Origin Section -->
   <div class="origin-section">
-    <div class="origin-content">
-      <div class="section-header">
-        <div class="header-divider-left"></div>
-        <span class="section-title">ORIGIN</span>
-        <div class="header-divider-right"></div>
-      </div>
-      
-      <div class="origin-details">
-        <div class="origin-item">
-          <span class="origin-label">Country</span>
-          <span class="origin-value"><%= @object.origin.presence || '—' %></span>
-        </div>
-        <div class="origin-item">
-          <span class="origin-label">City</span>
-          <span class="origin-value"><%= @object.master&.location.presence || '—' %></span>
-        </div>
-        <div class="origin-item">
-          <span class="origin-label">Workshop</span>
-          <span class="origin-value"><%= @object.master&.workshop_name.presence || '—' %></span>
-        </div>
-      </div>
+    <div class="section-header">
+      <div class="header-divider-left"></div>
+      <span class="section-title">ORIGIN</span>
+      <div class="header-divider-right"></div>
     </div>
   </div>
 
-  <!-- Registry Data Section -->
-  <div class="registry-data-section">
-    <div class="registry-data-content">
-      <div class="registry-data-header">
-        <span class="registry-data-title">REGISTRY DATA</span>
-        <span class="registry-data-date"><%= @object.registry_date.presence || @object.created_at.strftime("%d %B %Y") %></span>
+  <!-- Origin Details -->
+  <div class="origin-details-section">
+    <div class="origin-details-content">
+      <div class="origin-labels">
+        <span class="origin-label">Country</span>
+        <span class="origin-label">City</span>
+        <span class="origin-label">Workshop</span>
       </div>
+      <div class="origin-values">
+        <span class="origin-value"><%= @object.origin.presence || '—' %></span>
+        <span class="origin-value"><%= @object.master&.location.presence || '—' %></span>
+        <img src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/dG9IaIEeMr/9eojxviv_expires_30_days.png" alt="Workshop" class="workshop-logo">
+        <span class="origin-value"><%= @object.master&.workshop_name.presence || '—' %></span>
+      </div>
+      <div class="origin-divider-top"></div>
+      <span class="registry-data-title">REGISTRY DATA</span>
+      <span class="registry-data-date"><%= (@object.reviewed_at || @object.created_at).strftime("%d %B %Y") %></span>
+      <div class="origin-divider-bottom"></div>
     </div>
   </div>
 
-  <!-- TRACE Verification Section -->
+  <!-- TRACE Section -->
   <div class="trace-section">
     <div class="trace-content">
       <div class="trace-info">
@@ -171,7 +164,21 @@
           pasyakinsystem.com/trace/<%= @object.registry_index %>
         </a>
       </div>
+      <div class="trace-divider"></div>
     </div>
+  </div>
+</div>
+
+<!-- QR Code Section -->
+<div class="qr-section">
+  <div class="qr-content">
+    <span class="qr-title">Scan to view certificate</span>
+    <div class="qr-code">
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=<%= url_for(controller: 'registry', action: 'show', id: @object.registry_index, only_path: false) %>" alt="QR Code">
+    </div>
+    <a href="/registry/<%= @object.registry_index %>" class="qr-link">
+      View certificate on website
+    </a>
   </div>
 </div>
 
@@ -179,7 +186,7 @@
   /* Registry Show Page - Figma Design */
   .registry-show-page {
     background: #ffffff;
-    font-family: 'Maven Pro', 'Helvetica Neue', Arial, sans-serif;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   }
 
   /* Header Section */
@@ -193,7 +200,7 @@
   .registry-header-content {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     width: 100%;
     max-width: 467px;
     margin: 0 auto;
@@ -203,6 +210,7 @@
     display: flex;
     align-items: center;
     margin-bottom: 15px;
+    margin-left: 169px;
     gap: 12px;
   }
 
@@ -216,7 +224,8 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    padding: 0 2px;
+    padding-left: 2px;
+    padding-right: 2px;
   }
 
   .brand-text {
@@ -224,7 +233,15 @@
     font-size: 24px;
   }
 
+  .registry-logo-spacer {
+    width: 42px;
+    height: 42px;
+  }
+
   .registry-subtitle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     margin-bottom: 33px;
   }
 
@@ -234,17 +251,26 @@
   }
 
   .registry-title-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     margin-bottom: 19px;
   }
 
+  .title-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
   .title-divider-top {
-    width: 100%;
+    width: 467px;
     height: 1px;
     background: #656565;
     margin-bottom: 9px;
   }
 
-  .title-content {
+  .title-main {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -264,15 +290,16 @@
   }
 
   .title-divider-bottom {
-    width: 100%;
+    width: 467px;
     height: 1px;
     background: #656565;
   }
 
   /* Registry Info Section */
   .registry-info-section {
-    padding: 0 169px;
-    margin-bottom: 7px;
+    padding-left: 169px;
+    padding-right: 169px;
+    margin-bottom: 8px;
   }
 
   .registry-info-content {
@@ -283,8 +310,7 @@
   .info-row {
     display: flex;
     align-items: center;
-    margin-bottom: 5px;
-    gap: 44px;
+    margin-bottom: 4px;
   }
 
   .info-divider {
@@ -307,12 +333,22 @@
   .info-value {
     color: #1E1E1E;
     font-size: 20px;
-    font-weight: 500;
+  }
+
+  .info-spacer {
+    width: 104px;
+    height: 24px;
+  }
+
+  .info-spacer-right {
+    width: 122px;
+    height: 24px;
   }
 
   /* Object Section */
   .object-section {
-    padding: 0 169px;
+    padding-left: 169px;
+    padding-right: 169px;
     margin-bottom: 7px;
   }
 
@@ -328,7 +364,7 @@
   }
 
   .header-divider-left {
-    flex: 1;
+    width: 185px;
     height: 1px;
     background: #666565;
     margin-right: 17px;
@@ -341,7 +377,7 @@
   }
 
   .header-divider-right {
-    flex: 1;
+    width: 185px;
     height: 1px;
     background: #666565;
   }
@@ -349,6 +385,7 @@
   .object-detail {
     display: flex;
     align-items: flex-start;
+    margin-left: 23px;
     gap: 20px;
   }
 
@@ -356,8 +393,8 @@
     color: #000000;
     font-size: 24px;
     font-weight: 400;
-    margin: 12px 0 0 0;
-    flex: 1;
+    margin-top: 12px;
+    margin-right: 101px;
   }
 
   .object-photo {
@@ -369,15 +406,19 @@
   .photo-placeholder {
     width: 165px;
     height: 170px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #f5f5f5;
+  }
+
+  .object-divider {
+    width: 467px;
+    height: 2px;
+    background: #CFD2D5;
+    margin-left: 1px;
   }
 
   /* Master Section */
   .master-section {
-    padding: 0 169px;
+    padding-left: 169px;
+    padding-right: 169px;
     margin-bottom: 7px;
   }
 
@@ -387,7 +428,9 @@
   }
 
   .master-name {
+    padding-bottom: 1px;
     margin-bottom: 11px;
+    margin-left: 146px;
   }
 
   .master-name-text {
@@ -395,50 +438,53 @@
     font-size: 16px;
   }
 
-  .master-details {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+  .master-divider {
+    width: 467px;
+    height: 1px;
+    background: #CFD2D5;
   }
 
-  .detail-row {
+  .master-row {
     display: flex;
     align-items: center;
-    gap: 46px;
+    margin-bottom: 16px;
   }
 
-  .detail-label {
+  .master-label {
     color: #000000;
     font-size: 14px;
-    width: 100px;
   }
 
-  .detail-value {
+  .master-value {
     color: #000000;
     font-size: 14px;
   }
 
   /* Origin Section */
   .origin-section {
-    padding: 0 169px;
+    padding-left: 169px;
+    padding-right: 169px;
     margin-bottom: 11px;
   }
 
-  .origin-content {
+  /* Origin Details Section */
+  .origin-details-section {
+    padding-left: 169px;
+    padding-right: 169px;
+    margin-bottom: 4px;
+  }
+
+  .origin-details-content {
     display: flex;
     flex-direction: column;
   }
 
-  .origin-details {
+  .origin-labels {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     gap: 12px;
-  }
-
-  .origin-item {
-    display: flex;
-    align-items: center;
-    gap: 43px;
+    margin-left: 1px;
   }
 
   .origin-label {
@@ -446,41 +492,55 @@
     font-size: 14px;
   }
 
+  .origin-values {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-left: 147px;
+  }
+
   .origin-value {
     color: #000000;
     font-size: 14px;
   }
 
-  /* Registry Data Section */
-  .registry-data-section {
-    padding: 0 169px;
-    margin-bottom: 11px;
+  .workshop-logo {
+    width: 92px;
+    height: 92px;
+    object-fit: fill;
+    margin-left: 231px;
   }
 
-  .registry-data-content {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .registry-data-header {
-    display: flex;
-    flex-direction: column;
+  .origin-divider-top {
+    width: 379px;
+    height: 1px;
+    background: #656565;
+    margin-bottom: 7px;
   }
 
   .registry-data-title {
     color: #000000;
     font-size: 16px;
-    margin-bottom: 8px;
   }
 
   .registry-data-date {
     color: #000000;
     font-size: 16px;
+    margin-bottom: 9px;
+    margin-left: 147px;
+  }
+
+  .origin-divider-bottom {
+    width: 379px;
+    height: 1px;
+    background: #656565;
   }
 
   /* TRACE Section */
   .trace-section {
-    padding: 0 169px;
+    padding-left: 169px;
+    padding-right: 169px;
   }
 
   .trace-content {
@@ -492,6 +552,7 @@
     display: flex;
     align-items: center;
     gap: 9px;
+    margin-bottom: 9px;
   }
 
   .trace-label {
@@ -514,55 +575,49 @@
     text-decoration: underline;
   }
 
-  /* Responsive */
-  @media (max-width: 768px) {
-    .registry-header-content,
-    .registry-info-section,
-    .object-section,
-    .master-section,
-    .origin-section,
-    .registry-data-section,
-    .trace-section {
-      padding-left: 20px;
-      padding-right: 20px;
-    }
+  .trace-divider {
+    width: 467px;
+    height: 1px;
+    background: #656565;
+  }
 
-    .registry-header-content {
-      max-width: 100%;
-    }
+  /* QR Code Section */
+  .qr-section {
+    background: #ffffff;
+    padding: 40px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
 
-    .registry-logo-section {
-      margin-left: 0;
-    }
+  .qr-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
 
-    .registry-title-section {
-      margin-bottom: 10px;
-    }
+  .qr-title {
+    color: #000000;
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
 
-    .registry-title {
-      font-size: 24px;
-    }
+  .qr-code {
+    margin-bottom: 16px;
+  }
 
-    .info-row,
-    .master-details,
-    .origin-details,
-    .detail-row {
-      flex-direction: column;
-      gap: 8px;
-    }
+  .qr-code img {
+    width: 200px;
+    height: 200px;
+  }
 
-    .object-detail {
-      flex-direction: column;
-      align-items: center;
-    }
+  .qr-link {
+    color: #656565;
+    font-size: 12px;
+    text-decoration: none;
+  }
 
-    .object-name {
-      margin-left: 0;
-      text-align: center;
-    }
-
-    .section-header {
-      margin-bottom: 10px;
-    }
+  .qr-link:hover {
+    text-decoration: underline;
   }
 </style>

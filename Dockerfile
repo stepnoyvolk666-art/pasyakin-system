@@ -12,6 +12,7 @@ RUN apk add --no-cache \
     postgresql-dev \
     git \
     nodejs \
+    npm \
     yarn \
     tzdata \
     vim
@@ -24,18 +25,21 @@ COPY Gemfile Gemfile.lock ./
 
 # Install gems
 RUN bundle config set --local without 'development test' && \
-    bundle install -j4 --retry 3 && \
-    bundle exec bootsnap precompile --gemfile
+    bundle install -j4 --retry 3
 
 # Stage 2: Build assets
 FROM dependencies AS build
 
 # Install additional build dependencies
 RUN apk add --no-cache \
-    postgresql-client
+    postgresql-client \
+    npm
 
 # Copy application code
 COPY . .
+
+# Install npm dependencies
+RUN npm install
 
 # Precompile assets
 ENV RAILS_ENV=production

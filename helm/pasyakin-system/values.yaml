@@ -3,7 +3,7 @@ replicaCount: 1
 image:
   repository: youdo.cr.cloud.ru/pasyakin-system
   pullPolicy: Always
-  tag: "2026.04.06-1"  # Версионирование: YYYY.MM.DD-номер
+  tag: "latest"
 
 imagePullSecrets:
   - name: youdo-registry-secret

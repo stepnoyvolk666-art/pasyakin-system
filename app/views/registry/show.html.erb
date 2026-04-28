@@ -1,557 +1,172 @@
 <!-- Registry Object Detail Page - Figma Design -->
-<div class="registry-show-page">
-  <!-- Header Section -->
-  <div class="registry-header">
-    <div class="registry-header-content">
-      <div class="registry-logo-section">
-        <img src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/dG9IaIEeMr/7m19sc0w_expires_30_days.png" alt="Logo" class="registry-logo">
-        <div class="registry-brand">
-          <span class="brand-text">PASYAKIN SYSTEM</span>
-        </div>
-        <div class="registry-logo-spacer"></div>
+<div class="flex flex-col bg-white">
+  <div class="flex flex-col items-start self-stretch bg-[#F1F1F1] py-[46px]">
+    <!-- Logo Section -->
+    <div class="flex items-center mb-[15px] ml-[169px] gap-3">
+      <img src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/dG9IaIEeMr/7m19sc0w_expires_30_days.png" class="w-[42px] h-[42px] object-fill" alt="Logo">
+      <div class="flex flex-col shrink-0 items-start px-0.5">
+        <span class="text-[#656565] text-2xl">PASYAKIN SYSTEM</span>
       </div>
-      <div class="registry-subtitle">
-        <span class="subtitle-text">House of Masters</span>
-      </div>
-      <div class="registry-title-section">
-        <div class="title-content">
-          <div class="title-divider-top"></div>
-          <div class="title-main">
-            <h1 class="registry-title">OBJECT PASSPORT</h1>
-            <span class="registry-subtitle-text">Registry record</span>
-          </div>
-          <div class="title-divider-bottom"></div>
+      <div class="w-[42px] h-[42px]"></div>
+    </div>
+
+    <!-- Subtitle -->
+    <div class="flex flex-col items-center self-stretch mb-[33px]">
+      <span class="text-[#666565] text-lg">House of Masters</span>
+    </div>
+
+    <!-- Title Section -->
+    <div class="flex flex-col items-center self-stretch mb-[19px]">
+      <div class="flex flex-col items-center">
+        <div class="bg-[#656565] w-[467px] h-[1px] mb-[9px]"></div>
+        <div class="flex flex-col items-center mb-[18px]">
+          <span class="text-[#656565] text-[32px]">OBJECT PASSPORT</span>
+          <span class="text-[#656565] text-sm">Registry record</span>
         </div>
+        <div class="bg-[#656565] w-[467px] h-[1px]"></div>
       </div>
     </div>
-  </div>
 
-  <!-- Registry Info Section -->
-  <div class="registry-info-section">
-    <div class="registry-info-content">
-      <div class="info-label">Registry INDEX</div>
-      <div class="info-value"><%= @object.registry_index %></div>
-      <div class="info-divider"></div>
-      
-      <div class="info-row">
-        <div class="info-label">System Level</div>
-        <div class="info-value"><%= @object.system_tag.presence || '—' %></div>
+    <!-- Registry Info Section -->
+    <div class="flex flex-col items-center self-stretch mb-2">
+      <div class="flex flex-col items-start">
+        <!-- Registry INDEX -->
+        <div class="bg-[#CFD2D5] w-[467px] h-[1px] mb-1"></div>
+        <div class="flex items-center mb-[3px] mx-[1px] gap-11">
+          <span class="text-black text-sm">Registry INDEX</span>
+          <span class="text-[#1E1E1E] text-xl"><%= @object.registry_index %></span>
+          <div class="w-[104px] h-6"></div>
+        </div>
+        <div class="bg-[#CFD2D5] w-[467px] h-[1px] mb-[5px]"></div>
+
+        <!-- System Level -->
+        <div class="flex items-center mb-1 ml-[1px] mr-[287px] gap-[58px]">
+          <span class="text-black text-sm">System Level</span>
+          <span class="text-[#1E1E1E] text-xl"><%= @object.system_tag.presence || '—' %></span>
+        </div>
+        <div class="bg-[#CFD2D5] w-[467px] h-[1px] mb-1"></div>
+
+        <!-- Registory -->
+        <div class="flex items-center mb-[5px] ml-[1px] mr-[217px]">
+          <span class="text-black text-sm mr-[82px]">Registory</span>
+          <span class="text-[#1E1E1E] text-xl">COLLECTA</span>
+        </div>
+        <div class="bg-[#CFD2D5] w-[467px] h-[1px] mb-1.5"></div>
+
+        <!-- Registration Date -->
+        <div class="flex items-center mb-1 ml-[1px] mr-[37px] gap-[26px]">
+          <span class="text-black text-sm">Registration Date</span>
+          <span class="text-black text-xl"><%= (@object.reviewed_at || @object.created_at).strftime("%d %B %Y") %></span>
+          <div class="w-[122px] h-6"></div>
+        </div>
+        <div class="bg-[#D0D2D5] w-[467px] h-[1px]"></div>
       </div>
-      <div class="info-divider"></div>
-      
-      <div class="info-row">
-        <div class="info-label">Registory</div>
-        <div class="info-value">COLLECTA</div>
-      </div>
-      <div class="info-divider"></div>
-      
-      <div class="info-row">
-        <div class="info-label">Registration Date</div>
-        <div class="info-value"><%= (@object.reviewed_at || @object.created_at).strftime("%d %B %Y") %></div>
-      </div>
-      <div class="info-divider"></div>
     </div>
-  </div>
 
-  <!-- Object Section -->
-  <div class="object-section">
-    <div class="object-content">
-      <div class="object-label">OBJECT</div>
-      <div class="object-detail">
-        <span class="object-name"><%= @object.name %></span>
-        <% if @object.has_photos? %>
-          <img src="<%= @object.photo_url %>" alt="<%= @object.name %>" class="object-photo">
-        <% else %>
-          <div class="photo-placeholder">
-            <svg width="165" height="170" viewBox="0 0 165 170" fill="none">
-              <rect width="165" height="170" fill="#E8E8E8"/>
-              <circle cx="82.5" cy="65" r="20" fill="#D0D0D0"/>
-              <path d="M32.5 135 C32.5 115 62.5 100 82.5 100 C102.5 100 132.5 115 132.5 135" fill="#D0D0D0"/>
-            </svg>
+    <!-- Object Section -->
+    <div class="flex flex-col items-center self-stretch mb-[7px]">
+      <div class="flex flex-col items-start">
+        <div class="flex items-center mb-0.5">
+          <div class="bg-[#666565] w-[186px] h-[1px] mr-[17px]"></div>
+          <span class="text-[#656565] text-base mr-[21px]">OBJECT</span>
+          <div class="bg-[#666565] w-[184px] h-[1px]"></div>
+        </div>
+        <div class="flex items-start mb-2.5 ml-[23px]">
+          <span class="text-black text-2xl mt-3 mr-[101px]"><%= @object.name %></span>
+          <% if @object.has_photos? %>
+            <img src="<%= @object.photo_url %>" class="w-[165px] h-[170px] object-fill" alt="<%= @object.name %>">
+          <% else %>
+            <div class="w-[165px] h-[170px] flex items-center justify-center bg-[#E8E8E8]">
+              <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+                <rect width="80" height="80" fill="#D0D0D0"/>
+                <circle cx="40" cy="30" r="10" fill="#C0C0C0"/>
+                <path d="M20 60 C20 50 30 43 40 43 C50 43 60 50 60 60" fill="#C0C0C0"/>
+              </svg>
+            </div>
+          <% end %>
+        </div>
+        <div class="bg-[#CFD2D5] w-[467px] h-0.5 ml-[1px]"></div>
+      </div>
+    </div>
+
+    <!-- Master Section -->
+    <div class="flex flex-col items-center self-stretch mb-[7px]">
+      <div class="flex flex-col items-start">
+        <div class="flex items-center mb-[13px]">
+          <div class="bg-[#666565] w-[185px] h-[1px] mr-4"></div>
+          <span class="text-[#666565] text-base mr-[18px]">MASTER</span>
+          <div class="bg-[#666565] w-[185px] h-[1px]"></div>
+        </div>
+        <% if @object.master.present? %>
+          <div class="flex flex-col items-start pb-[1px] mb-[11px] ml-[146px]">
+            <span class="text-black text-base"><%= @object.master.name %></span>
           </div>
         <% end %>
+        <div class="bg-[#CFD2D5] w-[467px] h-[1px] mb-[13px]"></div>
+
+        <!-- FORM and Material -->
+        <div class="flex items-center mb-2">
+          <span class="text-black text-sm mr-[109px]">FORM</span>
+          <span class="text-black text-sm">Material</span>
+        </div>
+
+        <!-- Manufacturing method -->
+        <div class="flex items-start py-1 mb-3 gap-[46px]">
+          <span class="text-black text-sm w-[100px]">Manufacturing method</span>
+          <span class="text-black text-sm"><%= @object.description.presence || '—' %></span>
+        </div>
+
+        <!-- Series -->
+        <div class="flex items-center mb-4">
+          <span class="text-black text-sm mr-[106px]">Series</span>
+          <span class="text-black text-sm"><%= @object.series.presence || '—' %></span>
+        </div>
+
+        <div class="bg-[#CFD2D5] w-[467px] h-[1px]"></div>
       </div>
-      <div class="object-divider"></div>
     </div>
-  </div>
 
-  <!-- Master Section -->
-  <div class="master-section">
-    <div class="master-content">
-      <div class="master-label">MASTER</div>
-      <% if @object.master.present? %>
-        <div class="master-name-text"><%= @object.master.name %></div>
-      <% end %>
-      <div class="master-divider"></div>
-      <div class="master-row">
-        <span class="master-label">FORM</span>
-        <span class="master-label">Material</span>
+    <!-- Origin Section -->
+    <div class="flex flex-col items-center self-stretch mb-[11px]">
+      <div class="flex items-center">
+        <div class="bg-[#666565] w-[186px] h-[1px] mr-[19px]"></div>
+        <span class="text-[#666565] text-base mr-[23px]">ORIGIN</span>
+        <div class="bg-[#666565] w-[185px] h-[1px]"></div>
       </div>
-      <div class="master-row">
-        <span class="master-label">Manufacturing method</span>
-        <span class="master-value"><%= @object.description.presence || '—' %></span>
-      </div>
-      <div class="master-row">
-        <span class="master-label">Series</span>
-        <span class="master-value"><%= @object.series.presence || '—' %></span>
-      </div>
-      <div class="master-divider"></div>
     </div>
-  </div>
 
-  <!-- Origin Section -->
-  <div class="origin-section">
-    <div class="origin-label">ORIGIN</div>
-  </div>
+    <!-- Origin Details -->
+    <div class="flex flex-col items-center self-stretch mb-1">
+      <div class="flex flex-col items-start pb-[3px]">
+        <div class="flex flex-col items-start ml-[1px] gap-3">
+          <span class="text-black text-sm mr-3.5">Country</span>
+          <span class="text-black text-sm mr-[43px]">City</span>
+          <span class="text-black text-sm">Workshop</span>
+        </div>
+        <span class="text-black text-sm mb-2 ml-[147px]"><%= @object.origin.presence || '—' %></span>
+        <span class="text-black text-sm ml-[147px]"><%= @object.master&.location.presence || '—' %></span>
+        <img src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/dG9IaIEeMr/9eojxviv_expires_30_days.png" class="w-[92px] h-[92px] ml-[376px] object-fill" alt="Workshop">
+        <span class="text-black text-sm mb-4 ml-[147px]"><%= @object.master&.workshop_name.presence || '—' %></span>
 
-  <!-- Origin Details -->
-  <div class="origin-details-section">
-    <div class="origin-details-content">
-      <div class="origin-labels">
-        <span class="origin-label">Country</span>
-        <span class="origin-label">City</span>
-        <span class="origin-label">Workshop</span>
+        <div class="bg-[#656565] w-[379px] h-[1px] mb-[7px]"></div>
+        <span class="text-black text-base">REGISTRY DATA</span>
+        <span class="text-black text-base mb-[9px] ml-[147px]"><%= (@object.reviewed_at || @object.created_at).strftime("%d %B %Y") %></span>
+        <div class="bg-[#656565] w-[379px] h-[1px]"></div>
       </div>
-      <div class="origin-values">
-        <span class="origin-value"><%= @object.origin.presence || '—' %></span>
-        <span class="origin-value"><%= @object.master&.location.presence || '—' %></span>
-        <img src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/dG9IaIEeMr/9eojxviv_expires_30_days.png" alt="Workshop" class="workshop-logo">
-        <span class="origin-value"><%= @object.master&.workshop_name.presence || '—' %></span>
+    </div>
+
+    <!-- TRACE Section -->
+    <div class="flex flex-col items-center self-stretch">
+      <div class="flex flex-col items-start gap-[9px]">
+        <div class="flex items-center ml-[1px] mr-[47px]">
+          <span class="text-black text-base mr-[9px]">TRACE</span>
+          <span class="text-black text-xs mr-3">verification:</span>
+          <a href="/trace/<%= @object.registry_index %>" class="text-[#656565] text-xs hover:underline">
+            pasyakinsystem.com/trace/<%= @object.registry_index %>
+          </a>
+        </div>
+        <div class="bg-[#656565] w-[467px] h-[1px]"></div>
       </div>
-      <div class="origin-divider-top"></div>
-      <span class="registry-data-title">REGISTRY DATA</span>
-      <span class="registry-data-date"><%= (@object.reviewed_at || @object.created_at).strftime("%d %B %Y") %></span>
-      <div class="origin-divider-bottom"></div>
-    </div>
-  </div>
-
-  <!-- TRACE Section -->
-  <div class="trace-section">
-    <div class="trace-content">
-      <div class="trace-label">TRACE</div>
-      <div class="trace-sublabel">verification:</div>
-      <a href="/trace/<%= @object.registry_index %>" class="trace-link">
-        pasyakinsystem.com/trace/<%= @object.registry_index %>
-      </a>
-      <div class="trace-divider"></div>
-    </div>
-  </div>
-</div>
-
-<!-- QR Code Section -->
-<div class="qr-section">
-  <div class="qr-content">
-    <div class="qr-code">
-      <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=<%= url_for(controller: 'registry', action: 'show', id: @object.registry_index, only_path: false) %>" alt="QR Code">
     </div>
   </div>
 </div>
-
-<style>
-  /* Registry Show Page - Figma Design */
-  .registry-show-page {
-    background: #ffffff;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  }
-
-  /* Header Section */
-  .registry-header {
-    background: #f1f1f1;
-    padding: 46px 0;
-    display: flex;
-    align-items: center;
-  }
-
-  .registry-header-content {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    width: 100%;
-    max-width: 467px;
-    margin: 0 auto;
-  }
-
-  .registry-logo-section {
-    display: flex;
-    align-items: center;
-    margin-bottom: 15px;
-    margin-left: 169px;
-    gap: 12px;
-  }
-
-  .registry-logo {
-    width: 42px;
-    height: 42px;
-    object-fit: fill;
-  }
-
-  .registry-brand {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    padding-left: 2px;
-    padding-right: 2px;
-  }
-
-  .brand-text {
-    color: #656565;
-    font-size: 24px;
-  }
-
-  .registry-logo-spacer {
-    width: 42px;
-    height: 42px;
-  }
-
-  .registry-subtitle {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin-bottom: 33px;
-  }
-
-  .subtitle-text {
-    color: #666565;
-    font-size: 18px;
-  }
-
-  .registry-title-section {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin-bottom: 19px;
-  }
-
-  .title-content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .title-divider-top {
-    width: 467px;
-    height: 1px;
-    background: #656565;
-    margin-bottom: 9px;
-  }
-
-  .title-main {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin-bottom: 18px;
-  }
-
-  .registry-title {
-    color: #656565;
-    font-size: 32px;
-    font-weight: 400;
-    margin: 0;
-  }
-
-  .registry-subtitle-text {
-    color: #656565;
-    font-size: 14px;
-  }
-
-  .title-divider-bottom {
-    width: 467px;
-    height: 1px;
-    background: #656565;
-  }
-
-  /* Registry Info Section */
-  .registry-info-section {
-    padding-left: 169px;
-    padding-right: 169px;
-    margin-bottom: 8px;
-  }
-
-  .registry-info-content {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .info-label {
-    color: #000000;
-    font-size: 14px;
-    margin-bottom: 4px;
-  }
-
-  .info-value {
-    color: #1E1E1E;
-    font-size: 20px;
-    margin-bottom: 4px;
-  }
-
-  .info-divider {
-    width: 467px;
-    height: 1px;
-    background: #CFD2D5;
-    margin-bottom: 8px;
-  }
-
-  /* Object Section */
-  .object-section {
-    padding-left: 169px;
-    padding-right: 169px;
-    margin-bottom: 7px;
-  }
-
-  .object-content {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .object-label {
-    color: #666565;
-    font-size: 16px;
-    margin-bottom: 13px;
-  }
-
-  .object-detail {
-    display: flex;
-    align-items: flex-start;
-    margin-left: 23px;
-    gap: 20px;
-  }
-
-  .object-name {
-    color: #000000;
-    font-size: 24px;
-    font-weight: 400;
-    margin-top: 12px;
-    margin-right: 101px;
-  }
-
-  .object-photo {
-    width: 165px;
-    height: 170px;
-    object-fit: fill;
-  }
-
-  .photo-placeholder {
-    width: 165px;
-    height: 170px;
-  }
-
-  .object-divider {
-    width: 467px;
-    height: 2px;
-    background: #CFD2D5;
-    margin-left: 1px;
-    margin-top: 10px;
-  }
-
-  /* Master Section */
-  .master-section {
-    padding-left: 169px;
-    padding-right: 169px;
-    margin-bottom: 7px;
-  }
-
-  .master-content {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .master-label {
-    color: #666565;
-    font-size: 16px;
-    margin-bottom: 13px;
-  }
-
-  .master-name-text {
-    color: #000000;
-    font-size: 16px;
-    margin-bottom: 11px;
-    margin-left: 146px;
-  }
-
-  .master-divider {
-    width: 467px;
-    height: 1px;
-    background: #CFD2D5;
-    margin-bottom: 13px;
-  }
-
-  .master-row {
-    display: flex;
-    align-items: center;
-    margin-bottom: 16px;
-  }
-
-  .master-label {
-    color: #000000;
-    font-size: 14px;
-    margin-right: 46px;
-  }
-
-  .master-value {
-    color: #000000;
-    font-size: 14px;
-  }
-
-  /* Origin Section */
-  .origin-section {
-    padding-left: 169px;
-    padding-right: 169px;
-    margin-bottom: 11px;
-  }
-
-  .origin-label {
-    color: #666565;
-    font-size: 16px;
-    margin-bottom: 13px;
-  }
-
-  /* Origin Details Section */
-  .origin-details-section {
-    padding-left: 169px;
-    padding-right: 169px;
-    margin-bottom: 4px;
-  }
-
-  .origin-details-content {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .origin-labels {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-    margin-left: 1px;
-  }
-
-  .origin-label {
-    color: #000000;
-    font-size: 14px;
-  }
-
-  .origin-values {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-    margin-left: 147px;
-  }
-
-  .origin-value {
-    color: #000000;
-    font-size: 14px;
-  }
-
-  .workshop-logo {
-    width: 92px;
-    height: 92px;
-    object-fit: fill;
-    margin-left: 231px;
-  }
-
-  .origin-divider-top {
-    width: 379px;
-    height: 1px;
-    background: #656565;
-    margin-bottom: 7px;
-  }
-
-  .registry-data-title {
-    color: #000000;
-    font-size: 16px;
-    margin-bottom: 8px;
-  }
-
-  .registry-data-date {
-    color: #000000;
-    font-size: 16px;
-    margin-bottom: 9px;
-    margin-left: 147px;
-  }
-
-  .origin-divider-bottom {
-    width: 379px;
-    height: 1px;
-    background: #656565;
-  }
-
-  /* TRACE Section */
-  .trace-section {
-    padding-left: 169px;
-    padding-right: 169px;
-  }
-
-  .trace-content {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .trace-label {
-    color: #000000;
-    font-size: 16px;
-    margin-bottom: 9px;
-  }
-
-  .trace-sublabel {
-    color: #000000;
-    font-size: 12px;
-    margin-bottom: 9px;
-  }
-
-  .trace-link {
-    color: #656565;
-    font-size: 12px;
-    text-decoration: none;
-  }
-
-  .trace-link:hover {
-    text-decoration: underline;
-  }
-
-  .trace-divider {
-    width: 467px;
-    height: 1px;
-    background: #656565;
-  }
-
-  /* QR Code Section */
-  .qr-section {
-    background: #ffffff;
-    padding: 40px 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .qr-content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .qr-title {
-    color: #000000;
-    font-size: 14px;
-    margin-bottom: 16px;
-  }
-
-  .qr-code {
-    margin-bottom: 16px;
-  }
-
-  .qr-code img {
-    width: 200px;
-    height: 200px;
-  }
-
-  .qr-link {
-    color: #656565;
-    font-size: 12px;
-    text-decoration: none;
-  }
-
-  .qr-link:hover {
-    text-decoration: underline;
-  }
-</style>

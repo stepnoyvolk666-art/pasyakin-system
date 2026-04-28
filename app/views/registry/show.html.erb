@@ -29,53 +29,34 @@
   <!-- Registry Info Section -->
   <div class="registry-info-section">
     <div class="registry-info-content">
+      <div class="info-label">Registry INDEX</div>
+      <div class="info-value"><%= @object.registry_index %></div>
+      <div class="info-divider"></div>
+      
       <div class="info-row">
-        <div class="info-divider"></div>
-        <div class="info-item">
-          <span class="info-label">Registry INDEX</span>
-          <span class="info-value"><%= @object.registry_index %></span>
-          <div class="info-spacer"></div>
-        </div>
-        <div class="info-divider"></div>
+        <div class="info-label">System Level</div>
+        <div class="info-value"><%= @object.system_tag.presence || '—' %></div>
       </div>
+      <div class="info-divider"></div>
+      
       <div class="info-row">
-        <div class="info-divider"></div>
-        <div class="info-item">
-          <span class="info-label">System Level</span>
-          <span class="info-value"><%= @object.system_tag.presence || '—' %></span>
-        </div>
-        <div class="info-spacer-right"></div>
-        <div class="info-divider"></div>
+        <div class="info-label">Registory</div>
+        <div class="info-value">COLLECTA</div>
       </div>
+      <div class="info-divider"></div>
+      
       <div class="info-row">
-        <div class="info-divider"></div>
-        <div class="info-item">
-          <span class="info-label">Registory</span>
-          <span class="info-value">COLLECTA</span>
-        </div>
-        <div class="info-spacer-right"></div>
-        <div class="info-divider"></div>
+        <div class="info-label">Registration Date</div>
+        <div class="info-value"><%= (@object.reviewed_at || @object.created_at).strftime("%d %B %Y") %></div>
       </div>
-      <div class="info-row">
-        <div class="info-divider"></div>
-        <div class="info-item">
-          <span class="info-label">Registration Date</span>
-          <span class="info-value"><%= (@object.reviewed_at || @object.created_at).strftime("%d %B %Y") %></span>
-          <div class="info-spacer-right"></div>
-        </div>
-        <div class="info-divider"></div>
-      </div>
+      <div class="info-divider"></div>
     </div>
   </div>
 
   <!-- Object Section -->
   <div class="object-section">
     <div class="object-content">
-      <div class="section-header">
-        <div class="header-divider-left"></div>
-        <span class="section-title">OBJECT</span>
-        <div class="header-divider-right"></div>
-      </div>
+      <div class="object-label">OBJECT</div>
       <div class="object-detail">
         <span class="object-name"><%= @object.name %></span>
         <% if @object.has_photos? %>
@@ -97,15 +78,9 @@
   <!-- Master Section -->
   <div class="master-section">
     <div class="master-content">
-      <div class="section-header">
-        <div class="header-divider-left"></div>
-        <span class="section-title">MASTER</span>
-        <div class="header-divider-right"></div>
-      </div>
+      <div class="master-label">MASTER</div>
       <% if @object.master.present? %>
-        <div class="master-name">
-          <span class="master-name-text"><%= @object.master.name %></span>
-        </div>
+        <div class="master-name-text"><%= @object.master.name %></div>
       <% end %>
       <div class="master-divider"></div>
       <div class="master-row">
@@ -126,11 +101,7 @@
 
   <!-- Origin Section -->
   <div class="origin-section">
-    <div class="section-header">
-      <div class="header-divider-left"></div>
-      <span class="section-title">ORIGIN</span>
-      <div class="header-divider-right"></div>
-    </div>
+    <div class="origin-label">ORIGIN</div>
   </div>
 
   <!-- Origin Details -->
@@ -157,13 +128,11 @@
   <!-- TRACE Section -->
   <div class="trace-section">
     <div class="trace-content">
-      <div class="trace-info">
-        <span class="trace-label">TRACE</span>
-        <span class="trace-sublabel">verification:</span>
-        <a href="/trace/<%= @object.registry_index %>" class="trace-link">
-          pasyakinsystem.com/trace/<%= @object.registry_index %>
-        </a>
-      </div>
+      <div class="trace-label">TRACE</div>
+      <div class="trace-sublabel">verification:</div>
+      <a href="/trace/<%= @object.registry_index %>" class="trace-link">
+        pasyakinsystem.com/trace/<%= @object.registry_index %>
+      </a>
       <div class="trace-divider"></div>
     </div>
   </div>
@@ -172,13 +141,9 @@
 <!-- QR Code Section -->
 <div class="qr-section">
   <div class="qr-content">
-    <span class="qr-title">Scan to view certificate</span>
     <div class="qr-code">
       <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=<%= url_for(controller: 'registry', action: 'show', id: @object.registry_index, only_path: false) %>" alt="QR Code">
     </div>
-    <a href="/registry/<%= @object.registry_index %>" class="qr-link">
-      View certificate on website
-    </a>
   </div>
 </div>
 
@@ -307,42 +272,23 @@
     flex-direction: column;
   }
 
-  .info-row {
-    display: flex;
-    align-items: center;
-    margin-bottom: 4px;
-  }
-
-  .info-divider {
-    flex: 1;
-    height: 1px;
-    background: #CFD2D5;
-  }
-
-  .info-item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
   .info-label {
     color: #000000;
     font-size: 14px;
+    margin-bottom: 4px;
   }
 
   .info-value {
     color: #1E1E1E;
     font-size: 20px;
+    margin-bottom: 4px;
   }
 
-  .info-spacer {
-    width: 104px;
-    height: 24px;
-  }
-
-  .info-spacer-right {
-    width: 122px;
-    height: 24px;
+  .info-divider {
+    width: 467px;
+    height: 1px;
+    background: #CFD2D5;
+    margin-bottom: 8px;
   }
 
   /* Object Section */
@@ -357,29 +303,10 @@
     flex-direction: column;
   }
 
-  .section-header {
-    display: flex;
-    align-items: center;
-    margin-bottom: 13px;
-  }
-
-  .header-divider-left {
-    width: 185px;
-    height: 1px;
-    background: #666565;
-    margin-right: 17px;
-  }
-
-  .section-title {
+  .object-label {
     color: #666565;
     font-size: 16px;
-    margin-right: 17px;
-  }
-
-  .header-divider-right {
-    width: 185px;
-    height: 1px;
-    background: #666565;
+    margin-bottom: 13px;
   }
 
   .object-detail {
@@ -413,6 +340,7 @@
     height: 2px;
     background: #CFD2D5;
     margin-left: 1px;
+    margin-top: 10px;
   }
 
   /* Master Section */
@@ -427,21 +355,24 @@
     flex-direction: column;
   }
 
-  .master-name {
-    padding-bottom: 1px;
-    margin-bottom: 11px;
-    margin-left: 146px;
+  .master-label {
+    color: #666565;
+    font-size: 16px;
+    margin-bottom: 13px;
   }
 
   .master-name-text {
     color: #000000;
     font-size: 16px;
+    margin-bottom: 11px;
+    margin-left: 146px;
   }
 
   .master-divider {
     width: 467px;
     height: 1px;
     background: #CFD2D5;
+    margin-bottom: 13px;
   }
 
   .master-row {
@@ -453,6 +384,7 @@
   .master-label {
     color: #000000;
     font-size: 14px;
+    margin-right: 46px;
   }
 
   .master-value {
@@ -465,6 +397,12 @@
     padding-left: 169px;
     padding-right: 169px;
     margin-bottom: 11px;
+  }
+
+  .origin-label {
+    color: #666565;
+    font-size: 16px;
+    margin-bottom: 13px;
   }
 
   /* Origin Details Section */
@@ -522,6 +460,7 @@
   .registry-data-title {
     color: #000000;
     font-size: 16px;
+    margin-bottom: 8px;
   }
 
   .registry-data-date {
@@ -548,21 +487,16 @@
     flex-direction: column;
   }
 
-  .trace-info {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    margin-bottom: 9px;
-  }
-
   .trace-label {
     color: #000000;
     font-size: 16px;
+    margin-bottom: 9px;
   }
 
   .trace-sublabel {
     color: #000000;
     font-size: 12px;
+    margin-bottom: 9px;
   }
 
   .trace-link {

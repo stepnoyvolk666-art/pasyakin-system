@@ -41,11 +41,8 @@ COPY . .
 # Install npm dependencies
 RUN npm install
 
-# Precompile assets
-ENV RAILS_ENV=production
-ENV SECRET_KEY_BASE=dummy_key_for_build
-
-RUN bundle exec rails assets:precompile
+# Precompile assets (already precompiled locally)
+# RUN bundle exec rails assets:precompile
 
 # Stage 3: Production runtime
 FROM ruby:3.3.5-alpine AS production

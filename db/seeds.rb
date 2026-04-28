@@ -15,7 +15,8 @@ puts "Creating admin master..."
 
 admin_master = Master.find_or_create_by!(email: 'admin@pasyakinsystem.com') do |m|
   m.name = 'System Administrator'
-  m.company = 'PASYAKIN SYSTEM'
+  m.location = 'Moscow'
+  m.workshop_name = 'PASYAKIN SYSTEM'
   m.role = 'admin'
   m.password = 'AdminPass2026!'
   m.password_confirmation = 'AdminPass2026!'
@@ -28,7 +29,8 @@ puts "Creating masters..."
 # Create test masters
 master1 = Master.find_or_create_by!(email: 'giovanni@sbilletti.com') do |m|
   m.name = 'Giovanni Sbilletti'
-  m.company = 'Sbilletti Workshop'
+  m.location = 'Italy'
+  m.workshop_name = 'Sbilletti Workshop'
   m.role = 'master'
   m.password = 'password123'
   m.password_confirmation = 'password123'
@@ -36,7 +38,8 @@ end
 
 master2 = Master.find_or_create_by!(email: 'hiroshi@tanaka.jp') do |m|
   m.name = 'Hiroshi Tanaka'
-  m.company = 'Tanaka Tea Ceremonies'
+  m.location = 'Japan'
+  m.workshop_name = 'Tanaka Tea Ceremonies'
   m.role = 'master'
   m.password = 'password123'
   m.password_confirmation = 'password123'
@@ -44,7 +47,8 @@ end
 
 master3 = Master.find_or_create_by!(email: 'marie@dubois.fr') do |m|
   m.name = 'Marie Dubois'
-  m.company = 'Dubois Antiquities'
+  m.location = 'France'
+  m.workshop_name = 'Dubois Antiquities'
   m.role = 'master'
   m.password = 'password123'
   m.password_confirmation = 'password123'

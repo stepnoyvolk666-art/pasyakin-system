@@ -140,13 +140,11 @@
       <div class="flex flex-col items-start pb-[3px]">
         <div class="flex flex-col items-start ml-[1px] gap-3">
           <span class="text-black text-sm mr-3.5">Country</span>
-          <span class="text-black text-sm mr-[43px]">City</span>
           <span class="text-black text-sm">Workshop</span>
         </div>
         <span class="text-black text-sm mb-2 ml-[147px]"><%= @object.origin.presence || '—' %></span>
-        <span class="text-black text-sm ml-[147px]"><%= @object.master&.location.presence || '—' %></span>
         <img src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/dG9IaIEeMr/9eojxviv_expires_30_days.png" class="w-[92px] h-[92px] ml-[376px] object-fill" alt="Workshop">
-        <span class="text-black text-sm mb-4 ml-[147px]"><%= @object.master&.workshop_name.presence || '—' %></span>
+        <span class="text-black text-sm mb-4 ml-[147px]"><%= @object.master&.company.presence || '—' %></span>
 
         <div class="bg-[#656565] w-[379px] h-[1px] mb-[7px]"></div>
         <span class="text-black text-base">REGISTRY DATA</span>

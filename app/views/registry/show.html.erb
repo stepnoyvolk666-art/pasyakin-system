@@ -74,7 +74,9 @@
         <div class="flex items-start mb-2.5 ml-[23px]">
           <span class="text-black text-2xl mt-3 mr-[101px]"><%= @object.name %></span>
           <% if @object.has_photos? %>
-            <img src="<%= @object.photo_url %>" class="w-[165px] h-[170px] object-fill" alt="<%= @object.name %>">
+            <div class="w-[165px] h-[170px] overflow-hidden">
+              <img src="<%= @object.photo_url_passport %>" class="w-full h-full object-cover" alt="<%= @object.name %>">
+            </div>
           <% else %>
             <div class="w-[165px] h-[170px] flex items-center justify-center bg-[#E8E8E8]">
               <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
@@ -144,7 +146,7 @@
         </div>
         <span class="text-black text-sm mb-2 ml-[147px]"><%= @object.origin.presence || '—' %></span>
         <img src="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/dG9IaIEeMr/9eojxviv_expires_30_days.png" class="w-[92px] h-[92px] ml-[376px] object-fill" alt="Workshop">
-        <span class="text-black text-sm mb-4 ml-[147px]"><%= @object.master&.company.presence || '—' %></span>
+        <span class="text-black text-sm mb-4 ml-[147px]"><%= @object.master&.workshop_name.presence || '—' %></span>
 
         <div class="bg-[#656565] w-[379px] h-[1px] mb-[7px]"></div>
         <span class="text-black text-base">REGISTRY DATA</span>

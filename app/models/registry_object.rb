@@ -51,6 +51,16 @@ class RegistryObject < ApplicationRecord
     end
   end
 
+  # URL фото с ресайзом для паспорта (165x170)
+  def photo_url_passport
+    return nil unless photo_files.attached?
+    Rails.application.routes.url_helpers.rails_storage_proxy_url(
+      photo_files.first,
+      only_path: true,
+      variant: { resize_to_fill: [165, 170] }
+    )
+  end
+
   # URL фото с ресайзом
   def photo_url_variant(variant = :thumb)
     return nil unless photo_files.attached?

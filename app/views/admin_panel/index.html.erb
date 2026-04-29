@@ -106,7 +106,7 @@
           <tr>
             <td><strong><%= master.name %></strong></td>
             <td><%= master.email %></td>
-            <td><%= master.company || '—' %></td>
+            <td><%= master.workshop_name || '—' %></td>
             <td><%= master.registry_objects.count %></td>
             <td><%= master.created_at.strftime('%d %b %Y') %></td>
             <td>

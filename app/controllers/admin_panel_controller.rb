@@ -112,7 +112,7 @@ class AdminPanelController < ApplicationController
   private
 
   def authenticate_admin!
-    redirect_to masters_login_path, alert: 'Access denied' unless session[:master_id]
+    return redirect_to masters_login_path, alert: 'Access denied' unless session[:master_id]
     master = Master.find_by(id: session[:master_id])
     redirect_to masters_login_path, alert: 'Access denied' unless master&.admin?
   end

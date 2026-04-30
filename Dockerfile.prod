@@ -45,6 +45,9 @@ COPY . .
 # Install npm dependencies and build CSS
 RUN npm install
 
+# Build CSS with Tailwind
+RUN npm run build:css
+
 # Precompile assets (including CSS build)
 ENV RAILS_ENV=production
 ENV SECRET_KEY_BASE=${SECRET_KEY_BASE:-dummy_key_for_build}

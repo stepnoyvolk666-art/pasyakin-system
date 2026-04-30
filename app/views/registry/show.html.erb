@@ -214,17 +214,28 @@
     <div style="align-self: stretch; display: flex; flex-direction: column; align-items: center;">
       <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 9px;">
         <div style="display: flex; align-items: center; margin-left: 1px; margin-right: 47px;">
-          <span style="color: #000000; font-size: 16px; font-family: system-ui; margin-right: 9px;">
+          <a href="<%= trace_verify_path(@object.registry_index) %>" style="color: #000000; font-size: 16px; font-family: system-ui; margin-right: 9px; text-decoration: none;">
             TRACE
-          </span>
+          </a>
           <span style="color: #000000; font-size: 12px; font-family: system-ui; margin-right: 12px;">
             verification:
           </span>
-          <span style="color: #656565; font-size: 12px; font-family: system-ui;">
+          <a href="<%= trace_verify_path(@object.registry_index) %>" style="color: #656565; font-size: 12px; font-family: system-ui; text-decoration: none;">
             pasyakinsystem.com/trace/<%= @object.registry_index %>
-          </span>
+          </a>
         </div>
         <div style="width: 467px; height: 1px; background: #656565;"></div>
+      </div>
+    </div>
+
+    <!-- Workshop QR Code -->
+    <div style="align-self: stretch; display: flex; flex-direction: column; align-items: center;">
+      <div style="display: flex; flex-direction: column; align-items: flex-start; padding-bottom: 3px;">
+        <div style="display: flex; align-items: center; margin-left: 376px; margin-bottom: 16px;">
+          <a href="<%= trace_verify_path(@object.registry_index) %>" style="display: inline-block;">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=92x92&data=<%= request.original_url %>" style="width: 92px; height: 92px; object-fit: fill;" alt="QR Code">
+          </a>
+        </div>
       </div>
     </div>
   </div>

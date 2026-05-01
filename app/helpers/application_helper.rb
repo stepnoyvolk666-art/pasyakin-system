@@ -12,8 +12,8 @@ module ApplicationHelper
 
     # Generate direct URL to MinIO using service
     # Use expires_in: 5.minutes for temporary access
-    # Download filename as ActiveStorage::Filename
-    filename = ActiveStorage::Filename.download(blob.filename)
+    # Convert filename to string for S3Service
+    filename = blob.filename.to_s
     blob.service.url(
       blob.key,
       expires_in: 5.minutes,

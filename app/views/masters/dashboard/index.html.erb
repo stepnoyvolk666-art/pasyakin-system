@@ -4,7 +4,7 @@
     <div class="dashboard-header-box">
       <div class="dashboard-welcome">
         <h1 class="dashboard-title">Welcome, <%= @master.name %></h1>
-        <p class="dashboard-subtitle"><%= @master.company || @master.bio || "Master" %></p>
+        <p class="dashboard-subtitle"><%= @master.workshop_name || @master.bio || "Master" %></p>
       </div>
       <div class="dashboard-actions">
         <%= link_to 'Register New Object', new_masters_object_path, class: 'dashboard-btn dashboard-btn-primary' %>

@@ -24,6 +24,9 @@ Rails.application.configure do
   # Store uploaded files on MinIO/S3 (see config/storage.yml for options).
   config.active_storage.service = :minio
 
+  # Use direct upload to storage service instead of proxy through Rails
+  config.active_storage.resolve_model_to_route = :rails_storage
+
   # Disable background jobs for image analysis (no SolidQueue tables)
   config.active_storage.queues.analysis = []
   config.active_storage.queues.purge = []

@@ -10,14 +10,14 @@ module ApplicationHelper
     # Get the blob from the attachment
     blob = active_storage_attachment.is_a?(ActiveStorage::Attachment) ? active_storage_attachment.blob : active_storage_attachment
 
-    # Use blob.service.url for direct access to MinIO
-    # Generate a signed URL that works without proxy
+    # Generate direct URL to MinIO using service
+    # Use expires_in: 5.minutes for temporary access
     blob.service.url(
       blob.key,
       expires_in: 5.minutes,
-      filename: blob.filename,
+      filename: blob.filename.to_s,
       disposition: :inline,
-      content_type: blob.content_type
+      content_type: blob.content_type.to_s
     )
   end
 end

@@ -12,12 +12,11 @@ module ApplicationHelper
 
     # Generate direct URL to MinIO using service
     # Use expires_in: 5.minutes for temporary access
-    # Download filename as ActiveStorage::Filename
-    filename = ActiveStorage::Filename.download(blob.filename)
+    # Pass blob.filename directly (it's already ActiveStorage::Filename)
     blob.service.url(
       blob.key,
       expires_in: 5.minutes,
-      filename: filename,
+      filename: blob.filename,
       disposition: :inline,
       content_type: blob.content_type
     )

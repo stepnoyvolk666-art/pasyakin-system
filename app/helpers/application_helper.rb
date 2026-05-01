@@ -12,8 +12,8 @@ module ApplicationHelper
 
     # Generate direct URL to MinIO using service
     # Use expires_in: 5.minutes for temporary access
-    # Convert filename to string for S3Service
-    filename = blob.filename.to_s
+    # Create ActiveStorage::Filename from string
+    filename = ActiveStorage::Filename.new(blob.filename.to_s)
     blob.service.url(
       blob.key,
       expires_in: 5.minutes,

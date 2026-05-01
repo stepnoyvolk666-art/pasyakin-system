@@ -10,7 +10,14 @@ module ApplicationHelper
     # Get the blob from the attachment
     blob = active_storage_attachment.is_a?(ActiveStorage::Attachment) ? active_storage_attachment.blob : active_storage_attachment
 
-    # Use polymorphic_url for ActiveStorage blob to get direct URL
-    Rails.application.routes.url_helpers.polymorphic_url(blob, only_path: true)
+    # Use blob.service.url for direct access to MinIO
+    # Generate a signed URL that works without proxy
+    blob.service.url(
+      blob.key,
+      expires_in: 5.minutes,
+      filename: blob.filename,
+      disposition: :inline,
+      content_type: blob.content_type
+    )
   end
 end

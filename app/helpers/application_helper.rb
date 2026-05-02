@@ -10,6 +10,16 @@ module ApplicationHelper
     # Get the blob from the attachment
     blob = active_storage_attachment.is_a?(ActiveStorage::Attachment) ? active_storage_attachment.blob : active_storage_attachment
 
+    # Handle variant for resizing
+    variant = options[:variant]
+    if variant
+      # Apply transform to blob
+      processed_blob = blob.processed
+      # Apply resize variant
+      processed_blob = processed_blob.variant(variant) if variant
+      blob = processed_blob
+    end
+
     # Generate direct URL to MinIO using service
     # Use expires_in: 5.minutes for temporary access
     # Pass blob.filename directly (it's already ActiveStorage::Filename)

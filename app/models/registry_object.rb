@@ -54,10 +54,9 @@ class RegistryObject < ApplicationRecord
   # URL фото с ресайзом для паспорта (165x170)
   def photo_url_passport
     return nil unless photo_files.attached?
-    Rails.application.routes.url_helpers.rails_storage_proxy_url(
-      photo_files.first,
-      only_path: true,
-      variant: { resize_to_fill: [165, 170] }
+    Rails.application.routes.url_helpers.rails_blob_url_with_variant(
+      photo_files.first.blob,
+      { resize_to_fill: [165, 170] }
     )
   end
 
@@ -67,11 +66,11 @@ class RegistryObject < ApplicationRecord
     file = photo_files.first
     case variant
     when :thumb
-      Rails.application.routes.url_helpers.rails_storage_proxy_url(file, only_path: true, variant: { resize_to_fill: [400, 300] })
+      Rails.application.routes.url_helpers.rails_blob_url_with_variant(file.blob, { resize_to_fill: [400, 300] })
     when :medium
-      Rails.application.routes.url_helpers.rails_storage_proxy_url(file, only_path: true, variant: { resize_to_limit: [800, 600] })
+      Rails.application.routes.url_helpers.rails_blob_url_with_variant(file.blob, { resize_to_limit: [800, 600] })
     when :large
-      Rails.application.routes.url_helpers.rails_storage_proxy_url(file, only_path: true, variant: { resize_to_limit: [1200, 900] })
+      Rails.application.routes.url_helpers.rails_blob_url_with_variant(file.blob, { resize_to_limit: [1200, 900] })
     else
       Rails.application.routes.url_helpers.rails_storage_proxy_url(file, only_path: true)
     end
@@ -84,11 +83,11 @@ class RegistryObject < ApplicationRecord
     photo_files.each do |file|
       case variant
       when :thumb
-        urls << Rails.application.routes.url_helpers.rails_storage_proxy_url(file, only_path: true, variant: { resize_to_fill: [400, 300] })
+        urls << Rails.application.routes.url_helpers.rails_blob_url_with_variant(file.blob, { resize_to_fill: [400, 300] })
       when :medium
-        urls << Rails.application.routes.url_helpers.rails_storage_proxy_url(file, only_path: true, variant: { resize_to_limit: [800, 600] })
+        urls << Rails.application.routes.url_helpers.rails_blob_url_with_variant(file.blob, { resize_to_limit: [800, 600] })
       when :large
-        urls << Rails.application.routes.url_helpers.rails_storage_proxy_url(file, only_path: true, variant: { resize_to_limit: [1200, 900] })
+        urls << Rails.application.routes.url_helpers.rails_blob_url_with_variant(file.blob, { resize_to_limit: [1200, 900] })
       else
         urls << Rails.application.routes.url_helpers.rails_storage_proxy_url(file, only_path: true)
       end

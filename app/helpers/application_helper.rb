@@ -11,7 +11,7 @@ module ApplicationHelper
     blob = active_storage_attachment.is_a?(ActiveStorage::Attachment) ? active_storage_attachment.blob : active_storage_attachment
 
     # For MinIO direct access, use service.url
-    # Variant is not supported for direct MinIO URLs
+    # variant is not supported for direct MinIO URLs
     blob.service.url(
       blob.key,
       expires_in: 5.minutes,
@@ -37,5 +37,11 @@ module ApplicationHelper
       disposition: :inline,
       content_type: processed_blob.content_type
     )
+  end
+
+  # Get relative path for blob (for use in img src)
+  def rails_blob_path(blob)
+    return nil unless blob.present?
+    Rails.application.routes.url_helpers.rails_blob_path(blob, only_path: true)
   end
 end

@@ -44,4 +44,10 @@ module ApplicationHelper
     return nil unless blob.present?
     Rails.application.routes.url_helpers.rails_blob_path(blob, only_path: true)
   end
+
+  # Get full URL for blob
+  def rails_blob_url(blob)
+    return nil unless blob.present?
+    Rails.application.routes.url_helpers.rails_blob_url(blob)
+  end
 end

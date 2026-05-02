@@ -13,28 +13,4 @@ module ApplicationHelper
     # Use rails_blob_path for ActiveStorage proxy URL
     Rails.application.routes.url_helpers.rails_blob_path(blob, only_path: true)
   end
-
-  # Get URL for variant (requires processing through ActiveStorage)
-  def rails_blob_url_with_variant(blob, variant)
-    return nil unless blob.present?
-
-    # Apply variant to blob
-    processed_blob = blob.processed
-    processed_blob = processed_blob.variant(variant) if variant
-
-    # Use rails_blob_path for ActiveStorage proxy URL
-    Rails.application.routes.url_helpers.rails_blob_path(processed_blob, only_path: true)
-  end
-
-  # Get relative path for blob (for use in img src)
-  def rails_blob_path(blob)
-    return nil unless blob.present?
-    Rails.application.routes.url_helpers.rails_blob_path(blob, only_path: true)
-  end
-
-  # Get full URL for blob
-  def rails_blob_url(blob)
-    return nil unless blob.present?
-    Rails.application.routes.url_helpers.rails_blob_url(blob)
-  end
 end

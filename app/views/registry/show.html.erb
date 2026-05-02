@@ -98,7 +98,7 @@
           </span>
           <div style="width: 165px; height: 170px; overflow: hidden;">
             <% if @object.has_photos? %>
-              <%= image_tag url_for(@object.photo_files.first), only_path: true, style: "width: 100%; height: 100%; object-fit: fill;", alt: @object.name %>
+              <%= image_tag url_helpers.rails_blob_path(@object.photo_files.first.blob), style: "width: 100%; height: 100%; object-fit: fill;", alt: @object.name %>
             <% else %>
               <div style="width: 100%; height: 100%; background: #E8E8E8; display: flex; align-items: center; justify-content: center;">
                 <svg width="80" height="80" viewBox="0 0 80 80" fill="none">

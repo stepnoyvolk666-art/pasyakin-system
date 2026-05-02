@@ -10,7 +10,7 @@ module ApplicationHelper
     # Get the blob from the attachment
     blob = active_storage_attachment.is_a?(ActiveStorage::Attachment) ? active_storage_attachment.blob : active_storage_attachment
 
-    # Use rails_blob_path for ActiveStorage proxy URL
-    Rails.application.routes.url_helpers.rails_blob_path(blob, only_path: true)
+    # Use polymorphic_url for ActiveStorage blob to get correct URL
+    Rails.application.routes.url_helpers.polymorphic_url(blob, only_path: true)
   end
 end

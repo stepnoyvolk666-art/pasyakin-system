@@ -10,12 +10,11 @@ module ApplicationHelper
     # Get the blob from the attachment
     blob = active_storage_attachment.is_a?(ActiveStorage::Attachment) ? active_storage_attachment.blob : active_storage_attachment
 
-    # Use rails_blob_representation_proxy_path for ActiveStorage blob to get correct URL
+    # Use rails_service_blob_proxy_path for ActiveStorage blob to get correct URL
     # This works for both Disk and S3 services via the proxy endpoint
-    Rails.application.routes.url_helpers.rails_blob_representation_proxy_path(
+    Rails.application.routes.url_helpers.rails_service_blob_proxy_path(
       blob.signed_id,
-      blob.filename,
-      disposition: :inline
+      blob.filename
     )
   end
 end

@@ -10,8 +10,8 @@ module ApplicationHelper
     # Get the blob from the attachment
     blob = active_storage_attachment.is_a?(ActiveStorage::Attachment) ? active_storage_attachment.blob : active_storage_attachment
 
-    # Use url_for to get the correct URL for the blob
-    # This works for both Disk and S3 services
-    Rails.application.routes.url_helpers.url_for(blob)
+    # Use service_url for Disk service to get direct URL
+    # For S3 this would use presigned URLs
+    blob.service_url(blob.filename, expires_in: 15.minutes, disposition: :inline)
   end
 end

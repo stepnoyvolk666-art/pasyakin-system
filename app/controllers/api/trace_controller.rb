@@ -14,7 +14,9 @@ module Api
               master: object.master.name,
               registry: object.series,
               date: (object.reviewed_at || object.created_at).strftime("%d %B %Y"),
-              registry_index: object.registry_index
+              registry_index: object.registry_index,
+              certificate_url: download_certificate_trace_path(object.registry_index),
+              object_url: registry_path(object.registry_index)
             }
           end
           format.pdf do

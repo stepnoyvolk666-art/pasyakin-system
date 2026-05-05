@@ -202,9 +202,9 @@
             if (masterEl) masterEl.textContent = data.master || '—';
             if (registryEl) registryEl.textContent = data.registry || '—';
             if (dateEl) dateEl.textContent = data.date || '—';
-            if (indexEl) indexEl.textContent = data.unique_code || '—';
-            if (viewLink) viewLink.href = '/registry/' + index;
-            if (certLink) certLink.href = '/trace/' + index + '/certificate';
+            if (indexEl) indexEl.textContent = data.registry_index || '—';
+            if (viewLink) viewLink.href = data.object_url || '#';
+            if (certLink) certLink.href = data.certificate_url || '#';
           } else {
             traceNotFound.style.display = 'block';
           }

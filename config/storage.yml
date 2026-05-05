@@ -16,13 +16,8 @@ minio:
   region: <%= ENV.fetch("MINIO_REGION", "us-east-1") %>
   force_path_style: true
 
-# Use in production - defaults to minio if MINIO_ENDPOINT is set
+# Use in production - Disk service
 production:
-  service: <%= ENV.fetch("ACTIVE_STORAGE_SERVICE", "disk") %>
-  access_key_id: <%= ENV.fetch("MINIO_ACCESS_KEY_ID", "") %>
-  secret_access_key: <%= ENV.fetch("MINIO_SECRET_ACCESS_KEY", "") %>
-  endpoint: <%= ENV.fetch("MINIO_ENDPOINT", "") %>
-  bucket: <%= ENV.fetch("MINIO_BUCKET", "pasyakin-system") %>
-  region: <%= ENV.fetch("MINIO_REGION", "us-east-1") %>
-  force_path_style: true
+  service: Disk
+  root: <%= Rails.root.join("storage") %>
 

@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registry Certificate of Authenticity – Pasyakin System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #e0e0e0;
+      font-family: 'Maven Pro', -apple-system, Roboto, Helvetica, sans-serif;
+    }
+
+    /* ── Certificate wrapper ── */
+    .certificate {
+      position: relative;
+      width: 595px;
+      height: 886px;
+      background: #f1f1f1;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    /* ── Horizontal dividers ── */
+    .divider {
+      position: absolute;
+      left: 64px;
+      width: 467px;
+      height: 1px;
+      background: #666565;
+    }
+
+    .divider--light {
+      background: #d0d2d5;
+    }
+
+    .divider--full {
+      left: 17px;
+      width: 560px;
+      background: #666565;
+    }
+
+    .divider--sig {
+      left: 64px;
+      width: 352px;
+      background: #666565;
+    }
+
+    /* ── Header ── */
+    .cert-header-logo {
+      position: absolute;
+      left: 157px;
+      top: 46px;
+      width: 282px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cert-header-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .cert-subtitle-house {
+      position: absolute;
+      left: 217px;
+      top: 103px;
+      width: 159px;
+      height: 21px;
+      color: #666565;
+      text-align: center;
+      font-family: 'Maven Pro', -apple-system, Roboto, Helvetica, sans-serif;
+      font-size: 18px;
+      font-weight: 400;
+      letter-spacing: 1.08px;
+    }
+
+    /* ── Title section ── */
+    .cert-title {
+      position: absolute;
+      left: 131px;
+      top: 166px;
+      width: 331px;
+      height: 37px;
+      color: #666565;
+      text-align: center;
+      font-family: 'Luxerie', 'Maven Pro', -apple-system, Roboto, Helvetica, sans-serif;
+      font-size: 32px;
+      font-weight: 400;
+      letter-spacing: 2.56px;
+      -webkit-text-stroke: 0.2px #666565;
+    }
+
+    .cert-title-sub {
+      position: absolute;
+      left: 203px;
+      top: 202px;
+      width: 189px;
+      height: 24px;
+      color: #666565;
+      text-align: center;
+      font-family: 'Maven Pro', -apple-system, Roboto, Helvetica, sans-serif;
+      font-size: 20px;
+      font-weight: 400;
+      letter-spacing: 1.6px;
+      -webkit-text-stroke: 0.2px #666565;
+    }
+
+    /* ── Description ── */
+    .cert-description {
+      position: absolute;
+      left: 64px;
+      top: 248px;
+      width: 467px;
+      height: 48px;
+      color: #666565;
+      text-align: center;
+      font-family: 'Maven Pro', -apple-system, Roboto, Helvetica, sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 24px;
+      letter-spacing: 0.84px;
+    }
+
+    /* ── Data rows ── */
+    .cert-row-label {
+      position: absolute;
+      left: 64px;
+      width: 160px;
+      color: #000;
+      font-family: 'Maven Pro', -apple-system, Roboto, Helvetica, sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 24px;
+      letter-spacing: 0.84px;
+      text-transform: uppercase;
+    }
+
+    .cert-row-value {
+      position: absolute;
+      left: 240px;
+      color: #333;
+      font-family: 'Maven Pro', -apple-system, Roboto, Helvetica, sans-serif;
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 24px;
+      letter-spacing: 0.5px;
+    }
+
+    .cert-row-value--mono {
+      font-size: 16px;
+      letter-spacing: 1px;
+      color: #444;
+    }
+
+    .cert-row-value--status {
+      font-size: 16px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #333;
+    }
+
+    /* ── Online verification ── */
+    .cert-verification-label {
+      position: absolute;
+      left: 64px;
+      top: 639px;
+      color: #666565;
+      font-family: 'Maven Pro', -apple-system, Roboto, Helvetica, sans-serif;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+    }
+
+    .cert-verification-url {
+      position: absolute;
+      left: 64px;
+      top: 657px;
+      color: #666565;
+      font-family: 'Maven Pro', -apple-system, Roboto, Helvetica, sans-serif;
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.3px;
+    }
+
+    /* ── Decorative barcode line ── */
+    .cert-barcode {
+      position: absolute;
+      left: 64px;
+      top: 678px;
+      width: 349px;
+      height: 12px;
+      background: repeating-linear-gradient(
+        90deg,
+        #aaa 0px,
+        #aaa 2px,
+        transparent 2px,
+        transparent 4px,
+        #888 4px,
+        #888 5px,
+        transparent 5px,
+        transparent 8px,
+        #bbb 8px,
+        #bbb 9px,
+        transparent 9px,
+        transparent 12px
+      );
+      opacity: 0.5;
+    }
+
+    /* ── Seal stamp ── */
+    .cert-seal {
+      position: absolute;
+      right: 44px;
+      top: 598px;
+      width: 110px;
+      height: 110px;
+      border: 2px dashed #aaa;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .cert-seal-check {
+      font-size: 32px;
+      color: #999;
+      line-height: 1;
+    }
+
+    .cert-seal-text {
+      color: #999;
+      font-family: 'Maven Pro', -apple-system, Roboto, Helvetica, sans-serif;
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-align: center;
+      text-transform: uppercase;
+      line-height: 1.4;
+    }
+
+    /* ── Signature section ── */
+    .cert-sig-placeholder {
+      position: absolute;
+      left: 64px;
+      top: 710px;
+      width: 352px;
+      color: #888;
+      font-family: 'Maven Pro', -apple-system, Roboto, Helvetica, sans-serif;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 1px;
+      text-align: center;
+    }
+
+    .cert-sig-name {
+      position: absolute;
+      left: 64px;
+      top: 722px;
+      width: 352px;
+      text-align: center;
+      color: #555;
+      font-family: 'Maven Pro', -apple-system, Roboto, Helvetica, sans-serif;
+      font-size: 15px;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+    }
+
+    .cert-sig-role {
+      position: absolute;
+      left: 64px;
+      top: 742px;
+      width: 352px;
+      text-align: center;
+      color: #888;
+      font-family: 'Maven Pro', -apple-system, Roboto, Helvetica, sans-serif;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── Footer ── */
+    .cert-footer {
+      position: absolute;
+      left: 17px;
+      top: 856px;
+      width: 560px;
+      text-align: center;
+      color: #888;
+      font-family: 'Maven Pro', -apple-system, Roboto, Helvetica, sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="certificate">
+
+    <!-- Header logo -->
+    <div class="cert-header-logo">
+      <img
+        src="https://api.builder.io/api/v1/image/assets/TEMP/0463a7984f357242435334d9b9c25c3b28768fdb?width=564"
+        alt="Pasyakin System"
+      />
+    </div>
+
+    <!-- House of Masters -->
+    <div class="cert-subtitle-house">House of Masters</div>
+
+    <!-- Divider: below header -->
+    <div class="divider" style="top:158px"></div>
+
+    <!-- Certificate title -->
+    <div class="cert-title">REGISTRY CERTIFICATE</div>
+    <div class="cert-title-sub">OF AUTHENTICITY</div>
+
+    <!-- Description -->
+    <div class="cert-description">
+      This document certifies that the object listed below is officially
+      recorded in the PASYAKIN SYSTEM registry.
+    </div>
+
+    <!-- Divider: below description -->
+    <div class="divider" style="top:305px"></div>
+
+    <!-- ── Row: Registry Number ── -->
+    <div class="divider divider--light" style="top:323px"></div>
+    <div class="cert-row-label" style="top:331px">Registry number</div>
+    <div class="cert-row-value cert-row-value--mono" style="top:328px">VIA.IT.II.210-0871</div>
+
+    <!-- ── Row: Object ── -->
+    <div class="divider divider--light" style="top:360px"></div>
+    <div class="cert-row-label" style="top:367px">Object</div>
+    <div class="cert-row-value" style="top:364px">Chapel Bench</div>
+
+    <!-- ── Row: Master ── -->
+    <div class="divider divider--light" style="top:397px"></div>
+    <div class="cert-row-label" style="top:403px">Master</div>
+    <div class="cert-row-value" style="top:400px">
+      Giovanni Sbilletti<br />Florence Workshop II
+    </div>
+
+    <!-- ── Row: Country of Origin ── -->
+    <div class="divider divider--light" style="top:457px"></div>
+    <div class="cert-row-label" style="top:465px">Country of origin</div>
+    <div class="cert-row-value" style="top:462px">Italy</div>
+
+    <!-- ── Row: City ── -->
+    <div class="divider divider--light" style="top:494px"></div>
+    <div class="cert-row-label" style="top:501px">City</div>
+    <div class="cert-row-value" style="top:498px">Florence</div>
+
+    <!-- ── Row: Registry Status ── -->
+    <div class="divider divider--light" style="top:531px"></div>
+    <div class="cert-row-label" style="top:538px">Registry status</div>
+    <div class="cert-row-value cert-row-value--status" style="top:535px">APPROVED</div>
+
+    <!-- ── Row: Date of Registration ── -->
+    <div class="divider divider--light" style="top:568px"></div>
+    <div class="cert-row-label" style="top:576px; line-height:20px">
+      Date of<br />Registration
+    </div>
+    <div class="cert-row-value" style="top:572px">19 April 2024</div>
+
+    <!-- ── Online Verification ── -->
+    <div class="divider divider--light" style="top:631px"></div>
+    <div class="cert-verification-label">Online Verification</div>
+    <div class="cert-verification-url">pasyakinsystem.com/trace/VIA.IT.II.210-0871</div>
+
+    <!-- Decorative barcode -->
+    <div class="cert-barcode"></div>
+
+    <!-- Seal stamp -->
+    <div class="cert-seal">
+      <span class="cert-seal-check">&#10003;</span>
+      <div class="cert-seal-text">PASYAKIN /<br />PROBATUM</div>
+    </div>
+
+    <!-- Signature divider -->
+    <div class="divider divider--sig" style="top:696px"></div>
+
+    <!-- Signature -->
+    <div class="cert-sig-placeholder">( подпись )</div>
+    <div class="cert-sig-name">Sergey Pasyakin</div>
+    <div class="cert-sig-role">Founder</div>
+
+    <!-- Footer divider -->
+    <div class="divider divider--full" style="top:846px"></div>
+
+    <!-- Footer -->
+    <div class="cert-footer">
+      Official registry document of the PASYAKIN SYSTEM. Verification available via TRACE.
+    </div>
+
+  </div>
+</body>
+</html>

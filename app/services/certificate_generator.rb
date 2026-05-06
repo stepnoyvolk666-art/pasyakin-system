@@ -77,14 +77,12 @@ class CertificateGenerator
         master_display = master_workshop.empty? ? master_name : "#{master_name} / #{master_workshop}"
         reg_date = obj.reviewed_at || obj.created_at
         date_str = reg_date ? reg_date.strftime("%d %B %Y") : 'N/A'
-        city = obj.city.presence || obj.origin.to_s
 
         fields = [
           ["Registry number", obj.registry_index.to_s],
           ["Object", obj.name.to_s],
           ["Master", master_display],
           ["Country of origin", obj.origin.to_s],
-          ["CITY", city],
           ["Registry status", "APPROVED"],
           ["Date of", ""],
           ["registration", date_str]

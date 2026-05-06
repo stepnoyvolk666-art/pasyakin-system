@@ -2,30 +2,30 @@
 <section class="via-header-section fade-in">
   <div class="via-header-content">
     <div class="via-left">
-      <h1 class="via-main-title">VIA</h1>
+      <h1 class="via-main-title"><%= t('via.title') %></h1>
       <div class="via-description">
-        <p>VIA does not guarantee admission.</p>
-        <p>VIA defines the form of access.</p>
+        <p><%= t('via.desc1') %></p>
+        <p><%= t('via.desc2') %></p>
       </div>
     </div>
-    
+
     <div class="via-right">
-      <h2 class="via-right-item">PROCESS.</h2>
-      <h2 class="via-right-item">ENVIRONMENT</h2>
-      <h2 class="via-right-item">DISCIPLINE.</h2>
+      <h2 class="via-right-item"><%= t('via.right1') %></h2>
+      <h2 class="via-right-item"><%= t('via.right2') %></h2>
+      <h2 class="via-right-item"><%= t('via.right3') %></h2>
     </div>
   </div>
 </section>
 
 <!-- What is Recorded -->
 <section class="what-recorded-section fade-in">
-  <h2 class="section-heading-light">WHAT IS RECORDED</h2>
-  
+  <h2 class="section-heading-light"><%= t('via.what_recorded') %></h2>
+
   <div class="recorded-cards">
-    <div class="recorded-card">Authenticity</div>
-    <div class="recorded-card">Limited character</div>
-    <div class="recorded-card">Trust</div>
-    <div class="recorded-card">Historical value</div>
+    <div class="recorded-card"><%= t('via.recorded1') %></div>
+    <div class="recorded-card"><%= t('via.recorded2') %></div>
+    <div class="recorded-card"><%= t('via.recorded3') %></div>
+    <div class="recorded-card"><%= t('via.recorded4') %></div>
   </div>
 </section>
 
@@ -86,27 +86,27 @@
 
 <!-- Serial Number Info -->
 <section class="serial-info-section fade-in">
-  <p class="serial-note">Each item has its own serial number.</p>
-  
-  <h2 class="section-heading-light">ENTRY EXAMPLE</h2>
-  
+  <p class="serial-note"><%= t('via.serial_note') %></p>
+
+  <h2 class="section-heading-light"><%= t('via.entry_example') %></h2>
+
   <div class="entry-example">
     <div class="entry-code">VIA / THAILAND / TRACE / 001</div>
     <div class="entry-details-grid">
       <div class="entry-detail-item">
-        <span class="detail-label">Country:</span>
+        <span class="detail-label"><%= t('via.detail_country') %></span>
         <span class="detail-value">Thailand</span>
       </div>
       <div class="entry-detail-item">
-        <span class="detail-label">Master:</span>
+        <span class="detail-label"><%= t('via.detail_master') %></span>
         <span class="detail-value">Trace</span>
       </div>
       <div class="entry-detail-item">
-        <span class="detail-label">Date:</span>
+        <span class="detail-label"><%= t('via.detail_date') %></span>
         <span class="detail-value">01.01.2024</span>
       </div>
       <div class="entry-detail-item">
-        <span class="detail-label">Status:</span>
+        <span class="detail-label"><%= t('via.detail_status') %></span>
         <span class="detail-value">APPROVED</span>
       </div>
     </div>

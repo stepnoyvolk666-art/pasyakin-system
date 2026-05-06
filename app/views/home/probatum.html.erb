@@ -3,12 +3,10 @@
 
   <!-- Hero Section -->
   <div class="probatum-hero">
-    <h1 class="probatum-main-title">PROBATUM</h1>
+    <h1 class="probatum-main-title"><%= t('probatum.title') %></h1>
 
     <div class="probatum-statements">
-      <span class="probatum-statement-item">Not a rewarg</span>
-      <span class="probatum-statement-item">Not the top</span>
-      <span class="probatum-statement-item">Not a promotional label</span>
+      <span class="probatum-statement-item"><%= t('probatum.subtitle') %></span>
     </div>
 
     <!-- Decorative H-bracket divider -->
@@ -22,9 +20,9 @@
 
     <!-- ACCESS subsection -->
     <div class="probatum-access-block">
-      <h2 class="access-heading">ACCESS</h2>
-      <p class="access-tagline">Confirming the alignment</p>
-      <p class="access-description">A recorded state of verification</p>
+      <h2 class="access-heading"><%= t('probatum.access_title') %></h2>
+      <p class="access-tagline"><%= t('probatum.access_subtitle') %></p>
+      <p class="access-description"><%= t('probatum.access_desc') %></p>
     </div>
   </div>
 
@@ -32,7 +30,7 @@
   <div class="probatum-sign-section">
 
     <div class="sign-heading-row">
-      <h2 class="sign-heading">SIGN</h2>
+      <h2 class="sign-heading"><%= t('probatum.sign_title') %></h2>
       <div class="sign-heading-rule"></div>
     </div>
 
@@ -59,7 +57,7 @@
         </div>
       </div>
 
-      <p class="sign-stable-note">The mark is designed to remain stable across all environments:</p>
+      <p class="sign-stable-note"><%= t('probatum.mark_desc') %></p>
     </div>
 
     <!-- Four Format Examples -->
@@ -67,7 +65,7 @@
 
       <!-- DIGITAL -->
       <div class="format-box">
-        <div class="format-box-label">DIGITAL</div>
+        <div class="format-box-label"><%= t('probatum.format_digital') %></div>
         <div class="format-box-image">
           <svg width="100%" height="100%" viewBox="0 0 303 292" fill="none" xmlns="http://www.w3.org/2000/svg">
             <rect width="303" height="292" fill="white"/>
@@ -134,7 +132,7 @@
 
       <!-- PRINT -->
       <div class="format-box">
-        <div class="format-box-label">PRINT</div>
+        <div class="format-box-label"><%= t('probatum.format_print') %></div>
         <div class="format-box-image">
           <img src="https://api.builder.io/api/v1/image/assets/TEMP/c39b2a806b3a00006893dc43febe57817897528a?width=610" alt="Probatum print mark" />
         </div>
@@ -142,7 +140,7 @@
 
       <!-- EMBOSSING -->
       <div class="format-box">
-        <div class="format-box-label">EMBOSSING</div>
+        <div class="format-box-label"><%= t('probatum.format_embossing') %></div>
         <div class="format-box-image">
           <img src="https://api.builder.io/api/v1/image/assets/TEMP/37555c510c0f5ee19848ad9566daf033cbe8e6de?width=608" alt="Probatum embossing mark" />
         </div>
@@ -150,7 +148,7 @@
 
       <!-- ENGRAVING -->
       <div class="format-box">
-        <div class="format-box-label">ENGRAVING</div>
+        <div class="format-box-label"><%= t('probatum.format_engraving') %></div>
         <div class="format-box-image">
           <img src="https://api.builder.io/api/v1/image/assets/TEMP/0b988ce3f1bd97b07fb30668970d3092da707407?width=608" alt="Probatum engraving mark" />
         </div>

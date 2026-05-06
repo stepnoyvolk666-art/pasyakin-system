@@ -138,21 +138,19 @@ en:
 
   # PROBATUM page
   probatum:
-    subtitle: "The practice of working with decisions."
-    description: "PROBATUM defines the method of making decisions in environments where consequences are irreversible."
-    not_training: "Not training."
-    not_consulting: "Not consulting."
-    not_mass: "Not mass solutions."
-    practice_text: "PROBATUM is the practice of working with decisions in environments where consequences cannot be reversed."
-    decisions_text: "Each decision exists as a documented entry that preserves its rationale, its relation to the system and its traceable path through time."
-    principles_title: "PRINCIPLES"
-    principles_subtitle: "PROBATUM is based on three principles that define the method of decision making."
-    form_title: "Form"
-    form_desc: "A decision exists even when it cannot yet be explained."
-    admission_title: "Admission"
-    admission_desc: "Not everything is admissible. Not everything should be implemented."
-    consequence_title: "Consequence"
-    consequence_desc: "Every decision is evaluated through what becomes irreversible after it."
+    title: "PROBATUM"
+    subtitle: "Not a rewarg Not the top Not a promotional label"
+    access_title: "ACCESS"
+    access_subtitle: "Confirming the alignment"
+    access_desc: "A recorded state of verification"
+    sign_title: "SIGN"
+    sign_desc1: "The PASYAKIN / PROBATUM mark confirms a verified alignment between an individual, the system and the declared level of responsibility."
+    sign_desc2: "It is not a title. It functions as a fixed signal within the PASYAKIN system, indicating alignment with defined standards of strategy, compliance and risk discipline."
+    mark_desc: "The mark is designed to remain stable across all environments:"
+    format_digital: "DIGITAL"
+    format_print: "PRINT"
+    format_embossing: "EMBOSSING"
+    format_engraving: "ENGRAVING"
 
   # CONTACT page
   contact:

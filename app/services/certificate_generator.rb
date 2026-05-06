@@ -16,7 +16,7 @@ class CertificateGenerator
     obj = @object
     base_url = ENV.fetch('APP_BASE_URL', 'https://pasyakin-system.stepnoy-volk.ru')
 
-    Prawn::Document.new(page_size: 'A4', margin: 0) do
+    Prawn::Document.new(page_size: 'A4', margin: [20, 20]) do
       font_families.update(
         'DejaVu' => {
           normal: "#{FONT_DIR}/DejaVuSans.ttf",
@@ -31,13 +31,13 @@ class CertificateGenerator
       content_width = 500
       content_x = (bounds.width - content_width) / 2
 
-      bounding_box([content_x, cursor], width: content_width, height: cursor - 40) do
+      bounding_box([content_x, cursor], width: content_width) do
         # === HEADER: Logo + Text on same line, centered ===
-        move_down 20
+        move_down 15
 
-        logo_w = 40
-        gap = 12
-        header_h = 40
+        logo_w = 30
+        gap = 8
+        header_h = 30
         text_area_w = content_width - logo_w - gap
 
         # Single bounding box for the entire header row
@@ -58,30 +58,30 @@ class CertificateGenerator
           end
         end
 
-        move_down 35
+        move_down 25
         stroke_color 'cccccc'
         stroke_horizontal_rule
 
         # === TITLE ===
-        move_down 10
-        text "REGISTRY CERTIFICATE", align: :center, size: 16, style: :bold, color: '555555', letter_spacing: 2
-        move_down 2
-        text "OF AUTHENTICITY", align: :center, size: 12, color: '555555', letter_spacing: 1
-
         move_down 8
+        text "REGISTRY CERTIFICATE", align: :center, size: 14, style: :bold, color: '555555', letter_spacing: 1
+        move_down 1
+        text "OF AUTHENTICITY", align: :center, size: 10, color: '555555', letter_spacing: 1
+
+        move_down 6
         stroke_horizontal_rule
 
         # === DESCRIPTION ===
-        move_down 8
-        text "This document certifies that the object listed below is officially", align: :center, size: 9, color: '999999'
+        move_down 6
+        text "This document certifies that the object listed below is officially", align: :center, size: 8, color: '999999'
         move_down 1
-        text "recorded in the PASYAKIN SYSTEM registry.", align: :center, size: 9, color: '999999'
+        text "recorded in the PASYAKIN SYSTEM registry.", align: :center, size: 8, color: '999999'
 
-        move_down 8
+        move_down 6
         stroke_horizontal_rule
 
         # === INFO FIELDS ===
-        move_down 8
+        move_down 6
 
         master_name = obj.master&.name || 'Unknown'
         master_workshop = obj.master&.workshop_name.presence || obj.master&.location.presence || ''
@@ -103,58 +103,58 @@ class CertificateGenerator
 
         fields.each do |label, value|
           full_line = "#{label}: #{value}"
-          text full_line, size: 10, color: '333333'
-          move_down 3
+          text full_line, size: 9, color: '333333'
+          move_down 2
           stroke_color 'dddddd'
           stroke_horizontal_rule
-          move_down 3
+          move_down 2
           stroke_color 'cccccc'
         end
 
         # === VERIFICATION ===
-        move_down 8
-        text "Online Verification", align: :center, size: 8, color: '666666', letter_spacing: 1
-        move_down 2
-        text "#{base_url}/trace/#{obj.registry_index}", align: :center, size: 8, color: '999999'
+        move_down 6
+        text "Online Verification", align: :center, size: 7, color: '666666', letter_spacing: 1
+        move_down 1
+        text "#{base_url}/trace/#{obj.registry_index}", align: :center, size: 7, color: '999999'
 
         # === BARCODE ===
-        move_down 6
-        bw = 200
+        move_down 4
+        bw = 180
         bx = (content_width - bw) / 2
-        50.times do |i|
+        45.times do |i|
           x = bx + i * 4
           stroke_color '999999'
-          stroke_vertical_line cursor, cursor - 5, at: x
+          stroke_vertical_line cursor, cursor - 4, at: x
         end
-        move_down 10
+        move_down 8
 
         # === SIGNATURE ===
-        move_down 12
-        text "_________________________", align: :center, size: 10, color: 'cccccc'
-        move_down 3
-        text "PASYAKIN SYSTEM", align: :center, size: 10, color: '666666'
+        move_down 10
+        text "_________________________", align: :center, size: 9, color: 'cccccc'
         move_down 2
-        text "Strategic Advisor · Compliance & Risk", align: :center, size: 8, color: '999999'
+        text "PASYAKIN SYSTEM", align: :center, size: 9, color: '666666'
+        move_down 1
+        text "Strategic Advisor · Compliance & Risk", align: :center, size: 7, color: '999999'
 
         # === FOOTER LINE ===
-        move_down 10
+        move_down 8
         stroke_color 'cccccc'
         stroke_horizontal_rule
 
         # === QR CODE ===
-        move_down 8
+        move_down 6
         qr_url = "#{base_url}/registry/#{obj.registry_index}"
         qr = RQRCode::QRCode.new(qr_url)
-        qr_svg = qr.as_svg(module_size: 3, shape_rendering: 'crispEdges', color: '000', fill: 'fff')
+        qr_svg = qr.as_svg(module_size: 2, shape_rendering: 'crispEdges', color: '000', fill: 'fff')
         begin
-          svg qr_svg, width: 60, at: [content_width / 2 - 30, cursor - 30]
+          svg qr_svg, width: 50, at: [content_width / 2 - 25, cursor - 25]
         rescue
           # ignore
         end
 
         # === COPYRIGHT ===
-        move_down 10
-        text "© #{Time.current.year} PASYAKIN SYSTEM. All rights reserved.", align: :center, size: 7, color: 'bbbbbb'
+        move_down 8
+        text "© #{Time.current.year} PASYAKIN SYSTEM. All rights reserved.", align: :center, size: 6, color: 'bbbbbb'
       end
     end
   end

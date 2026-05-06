@@ -144,6 +144,7 @@ h3 { font-size: clamp(1.5rem, 3vw, 2rem); }
 
 .main-content {
   flex: 1;
+  padding-top: 90px;
 }
 
 /* Navbar */

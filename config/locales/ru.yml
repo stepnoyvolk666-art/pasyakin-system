@@ -126,23 +126,15 @@ ru:
 
   # ARTE page
   arte:
+    title: "ARTE"
     subtitle: "Фиксация формы"
-    description: "Фиксация параметров формы. Материалы. Методы изготовления. Серийность."
-    not_gallery: "Прежде чем объект может быть зарегистрирован, должна быть определена его форма."
-    not_presentation: "ARTE фиксирует материалы, мастерство и структурные параметры, которые делают объект идентифицируемым."
-    not_catalogue: "Содержание записи"
-    registry_text: "Уровень Мастер Страна Статус"
-    documented_text: "VIA.IT.II.210-0871 VIA Italy, Florence Chapel Bench - Giovanni Sbilletti APPROVED 19.04.2024"
-    indexing_title: "Материалы Wood, Florence Workshop II ARTE.FIO-3906 ARTE Finland, Three-Arm Glass Candelabra 190-IHF-QF Signed Ensola История изменений"
-    indexing_subtitle: "COLLECTA.USC-0005 COL United States 7152-LEM-KN Leica M10-P Safari Field Kit, Full Set Ernst Leitz Wetzlar GmbH"
-    serial_number: "Серия"
-    serial_number_desc: "ARTE фиксирует форму объекта до его внесения в реестр."
-    registry_entry: "Серийный номер"
-    registry_entry_desc: "A permanent identifier that fixes the object within the registry."
-    connection_via: "Registry entry"
-    connection_via_desc: "A formal record confirming the object's presence in the system."
-    history_origin: "Connection to VIA"
-    history_origin_desc: "A reference to the path through which the object entered the system."
+    tag1: "Фиксация параметров формы."
+    tag2: "Материалы."
+    tag3: "Методы изготовления."
+    tag4: "Серийность."
+    desc1: "Прежде чем объект может быть зарегистрирован, должна быть определена его форма."
+    desc2: "ARTE фиксирует материалы, мастерство и структурные параметры, которые делают объект идентифицируемым."
+    photo_title: "Фото"
 
   # PROBATUM page
   probatum:

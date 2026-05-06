@@ -248,19 +248,19 @@
     <!-- Hero -->
     <section class="hero">
         <div class="hero-heading">
-            <h1 class="hero-title">ARTE</h1>
-            <span class="hero-subtitle">Form Definition</span>
+            <h1 class="hero-title"><%= t('arte.title') %></h1>
+            <span class="hero-subtitle"><%= t('arte.subtitle') %></span>
         </div>
         <div class="hero-divider"></div>
         <div class="hero-tags">
-            <span class="hero-tag">Fixing the form parameters.</span>
-            <span class="hero-tag">Materials.</span>
-            <span class="hero-tag">Manufacturing methods.</span>
-            <span class="hero-tag">Seriality.</span>
+            <span class="hero-tag"><%= t('arte.tag1') %></span>
+            <span class="hero-tag"><%= t('arte.tag2') %></span>
+            <span class="hero-tag"><%= t('arte.tag3') %></span>
+            <span class="hero-tag"><%= t('arte.tag4') %></span>
         </div>
         <p class="hero-description">
-            Before an object can be registered, its form must be defined.
-            ARTE records the material, craft and structural parameters that make the object identifiable.
+            <%= t('arte.desc1') %>
+            <%= t('arte.desc2') %>
         </p>
     </section>
 
@@ -272,7 +272,7 @@
     <!-- Photo -->
     <section class="photo-section">
         <div class="photo-section-heading">
-            <h2 class="photo-title">Photo</h2>
+            <h2 class="photo-title"><%= t('arte.photo_title') %></h2>
             <div class="photo-title-line"></div>
         </div>
         <div class="photo-gallery">

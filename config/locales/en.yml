@@ -126,23 +126,15 @@ en:
   
   # ARTE page
   arte:
-    subtitle: "Fixing the art form."
-    description: "ARTE defines the method of registering and preserving artistic objects within the PASYAKIN system."
-    not_gallery: "It is not a gallery."
-    not_presentation: "Not a presentation format."
-    not_catalogue: "Not a marketing catalogue."
-    registry_text: "ARTE is a structured registry of artistic objects."
-    documented_text: "Each object exists as a documented entry that preserves its origin, its relation to the system and its traceable path through time."
-    indexing_title: "INDEXING"
-    indexing_subtitle: "Every object registered in ARTE receives a structured identity inside the system."
-    serial_number: "Serial number"
-    serial_number_desc: "A permanent identifier that fixes the object within the registry."
-    registry_entry: "Registry entry"
-    registry_entry_desc: "A formal record confirming the object's presence in the system."
-    connection_via: "Connection to VIA"
-    connection_via_desc: "A reference to the path through which the object entered the system."
-    history_origin: "History of origin"
-    history_origin_desc: "A documented trace describing the object's origin and context."
+    title: "ARTE"
+    subtitle: "Form Definition"
+    tag1: "Fixing the form parameters."
+    tag2: "Materials."
+    tag3: "Manufacturing methods."
+    tag4: "Seriality."
+    desc1: "Before an object can be registered, its form must be defined."
+    desc2: "ARTE records the material, craft and structural parameters that make the object identifiable."
+    photo_title: "Photo"
 
   # PROBATUM page
   probatum:

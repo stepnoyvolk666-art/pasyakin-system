@@ -101,7 +101,7 @@ class CertificateGenerator
         # Verification
         move_down 8
         text "Online Verification", align: :center, size: 9, color: '666666'
-        text "#{base_url}/trace/#{obj.registry_index}", align: :center, size: 9, color: '000000'
+        text "pasyakinsystem.com/trace/#{obj.registry_index}", align: :center, size: 9, color: '000000'
 
         move_down 15
 

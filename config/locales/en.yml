@@ -36,7 +36,7 @@ en:
   home:
     title: "PASYAKIN SYSTEM"
     subtitle: "House of Masters"
-    
+
     cards:
       via: "VIA"
       via_subtitle: "ARCHIVE OF WAYS"
@@ -46,12 +46,12 @@ en:
       collecta_subtitle: "ARCHIVE OF FINDS"
       probatum: "PROBATUM"
       probatum_subtitle: "STATE OF VERIFICATION"
-    
+
     description:
       text1: "Information and register system for fixing the path, form, value and admission."
       text2: "Not marketing. Not a showcase. Not a game."
       structure: "STRUCTURE."
-    
+
     probatum:
       title: "PROBATUM"
       intro: "PROBATUM is the practice of working with decisions in environments where consequences cannot be reversed."
@@ -64,7 +64,7 @@ en:
       house_of_masters_desc: "singular forms admitted by PROBATUM"
       not_engaged_title: "We are not engaged in:"
       not_engaged_text: "training, on-topic consultations, mass solutions, and scalable products."
-    
+
     method:
       title: "METHOD"
       intro: "PROBATUM is based on three principles:"
@@ -78,7 +78,7 @@ en:
       consequence_title: "Consequence"
       consequence_text: "Every decision is evaluated through what becomes irreversible after it."
       wide_box: "We work where the cost of error is high and standard approaches do not apply."
-    
+
     system:
       title: "SYSTEM"
       intro: "STRATEGIC ADVISORY — working with decisions in conditions of:"
@@ -96,7 +96,7 @@ en:
       house_note: "Admission is determined through PROBATUM."
       dark_box_text1: "We may refuse work without explanation."
       dark_box_text2: "This is part of the system."
-    
+
     access:
       title: "ACCESS"
       intro: "PROBATUM is suitable only for those who accept:"
@@ -107,7 +107,7 @@ en:
       no_2: "guarantees"
       no_3: "mass production"
       note: "PROBATUM is not for everyone."
-    
+
     about:
       title: "ABOUT"
       name: "SERGEY PASYAKIN"
@@ -117,7 +117,7 @@ en:
       item3: "Construction and investment"
       item4: "Work across different cultural systems"
       wide_box: "Core competence — maintaining decisions in complex and conflict situations."
-    
+
     contact:
       title: "CONTACT"
       intro: "If you have a request that cannot be described as a standard service and requires responsibility, you may describe it briefly."

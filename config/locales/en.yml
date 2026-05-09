@@ -82,9 +82,9 @@ en:
     system:
       title: "SYSTEM"
       intro: "STRATEGIC ADVISORY — working with decisions in conditions of:"
-      conflict: "Conflict of<br>interests"
-      uncertainty: "High<br>uncertainty"
-      stakes: "High<br>stakes"
+      conflict: "Conflict of interests"
+      uncertainty: "High uncertainty"
+      stakes: "High stakes"
       note: "Here decisions are not advised. Here decisions are held."
       via_card_title: "VIA"
       via_card_text: "Work with form and environment — recording processes through culture, materials and result."

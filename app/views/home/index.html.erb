@@ -1,111 +1,111 @@
 <!-- Hero Section -->
 <section class="hero-section fade-in">
   <div class="hero-content">
-    <h1 class="hero-main-title">PASYAKIN SYSTEM</h1>
-    <p class="hero-subtitle">House of Masters</p>
+    <h1 class="hero-main-title"><%= t('home.title') %></h1>
+    <p class="hero-subtitle"><%= t('home.subtitle') %></p>
   </div>
 
   <!-- Four Cards -->
   <div class="four-cards">
     <a href="/via" class="card-four">
-      <h3 class="card-title">VIA</h3>
-      <p class="card-subtitle">ARCHIVE OF WAYS</p>
+      <h3 class="card-title"><%= t('home.cards.via') %></h3>
+      <p class="card-subtitle"><%= t('home.cards.via_subtitle') %></p>
     </a>
     <a href="/arte" class="card-four">
-      <h3 class="card-title">ARTE</h3>
-      <p class="card-subtitle">ARCHIVE OF FORMS</p>
+      <h3 class="card-title"><%= t('home.cards.arte') %></h3>
+      <p class="card-subtitle"><%= t('home.cards.arte_subtitle') %></p>
     </a>
     <a href="/collecta" class="card-four">
-      <h3 class="card-title">COLLECTA</h3>
-      <p class="card-subtitle">ARCHIVE OF FINDS</p>
+      <h3 class="card-title"><%= t('home.cards.collecta') %></h3>
+      <p class="card-subtitle"><%= t('home.cards.collecta_subtitle') %></p>
     </a>
     <a href="/probatum" class="card-four">
-      <h3 class="card-title">PROBATUM</h3>
-      <p class="card-subtitle">STATE OF VERIFICATION</p>
+      <h3 class="card-title"><%= t('home.cards.probatum') %></h3>
+      <p class="card-subtitle"><%= t('home.cards.probatum_subtitle') %></p>
     </a>
   </div>
 
   <!-- Description -->
   <div class="hero-description">
-    <p>Information and register system for fixing the path, form, value and admission.</p>
-    <p>Not marketing. Not a showcase. Not a game.</p>
-    <p class="strukture-title">STRUCTURE.</p>
+    <p><%= t('home.description.text1') %></p>
+    <p><%= t('home.description.text2') %></p>
+    <p class="strukture-title"><%= t('home.description.structure') %></p>
   </div>
 </section>
 
 <!-- PROBATUM Section -->
 <section class="probatum-section fade-in">
-  <h2 class="section-heading">PROBATUM</h2>
-  <p class="section-intro"><span class="intro-brand">Probatum</span> is the practice of working with decisions in environments where consequences cannot be reversed.</p>
+  <h2 class="section-heading"><%= t('home.probatum.title') %></h2>
+  <p class="section-intro"><span class="intro-brand">Probatum</span> <%= t('home.probatum.intro') %></p>
 
   <div class="structure-grid">
     <div class="structure-title-block">
-      <h3>STRUKTURE</h3>
+      <h3><%= t('home.probatum.structure_title') %></h3>
     </div>
     <div class="structure-diagram">
       <div class="structure-item">
         <div class="structure-line"></div>
-        <span class="structure-label">Strategic Advisory</span>
+        <span class="structure-label"><%= t('home.probatum.strategic_advisory') %></span>
         <span class="structure-sep">—</span>
-        <span class="structure-desc">environments where errors are irreversible.</span>
+        <span class="structure-desc"><%= t('home.probatum.strategic_advisory_desc') %></span>
       </div>
       <div class="structure-item">
         <div class="structure-line"></div>
-        <span class="structure-label">VIA</span>
+        <span class="structure-label"><%= t('home.probatum.via_label') %></span>
         <span class="structure-sep">—</span>
-        <span class="structure-desc">form, culture and limited objects.</span>
+        <span class="structure-desc"><%= t('home.probatum.via_label_desc') %></span>
       </div>
       <div class="structure-item">
         <div class="structure-line"></div>
-        <span class="structure-label">House of Masters</span>
+        <span class="structure-label"><%= t('home.probatum.house_of_masters') %></span>
         <span class="structure-sep">—</span>
-        <span class="structure-desc">singular forms admitted by PROBATUM.</span>
+        <span class="structure-desc"><%= t('home.probatum.house_of_masters_desc') %></span>
       </div>
     </div>
   </div>
 
   <div class="dark-box">
-    <p class="dark-box-label">We are not engaged in:</p>
-    <p class="dark-box-emphasis">training, on-topic consultations, mass solutions. Not a scalable products.</p>
+    <p class="dark-box-label"><%= t('home.probatum.not_engaged_title') %></p>
+    <p class="dark-box-emphasis"><%= t('home.probatum.not_engaged_text') %></p>
   </div>
 </section>
 
 <!-- METHOD Section -->
 <section class="method-section fade-in">
-  <h2 class="section-heading">METHOD</h2>
-  <p class="section-intro"><span class="intro-brand">PROBATUM</span> is based on three principles:</p>
+  <h2 class="section-heading"><%= t('home.method.title') %></h2>
+  <p class="section-intro"><span class="intro-brand">PROBATUM</span> <%= t('home.method.intro') %></p>
 
   <div class="method-grid">
     <div class="method-card method-card--dark">
-      <span class="method-number">01</span>
-      <h3 class="method-title">Form</h3>
-      <p class="method-text">A decision exists even when it cannot yet be explained.</p>
+      <span class="method-number"><%= t('home.method.form_number') %></span>
+      <h3 class="method-title"><%= t('home.method.form_title') %></h3>
+      <p class="method-text"><%= t('home.method.form_text') %></p>
     </div>
     <div class="method-card method-card--light">
-      <span class="method-number">02</span>
-      <h3 class="method-title">Admission</h3>
-      <p class="method-text">Not everything is admissible. Not everything should be implemented.</p>
+      <span class="method-number"><%= t('home.method.admission_number') %></span>
+      <h3 class="method-title"><%= t('home.method.admission_title') %></h3>
+      <p class="method-text"><%= t('home.method.admission_text') %></p>
     </div>
     <div class="method-card method-card--light">
-      <span class="method-number">03</span>
-      <h3 class="method-title">Consequence</h3>
-      <p class="method-text">Every decision is evaluated through what becomes irreversible after it.</p>
+      <span class="method-number"><%= t('home.method.consequence_number') %></span>
+      <h3 class="method-title"><%= t('home.method.consequence_title') %></h3>
+      <p class="method-text"><%= t('home.method.consequence_text') %></p>
     </div>
   </div>
 
   <div class="wide-box">
-    <p>We work where the cost of error is high and standard approaches do not apply.</p>
+    <p><%= t('home.method.wide_box') %></p>
   </div>
 </section>
 
 <!-- SYSTEM Section -->
 <section class="system-section fade-in">
-  <h2 class="section-heading">SYSTEM</h2>
-  <p class="section-intro"><span class="intro-brand">STRATEGIC ADVISORY</span> — working with decisions in conditions of:</p>
+  <h2 class="section-heading"><%= t('home.system.title') %></h2>
+  <p class="section-intro"><span class="intro-brand">STRATEGIC ADVISORY</span> — <%= t('home.system.intro') %></p>
 
   <div class="system-flow">
     <div class="flow-box">
-      <p>Conflict of<br>interests</p>
+      <p><%= t('home.system.conflict') %></p>
     </div>
     <div class="flow-arrow-box">
       <svg width="47" height="1" viewBox="0 0 47 1" class="flow-arrow" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -113,7 +113,7 @@
       </svg>
     </div>
     <div class="flow-box">
-      <p>High<br>uncertainty</p>
+      <p><%= t('home.system.uncertainty') %></p>
     </div>
     <div class="flow-arrow-box">
       <svg width="47" height="1" viewBox="0 0 47 1" class="flow-arrow" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -121,83 +121,83 @@
       </svg>
     </div>
     <div class="flow-box">
-      <p>High<br>stakes</p>
+      <p><%= t('home.system.stakes') %></p>
     </div>
   </div>
 
-  <p class="system-note">Here decisions are not advised. Here decisions are held.</p>
+  <p class="system-note"><%= t('home.system.note') %></p>
 
   <div class="system-grid">
     <div class="system-card">
-      <h3>VIA</h3>
-      <p>Work with form and environment — recording processes through culture, materials and result.</p>
+      <h3><%= t('home.system.via_card_title') %></h3>
+      <p><%= t('home.system.via_card_text') %></p>
       <ul class="via-list">
-        <li>limited</li>
-        <li>documented</li>
-        <li>not reproducible on request</li>
+        <li><%= t('home.system.via_list_1') %></li>
+        <li><%= t('home.system.via_list_2') %></li>
+        <li><%= t('home.system.via_list_3') %></li>
       </ul>
     </div>
     <div class="system-card">
-      <h3>HOUSE OF MASTERS</h3>
-      <p>A higher level of the system. Singular forms are recorded here — objects not intended for production.</p>
-      <p class="house-note">Admission is determined through PROBATUM.</p>
+      <h3><%= t('home.system.house_title') %></h3>
+      <p><%= t('home.system.house_text') %></p>
+      <p class="house-note"><%= t('home.system.house_note') %></p>
     </div>
   </div>
 
   <div class="dark-box">
-    <p class="dark-box-label">We may refuse work without explanation.</p>
-    <p class="dark-box-emphasis">This is part of the system.</p>
+    <p class="dark-box-label"><%= t('home.system.dark_box_text1') %></p>
+    <p class="dark-box-emphasis"><%= t('home.system.dark_box_text2') %></p>
   </div>
 </section>
 
 <!-- ACCESS Section -->
 <section class="access-section fade-in">
-  <h2 class="section-heading">ACCESS</h2>
-  <p class="section-intro"><span class="intro-brand">PROBATUM</span> is suitable only for those who accept:</p>
+  <h2 class="section-heading"><%= t('home.access.title') %></h2>
+  <p class="section-intro"><span class="intro-brand">PROBATUM</span> <%= t('home.access.intro') %></p>
 
   <div class="access-grid">
     <div class="access-list-yes">
-      <p><span class="check-mark">✓</span> responsibility</p>
-      <p><span class="check-mark">✓</span> accuracy</p>
-      <p><span class="check-mark">✓</span> the ability to refuse</p>
+      <p><span class="check-mark">✓</span> <%= t('home.access.yes_1') %></p>
+      <p><span class="check-mark">✓</span> <%= t('home.access.yes_2') %></p>
+      <p><span class="check-mark">✓</span> <%= t('home.access.yes_3') %></p>
     </div>
     <div class="access-list-no">
-      <p><span class="cross-mark">✕</span> rapid scaling</p>
-      <p><span class="cross-mark">✕</span> guarantees</p>
-      <p><span class="cross-mark">✕</span> mass production</p>
+      <p><span class="cross-mark">✕</span> <%= t('home.access.no_1') %></p>
+      <p><span class="cross-mark">✕</span> <%= t('home.access.no_2') %></p>
+      <p><span class="cross-mark">✕</span> <%= t('home.access.no_3') %></p>
     </div>
   </div>
 
-  <p class="access-note"><span class="intro-brand">PROBATUM</span> is not for everyone.</p>
+  <p class="access-note"><span class="intro-brand">PROBATUM</span> <%= t('home.access.note') %></p>
 </section>
 
 <!-- ABOUTE Section -->
 <section class="about-section fade-in">
-  <h2 class="section-heading">ABOUTE</h2>
+  <h2 class="section-heading"><%= t('home.about.title') %></h2>
 
   <div class="about-grid">
     <div class="about-main">
-      <h3 class="about-name">Sergey Pasyakin</h3>
-      <p class="about-desc">Work in environments of high responsibility, conflict and uncertainty. Cross-cultural environments.</p>
+      <h3 class="about-name"><%= t('home.about.name') %></h3>
+      <p class="about-desc"><%= t('home.about.desc') %></p>
     </div>
     <div class="about-divider"></div>
     <div class="about-list">
-      <div class="about-item">International projects</div>
-      <div class="about-item">Compliance and risk frameworks</div>
-      <div class="about-item">Construction and investment</div>
-      <div class="about-item">Work across different cultural systems</div>
+      <div class="about-item"><%= t('home.about.item1') %></div>
+      <div class="about-item"><%= t('home.about.item2') %></div>
+      <div class="about-item"><%= t('home.about.item3') %></div>
+      <div class="about-item"><%= t('home.about.item4') %></div>
     </div>
   </div>
 
-  <p class="about-core">Core competence — maintaining decisions in complex and conflict situations.</p>
+  <p class="about-core"><%= t('home.about.wide_box') %></p>
 </section>
 
 <!-- CONTACT Section -->
 <section class="contact-section fade-in">
-  <h2 class="section-heading">CONTACT</h2>
-  <p class="contact-intro">If you have a request that cannot be described as a standard service and requires responsibility, you may describe it briefly.</p>
+  <h2 class="section-heading"><%= t('home.contact.title') %></h2>
+  <p class="contact-intro"><%= t('home.contact.intro') %></p>
 
   <a href="mailto:baliprimerealty@gmail.com" class="contact-email">baliprimerealty@gmail.com</a>
 
-  <p class="contact-note">A response may also be a refusal.</p>
+  <p class="contact-note"><%= t('home.contact.note') %></p>
 </section>

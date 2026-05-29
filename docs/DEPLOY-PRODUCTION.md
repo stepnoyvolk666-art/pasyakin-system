@@ -122,6 +122,38 @@ docker compose -f docker-compose.prod.yml run --rm web bin/rails db:migrate
 docker compose -f docker-compose.prod.yml run --rm web bin/rails db:seed
 ```
 
+## Test Users
+
+After seeding the database (`bin/rails db:seed`), the following test accounts are available:
+
+### ActiveAdmin (Admin Panel)
+| Email | Password | URL |
+|-------|----------|-----|
+| `admin@pasyakin.system` | `PasyakinAdmin2026!` | `/admin/login` |
+| **Доступ**: Управление мастерами, модерация объектов, панель администратора | | |
+
+### Masters Dashboard
+| Email | Password | Name | Workshop |
+|-------|----------|------|----------|
+| `admin@pasyakinsystem.com` | `AdminPass2026!` | System Administrator | PASYAKIN SYSTEM |
+| `giovanni@sbilletti.com` | `password123` | Giovanni Sbilletti | Sbilletti Workshop |
+| `hiroshi@tanaka.jp` | `password123` | Hiroshi Tanaka | Tanaka Tea Ceremonies |
+| `marie@dubois.fr` | `password123` | Marie Dubois | Dubois Antiquities |
+
+Вход: `/masters/login`
+
+### Test Registry Objects (for TRACE verification)
+| Index | Object | Status |
+|-------|--------|--------|
+| `VIA.IT.II.210-0871` | Chapel Bench | APPROVED |
+| `VIA.JP.ARTE.002` | Tea Ceremony Set | APPROVED |
+| `COLLECTA.FR.003` | Ancient Vessel | APPROVED |
+| `VIA.JP.TRACE.004` | Meditation Bell | pending_review |
+| `ARTE.IT.005` | Illuminated Manuscript | APPROVED |
+| `COLLECTA.GR.006` | Roman Amphora | REJECTED |
+
+> Полный список см. в [docs/CREDENTIALS.md](CREDENTIALS.md) и `db/seeds.rb`.
+
 ## Services
 
 | Container | Image | Purpose |

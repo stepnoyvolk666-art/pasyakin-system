@@ -44,7 +44,7 @@ services:
   web:
     build:
       context: .
-      dockerfile: Dockerfile
+      dockerfile: Dockerfile.prod
       target: production
     container_name: pasyakin_web
     depends_on:
@@ -61,8 +61,8 @@ services:
       RAILS_MAX_THREADS: ${RAILS_MAX_THREADS:-5}
       RAILS_MIN_THREADS: ${RAILS_MIN_THREADS:-2}
       RAILS_SERVE_STATIC_FILES: "true"
-    ports:
-      - "${WEB_PORT:-3000}:3000"
+    expose:
+      - "3000"
     networks:
       - pasyakin_network
     restart: unless-stopped
@@ -74,7 +74,7 @@ services:
   queue:
     build:
       context: .
-      dockerfile: Dockerfile
+      dockerfile: Dockerfile.prod
       target: production
     container_name: pasyakin_queue
     depends_on:
@@ -93,10 +93,55 @@ services:
     restart: unless-stopped
     command: bin/rails solid_queue:start
 
+  # Nginx Reverse Proxy with SSL
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: pasyakin_nginx
+    depends_on:
+      - web
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/conf.d/pasyakin.conf:/etc/nginx/conf.d/pasyakin.conf.template:ro
+      - certbot_www:/var/www/certbot
+      - certbot_certs:/etc/letsencrypt
+    environment:
+      DOMAIN: ${DOMAIN}
+    command: >
+      sh -c "envsubst '\$\{DOMAIN\}' < /etc/nginx/conf.d/pasyakin.conf.template > /etc/nginx/conf.d/pasyakin.conf &&
+             nginx -g 'daemon off;'"
+    networks:
+      - pasyakin_network
+    restart: unless-stopped
+
+  # Certbot for Let's Encrypt SSL renewal
+  certbot:
+    image: certbot/certbot:v3.1.0
+    container_name: pasyakin_certbot
+    profiles:
+      - certbot
+    volumes:
+      - certbot_www:/var/www/certbot
+      - certbot_certs:/etc/letsencrypt
+    entrypoint: >
+      sh -c "
+        trap exit TERM;
+        while true; do
+          certbot renew --webroot-path=/var/www/certbot --quiet;
+          sleep 43200;
+        done
+      "
+
 volumes:
   postgres_data:
     driver: local
   redis_data:
+    driver: local
+  certbot_www:
+    driver: local
+  certbot_certs:
     driver: local
 
 networks:

@@ -441,6 +441,85 @@
    TRACE PAGE STYLES
    ======================================== */
 
+.page-content {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.main-title {
+  font-size: 64px;
+  font-weight: 300;
+  letter-spacing: 6.4px;
+  text-transform: uppercase;
+  color: #000000;
+  margin-bottom: 16px;
+}
+
+.subtitle {
+  font-size: 18px;
+  font-weight: 300;
+  letter-spacing: 2.7px;
+  color: #999999;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.description {
+  font-size: 16px;
+  font-weight: 300;
+  color: #666666;
+  margin-bottom: 32px;
+}
+
+/* TRACE Examples */
+.trace-examples-section {
+  padding: 32px 40px 48px;
+  background: #F5F5F5;
+  border-top: 1px solid #D0D0D0;
+}
+
+.examples-label {
+  font-size: 14px;
+  font-weight: 300;
+  color: #999999;
+  margin-bottom: 20px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.examples-container {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.example-chip {
+  display: inline-block;
+  padding: 10px 20px;
+  font-size: 13px;
+  font-weight: 300;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 0.5px;
+  color: #666666;
+  background: #FFFFFF;
+  border: 1px solid #D0D0D0;
+  cursor: pointer;
+  transition: all 200ms ease;
+}
+
+.example-chip:hover {
+  border-color: #000000;
+  color: #000000;
+}
+
+.example-chip.active {
+  background: #000000;
+  color: #FFFFFF;
+  border-color: #000000;
+}
+
 /* TRACE Header */
 .trace-header-section {
   padding: 140px 40px 60px;

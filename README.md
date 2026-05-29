@@ -64,67 +64,51 @@ bin/dev
 http://localhost:3000
 ```
 
-### Production Deployment (Docker)
+### Production Deployment (Docker Compose with SSL)
 
-1. **Copy environment file**
 ```bash
+# 1. Configure environment
 cp .env.example .env
-```
+# Edit .env: set DOMAIN, CERTBOT_EMAIL, RAILS_MASTER_KEY, POSTGRES_PASSWORD
 
-2. **Update `.env` with your configuration**
-```bash
-# Edit .env file with your secrets
-```
+# 2. Obtain SSL certificate (first time only)
+./init-letsencrypt.sh
 
-3. **Run deployment script**
-```bash
+# 3. Deploy
 ./deploy.sh
 ```
 
-4. **Or manual deployment**
-```bash
-docker compose -f docker-compose.prod.yml build
-docker compose -f docker-compose.prod.yml up -d
-```
+See [docs/DEPLOY-PRODUCTION.md](docs/DEPLOY-PRODUCTION.md) for complete production deployment guide.
 
 ## 📁 Project Structure
 
 ```
 pasyakin_system/
-├── app/
-│   ├── controllers/
-│   │   ├── api/
-│   │   │   └── trace_controller.rb      # API for TRACE verification
-│   │   ├── masters/
-│   │   │   ├── dashboard_controller.rb  # Master dashboard
-│   │   │   ├── objects_controller.rb    # Object management
-│   │   │   └── sessions_controller.rb   # Authentication
-│   │   ├── home_controller.rb           # Homepage, About, Contact
-│   │   ├── registry_controller.rb       # Registry listing
-│   │   └── trace_controller.rb          # TRACE verification
-│   ├── models/
-│   │   ├── master.rb                    # Master user model
-│   │   ├── registry_object.rb           # Registered object model
-│   │   └── trace.rb                     # TRACE verification model
-│   ├── views/
-│   │   ├── shared/
-│   │   │   ├── _navbar.html.erb         # Navigation with burger menu
-│   │   │   └── _footer.html.erb         # Footer
-│   │   ├── home/                        # Homepage views
-│   │   ├── registry/                    # Registry views
-│   │   ├── trace/                       # TRACE verification views
-│   │   └── masters/                     # Master portal views
-│   └── assets/stylesheets/
-│       └── tailwind.css                 # Main stylesheet
-├── config/
-│   ├── routes.rb                        # Application routes
-│   └── database.yml                     # Database configuration
-├── db/
-│   └── migrate/                         # Database migrations
-├── docker-compose.yml                   # Development Docker
-├── docker-compose.prod.yml              # Production Docker
+├── app/                                 # Rails application
+├── config/                              # Configuration files
+├── db/                                  # Database schema and migrations
+├── docs/                                # 📄 Documentation (all docs here)
+│   ├── CMS-DOCS.md                      # CMS management guide
+│   ├── COMPLIANCE-REPORT.md             # Compliance report (RU)
+│   ├── CREDENTIALS.md                   # Credentials reference
+│   ├── DEPLOY-PRODUCTION.md             # Production deployment guide
+│   ├── DEPLOY-SUMMARY.md                # K8s deployment summary (RU)
+│   ├── DEPLOY-YOUDO.md                  # Youdo registry deployment (RU)
+│   ├── GITLAB-CI-SETUP.md               # GitLab CI setup guide
+│   ├── K8S-README.md                    # K8s deployment guide
+│   ├── QWEN.md                          # AI memory management note
+│   └── TRACE-PDF-DOCS.md                # PDF certificate API docs
+├── helm/                                # Helm chart for K8s
+├── nginx/                               # Nginx configuration
+│   ├── nginx.conf                       # Main nginx config
+│   └── conf.d/pasyakin.conf             # Site config with SSL
+├── scripts/                             # Utility scripts
+├── docker-compose.yml                   # Development (PostgreSQL + Redis)
+├── docker-compose.prod.yml              # Production (full stack + SSL)
 ├── Dockerfile                           # Multi-stage Docker build
-├── deploy.sh                            # Deployment script
+├── Dockerfile.prod                      # Production-optimized Docker
+├── deploy.sh                            # Production deployment script
+├── init-letsencrypt.sh                  # SSL certificate bootstrap
 └── .env.example                         # Environment template
 ```
 

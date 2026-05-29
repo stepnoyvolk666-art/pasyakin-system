@@ -28,7 +28,7 @@
         <a href="<%= masters_login_path %>" class="nav-link nav-login">MASTERS LOGIN</a>
       <% end %>
       <span class="nav-divider">|</span>
-      <a href="<%= switch_locale_path(locale: I18n.locale == :ru ? 'en' : 'ru') %>" class="nav-link lang-link">
+      <a href="<%= switch_locale_path(locale: I18n.locale == :ru ? 'en' : 'ru') %>" class="nav-link lang-link" data-turbo="false">
         <span class="lang-active"><%= I18n.locale == :ru ? 'RU' : 'EN' %></span><span class="lang-sep">|</span><span class="lang-inactive"><%= I18n.locale == :ru ? 'EN' : 'RU' %></span>
       </a>
     </div>
@@ -67,7 +67,7 @@
         <% else %>
           <a href="<%= masters_login_path %>" class="mobile-nav-link">MASTERS LOGIN</a>
         <% end %>
-        <a href="<%= switch_locale_path(locale: I18n.locale == :ru ? 'en' : 'ru') %>" class="mobile-nav-link mobile-lang-link">
+        <a href="<%= switch_locale_path(locale: I18n.locale == :ru ? 'en' : 'ru') %>" class="mobile-nav-link mobile-lang-link" data-turbo="false">
           <%= I18n.locale == :ru ? 'EN' : 'RU' %>
         </a>
       </div>

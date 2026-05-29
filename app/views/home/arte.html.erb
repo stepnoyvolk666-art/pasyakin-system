@@ -1,292 +1,48 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ARTE — PASYAKIN SYSTEM</title>
-    <style>
-        @font-face {
-            font-family: 'Luxerie';
-            src: url('fonts/Luxerie.ttf') format('truetype');
-            font-weight: normal;
-            font-style: normal;
-        }
-        @font-face {
-            font-family: 'Maven Pro';
-            src: url('fonts/MavenPro-Regular.ttf') format('truetype');
-            font-weight: 400;
-            font-style: normal;
-        }
-        @font-face {
-            font-family: 'Maven Pro';
-            src: url('fonts/MavenPro-Light.ttf') format('truetype');
-            font-weight: 300;
-            font-style: normal;
-        }
-        @font-face {
-            font-family: 'Maven Pro';
-            src: url('fonts/MavenPro-Medium.ttf') format('truetype');
-            font-weight: 500;
-            font-style: normal;
-        }
+<% content_for :title, "ARTE — PASYAKIN SYSTEM" %>
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<div class="arte-page">
 
-        body {
-            font-family: 'Maven Pro', 'Helvetica Neue', Arial, sans-serif;
-            background: #F1F1F1;
-            color: #333;
-            line-height: 1.6;
-            font-weight: 400;
-        }
+  <!-- Hero -->
+  <section class="arte-hero">
+    <div class="arte-hero-heading">
+      <h1 class="arte-hero-title"><%= t('arte.title') %></h1>
+      <span class="arte-hero-subtitle"><%= t('arte.subtitle') %></span>
+    </div>
+    <div class="arte-hero-divider"></div>
+    <div class="arte-hero-tags">
+      <span class="arte-hero-tag"><%= t('arte.tag1') %></span>
+      <span class="arte-hero-tag"><%= t('arte.tag2') %></span>
+      <span class="arte-hero-tag"><%= t('arte.tag3') %></span>
+      <span class="arte-hero-tag"><%= t('arte.tag4') %></span>
+    </div>
+    <p class="arte-hero-description">
+      <%= t('arte.desc1') %>
+      <%= t('arte.desc2') %>
+    </p>
+  </section>
 
-        /* ── Hero ── */
-        .hero {
-            max-width: 941px;
-            margin: 0 auto;
-            padding: 80px 0 60px;
-        }
+  <!-- What the record contains -->
+  <section class="arte-record-section">
+    <%= image_tag "block1.svg", alt: "Record structure diagram", class: "arte-block-image" %>
+  </section>
 
-        .hero-heading {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            margin-bottom: 0;
-        }
+  <!-- Photo -->
+  <section class="arte-photo-section">
+    <div class="arte-photo-heading">
+      <h2 class="arte-photo-title"><%= t('arte.photo_title') %></h2>
+      <div class="arte-photo-title-line"></div>
+    </div>
+    <div class="arte-photo-gallery">
+      <div class="arte-photo-item">
+        <%= image_tag "craftsman_hands_working.jpg", alt: "Craftsman hands working" %>
+      </div>
+      <div class="arte-photo-item">
+        <%= image_tag "Vintage_trunk.jpg", alt: "Vintage trunk" %>
+      </div>
+      <div class="arte-photo-item">
+        <%= image_tag "blacksmith_at_work.jpg", alt: "Blacksmith at work" %>
+      </div>
+    </div>
+  </section>
 
-        .hero-title {
-            font-family: 'Luxerie', serif;
-            font-size: 64px;
-            font-weight: 400;
-            letter-spacing: 3.84px;
-            color: #000;
-            line-height: normal;
-        }
-
-        .hero-subtitle {
-            font-family: 'Maven Pro', sans-serif;
-            font-size: 32px;
-            font-weight: 400;
-            letter-spacing: 1.92px;
-            color: #000;
-            line-height: 232%;
-        }
-
-        .hero-divider {
-            width: 100%;
-            height: 1px;
-            background: #979B9E;
-            margin: 0;
-        }
-
-        .hero-tags {
-            display: flex;
-            align-items: center;
-            gap: 65px;
-            padding: 24px 0;
-        }
-
-        .hero-tag {
-            font-family: 'Maven Pro', sans-serif;
-            font-size: 13px;
-            font-weight: 400;
-            color: #999;
-            letter-spacing: 0.5px;
-        }
-
-        .hero-description {
-            text-align: center;
-            font-family: 'Maven Pro', sans-serif;
-            font-size: 20px;
-            font-weight: 400;
-            color: #252525;
-            line-height: 200%;
-            padding: 40px 47px 0;
-        }
-
-        /* ── Record section ── */
-        .record-section {
-            max-width: 1440px;
-            margin: 0 auto;
-            padding: 40px 80px 0;
-        }
-
-        .block-image {
-            width: 100%;
-            display: block;
-        }
-
-        .record-caption {
-            text-align: center;
-            font-family: 'Maven Pro', sans-serif;
-            font-size: 14px;
-            font-weight: 400;
-            color: #444;
-            padding: 40px 0 60px;
-        }
-
-        /* ── Photo section ── */
-        .photo-section {
-            max-width: 1440px;
-            margin: 0 auto;
-            padding: 0 80px 80px;
-        }
-
-        .photo-section-heading {
-            display: flex;
-            flex-direction: column;
-            gap: 0;
-            margin-bottom: 40px;
-        }
-
-        .photo-title {
-            font-family: 'Luxerie', serif;
-            font-size: 40px;
-            font-weight: 400;
-            color: #000;
-            line-height: normal;
-        }
-
-        .photo-title-line {
-            width: 100%;
-            height: 1px;
-            background: #989CA0;
-            margin-top: 8px;
-        }
-
-        .photo-gallery {
-            display: flex;
-            align-items: center;
-            gap: 68px;
-        }
-
-        .photo-item {
-            flex: 1;
-            aspect-ratio: 46 / 53;
-            overflow: hidden;
-            background: #ddd;
-        }
-
-        .photo-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        /* ── Footer ── */
-        .footer {
-            background: #252525;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-end;
-            gap: 5px;
-            padding: 28px 0 23px;
-        }
-
-        .footer-name {
-            font-family: 'Maven Pro', sans-serif;
-            font-size: 16px;
-            font-weight: 400;
-            color: #8B8B8B;
-            text-align: center;
-        }
-
-        .footer-role {
-            font-family: 'Maven Pro', sans-serif;
-            font-size: 16px;
-            font-weight: 400;
-            color: #8B8B8B;
-            text-align: center;
-        }
-
-        /* ── Responsive ── */
-        @media (max-width: 900px) {
-            .record-section { padding: 20px 20px 0; }
-            .photo-section { padding: 0 20px 60px; }
-            .hero { padding: 40px 20px; }
-        }
-
-        @media (max-width: 768px) {
-            .hero-heading {
-                flex-direction: column;
-                gap: 10px;
-            }
-
-            .hero-title { font-size: 40px; }
-            .hero-subtitle { font-size: 20px; }
-
-            .hero-tags {
-                flex-wrap: wrap;
-                gap: 15px;
-            }
-
-            .hero-description {
-                font-size: 16px;
-                padding: 24px 0 0;
-            }
-
-            .photo-gallery {
-                flex-direction: column;
-                gap: 20px;
-            }
-
-            .photo-item {
-                width: 100%;
-                aspect-ratio: 4 / 3;
-            }
-        }
-    </style>
-</head>
-<body>
-
-    <!-- Hero -->
-    <section class="hero">
-        <div class="hero-heading">
-            <h1 class="hero-title"><%= t('arte.title') %></h1>
-            <span class="hero-subtitle"><%= t('arte.subtitle') %></span>
-        </div>
-        <div class="hero-divider"></div>
-        <div class="hero-tags">
-            <span class="hero-tag"><%= t('arte.tag1') %></span>
-            <span class="hero-tag"><%= t('arte.tag2') %></span>
-            <span class="hero-tag"><%= t('arte.tag3') %></span>
-            <span class="hero-tag"><%= t('arte.tag4') %></span>
-        </div>
-        <p class="hero-description">
-            <%= t('arte.desc1') %>
-            <%= t('arte.desc2') %>
-        </p>
-    </section>
-
-    <!-- What the record contains -->
-    <section class="record-section">
-        <%= image_tag "block1.svg", alt: "Record structure diagram", class: "block-image" %>
-    </section>
-
-    <!-- Photo -->
-    <section class="photo-section">
-        <div class="photo-section-heading">
-            <h2 class="photo-title"><%= t('arte.photo_title') %></h2>
-            <div class="photo-title-line"></div>
-        </div>
-        <div class="photo-gallery">
-            <div class="photo-item">
-                <%= image_tag "craftsman_hands_working.jpg", alt: "Craftsman hands working" %>
-            </div>
-            <div class="photo-item">
-                <%= image_tag "Vintage_trunk.jpg", alt: "Vintage trunk" %>
-            </div>
-            <div class="photo-item">
-                <%= image_tag "blacksmith_at_work.jpg", alt: "Blacksmith at work" %>
-            </div>
-        </div>
-    </section>
-
-</body>
-</html>
+</div>
